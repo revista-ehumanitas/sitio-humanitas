@@ -5,6 +5,7 @@
 // versión nueva. Para que el panel no dependa de terceros (ni los exponga), se redirigen a archivos locales
 // y se desactiva la consulta. Las sustituciones son exactas: si una versión nueva cambia el código y alguna
 // no se aplica, el build falla para revisar el cambio (no se actualiza el panel sin mirar).
+import { createHash } from 'node:crypto';
 import { cpSync, rmSync, mkdirSync, existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { join } from 'node:path';
@@ -40,5 +41,14 @@ cpSync(join(cms, 'locales'), join(destino, 'locales'), { recursive: true });
 cambiar('let n=await fetch(`https://unpkg.com/${t}${e?`@${e}`:``}/package.json`);if(!n.ok)return;', 'return;');
 
 writeFileSync(join(destino, 'sveltia-cms.js'), js);
+
+// Integridad de subrecurso (SRI): el panel maneja el token del editor, así que su script
+// se carga con la huella del archivo ya modificado. Si el archivo cambia, el navegador lo rechaza.
+const huella = 'sha384-' + createHash('sha384').update(js).digest('base64');
+const indice = raiz('../public/admin/index.html');
+const html = readFileSync(indice, 'utf8');
+const etiqueta = /<script src="\/admin\/cms\/sveltia-cms\.js"[^>]*><\/script>/;
+if (!etiqueta.test(html)) { console.error('No se encontró el <script> del panel en public/admin/index.html.'); process.exit(1); }
+writeFileSync(indice, html.replace(etiqueta, `<script src="/admin/cms/sveltia-cms.js" integrity="${huella}"></script>`));
 cpSync(join(cms, 'dist/chunks'), join(destino, 'chunks'), { recursive: true, filter: (f) => !f.endsWith('.map') });
 console.log('Panel de carga (Sveltia CMS) copiado a public/admin/cms/ sin dependencias externas.');

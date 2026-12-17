@@ -22,3 +22,12 @@ test('el panel no se indexa y la configuración es accesible', async ({ page, re
   for (const col of ['name: ediciones', 'name: articulos', 'name: autores', 'name: paginas']) expect(txt).toContain(col);
   expect(txt).not.toMatch(/token|password|secret/i);
 });
+
+test('el script del panel se carga con integridad (SRI) que coincide con el archivo', async ({ request }) => {
+  const html = await (await request.get('/admin/')).text();
+  const huella = html.match(/<script src="\/admin\/cms\/sveltia-cms\.js" integrity="(sha384-[^"]+)"/)?.[1];
+  expect(huella, 'el <script> del panel debe llevar integrity').toBeTruthy();
+  const js = Buffer.from(await (await request.get('/admin/cms/sveltia-cms.js')).body());
+  const { createHash } = await import('node:crypto');
+  expect(huella).toBe('sha384-' + createHash('sha384').update(js).digest('base64'));
+});
