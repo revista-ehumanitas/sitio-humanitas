@@ -1,0 +1,20 @@
+---
+import Base from '../layouts/Base.astro';
+---
+
+<Base titulo="Página no encontrada">
+  <div class="envoltura error">
+    <h1>Esta página no existe</h1>
+    <p>Puede que la dirección tenga un error de tipeo o que la página se haya movido.</p>
+    <ul>
+      <li><a href="/">Ir al inicio</a></li>
+      <li><a href="/ediciones/">Ver todas las ediciones</a></li>
+      <li><a href="/buscar/">Buscar en la revista</a></li>
+    </ul>
+  </div>
+</Base>
+
+<style>
+  .error { padding-block: 4rem; max-width: 40rem; }
+  h1 { font-size: var(--t-4); font-style: italic; font-weight: 400; color: var(--bordo); margin-bottom: 1rem; }
+</style>

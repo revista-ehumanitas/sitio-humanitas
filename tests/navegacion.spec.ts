@@ -1,0 +1,90 @@
+import { test, expect } from './ayudas';
+
+test('inicio → edición → artículo → descarga del PDF', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.getByText('Última edición')).toBeVisible();
+  await page.getByRole('link', { name: 'Ver la edición' }).click();
+  await expect(page).toHaveURL(/\/ediciones\/11\/$/);
+  await expect(page.getByRole('heading', { name: 'Sumario' })).toBeVisible();
+  await page.getByRole('link', { name: /Ver lo que ya estaba ahí/ }).click();
+  await expect(page).toHaveURL(/\/ediciones\/11\/ver-lo-que-ya-estaba-ahi-efemerides-y-memoria-en-la-escuela\/$/);
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Ver lo que ya estaba ahí: efemérides y memoria en la escuela secundaria');
+  const [descarga] = await Promise.all([page.waitForEvent('download'), page.getByRole('link', { name: 'Descargar PDF' }).click()]);
+  expect(descarga.suggestedFilename()).toBe('ver-lo-que-ya-estaba-ahi-efemerides-y-memoria-en-la-escuela.pdf');
+});
+
+test('los PDF se sirven como application/pdf', async ({ request }) => {
+  for (const ruta of ['/ediciones/11/humanitas-11.pdf', '/ediciones/11/ver-lo-que-ya-estaba-ahi-efemerides-y-memoria-en-la-escuela.pdf']) {
+    const r = await request.get(ruta);
+    expect(r.status(), ruta).toBe(200);
+    expect(r.headers()['content-type']).toContain('application/pdf');
+    expect((await r.body()).subarray(0, 5).toString()).toBe('%PDF-');
+  }
+});
+
+test('cualquier artículo está a 3 clics o menos del inicio', async ({ page }) => {
+  // Inicio → Ediciones → edición → artículo.
+  await page.goto('/');
+  await page.getByRole('navigation', { name: 'Principal' }).getByRole('link', { name: 'Ediciones' }).click();
+  await page.getByRole('link', { name: /#11/ }).click();
+  await page.getByRole('link', { name: /Ver lo que ya estaba ahí/ }).click();
+  await expect(page.getByRole('heading', { level: 1 })).toContainText('Ver lo que ya estaba ahí');
+});
+
+test('cita APA 7 y metadatos para Google Scholar', async ({ page }) => {
+  await page.goto('/ediciones/11/ver-lo-que-ya-estaba-ahi-efemerides-y-memoria-en-la-escuela/');
+  await expect(page.locator('#cita-apa')).toHaveText(
+    /^López, C\., y Lejtman, N\. \(2026\)\. Ver lo que ya estaba ahí: efemérides y memoria en la escuela secundaria\. Revista Estudiantil Humanitas, \(11\), 28–34\. https?:\/\/\S+\/ediciones\/11\/ver-lo-que-ya-estaba-ahi-efemerides-y-memoria-en-la-escuela\/$/,
+  );
+  await expect(page.locator('#cita-apa em')).toHaveText('Revista Estudiantil Humanitas');
+  await expect(page.locator('meta[name="citation_author"]')).toHaveCount(2);
+  await expect(page.locator('meta[name="citation_issn"]').first()).toHaveAttribute('content', '3125-2877');
+  await expect(page.locator('meta[name="citation_pdf_url"]')).toHaveAttribute('content', /\.pdf$/);
+  const ld = JSON.parse((await page.locator('script[type="application/ld+json"]').textContent())!);
+  expect(ld['@type']).toBe('ScholarlyArticle');
+  // No se muestra licencia (pedido del equipo, 2026-12-05).
+  await expect(page.getByText(/\blicencias?\b/i)).toHaveCount(0);
+});
+
+test('botón para copiar la cita', async ({ page, context, browserName }) => {
+  test.skip(browserName !== 'chromium');
+  await context.grantPermissions(['clipboard-read', 'clipboard-write']);
+  await page.goto('/ediciones/11/ver-lo-que-ya-estaba-ahi-efemerides-y-memoria-en-la-escuela/');
+  await page.getByRole('button', { name: 'Copiar cita' }).click();
+  await expect(page.getByText('Cita copiada al portapapeles.')).toBeVisible();
+  const copiado = await page.evaluate(() => navigator.clipboard.readText());
+  expect(copiado).toMatch(/^López, C\., y Lejtman, N\. \(2026\)/);
+});
+
+test('página 404 útil', async ({ page }) => {
+  const r = await page.goto('/no-existe/');
+  expect(r?.status()).toBe(404);
+  await expect(page.getByRole('heading', { name: 'Esta página no existe' })).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Buscar en la revista' })).toBeVisible();
+});
+
+test('navegación con teclado: el primer Tab lleva a «Ir al contenido»', async ({ page }) => {
+  await page.goto('/');
+  await page.keyboard.press('Tab');
+  await expect(page.getByRole('link', { name: 'Ir al contenido' })).toBeFocused();
+  await page.keyboard.press('Enter');
+  await expect(page).toHaveURL(/#contenido$/);
+});
+
+test('índices de autores, secciones y palabras clave', async ({ page }) => {
+  await page.goto('/autores/');
+  await page.getByRole('link', { name: 'López, C.' }).click();
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Cinthya López');
+  await page.goto('/secciones/el-atril/');
+  await expect(page.getByRole('link', { name: /Ver lo que ya estaba ahí/ })).toBeVisible();
+  await page.goto('/palabras-clave/');
+  await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+});
+
+test('RSS, sitemap y robots.txt', async ({ request }) => {
+  const rss = await request.get('/rss.xml');
+  expect(rss.status()).toBe(200);
+  expect(await rss.text()).toContain('<title>Ver lo que ya estaba ahí: efemérides y memoria en la escuela secundaria</title>');
+  expect((await request.get('/sitemap-index.xml')).status()).toBe(200);
+  expect(await (await request.get('/robots.txt')).text()).toContain('Sitemap:');
+});

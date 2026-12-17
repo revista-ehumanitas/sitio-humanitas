@@ -1,0 +1,20 @@
+---
+import type { GetStaticPaths } from 'astro';
+import Base from '../../layouts/Base.astro';
+import ListaArticulos from '../../components/ListaArticulos.astro';
+import { indicePalabrasClave } from '../../lib/indices';
+
+export const getStaticPaths = (async () =>
+  (await indicePalabrasClave()).map((k) => ({ params: { clave: k.slug }, props: k }))) satisfies GetStaticPaths;
+
+const { etiqueta, articulos } = Astro.props;
+---
+
+<Base titulo={`Palabra clave: ${etiqueta}`} descripcion={`Artículos de la Revista Estudiantil Humanitas con la palabra clave «${etiqueta}».`}>
+  <div class="envoltura pagina">
+    <p class="meta"><a href="/palabras-clave/">Palabras clave</a></p>
+    <h1 class="titulo-pagina">{etiqueta}</h1>
+    <p class="bajada">{articulos.length === 1 ? '1 artículo' : `${articulos.length} artículos`}.</p>
+    <ListaArticulos articulos={articulos} />
+  </div>
+</Base>

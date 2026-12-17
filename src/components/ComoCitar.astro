@@ -1,0 +1,40 @@
+---
+import { citaApa, type DatosCita } from '../lib/cita';
+
+interface Props {
+  datos: DatosCita;
+}
+const { texto, partes } = citaApa(Astro.props.datos);
+---
+
+<section class="citar" aria-labelledby="citar-titulo">
+  <h2 id="citar-titulo" class="seccion-nombre">Cómo citar (APA 7.ª edición)</h2>
+  <p class="cita" id="cita-apa">{partes.inicio}<em>{partes.revista}</em>{partes.fin}</p>
+  <button type="button" class="boton boton-secundario copiar" data-texto={texto} hidden>
+    Copiar cita
+  </button>
+  <p class="meta copiar-estado" role="status" aria-live="polite"></p>
+</section>
+
+<script>
+  // El botón solo aparece si el navegador permite copiar al portapapeles.
+  for (const boton of document.querySelectorAll<HTMLButtonElement>('button.copiar')) {
+    if (!navigator.clipboard) continue;
+    boton.hidden = false;
+    const estado = boton.nextElementSibling as HTMLElement;
+    boton.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(boton.dataset.texto ?? '');
+        estado.textContent = 'Cita copiada al portapapeles.';
+      } catch {
+        estado.textContent = 'No se pudo copiar. Seleccionar el texto de la cita y copiarlo.';
+      }
+    });
+  }
+</script>
+
+<style>
+  .citar { margin: 3rem 0 0; padding: 1.25rem 1.5rem; background: var(--fondo-alt); border-left: 3px solid var(--bordo); }
+  .cita { font-size: 1.05rem; line-height: 1.6; margin: 0.5rem 0 1rem; padding-left: 2em; text-indent: -2em; overflow-wrap: anywhere; }
+  .copiar-estado { margin: 0.5rem 0 0; min-height: 1.5em; }
+</style>

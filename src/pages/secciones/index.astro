@@ -1,0 +1,35 @@
+---
+import Base from '../../layouts/Base.astro';
+import { articulos } from '../../lib/contenido';
+import { SECCIONES, SECCION_IDS } from '../../config/secciones';
+
+const arts = await articulos();
+---
+
+<Base titulo="Secciones" descripcion="Las secciones de la Revista Estudiantil Humanitas y sus publicaciones.">
+  <div class="envoltura pagina">
+    <h1 class="titulo-pagina">Secciones</h1>
+    <ul class="secciones">
+      {
+        SECCION_IDS.map((id) => {
+          const n = arts.filter((a) => a.data.seccion === id).length;
+          return (
+            <li>
+              <a href={`/secciones/${id}/`}>{SECCIONES[id].nombre}</a>
+              <p>{SECCIONES[id].descripcion}</p>
+              <p class="meta">{n === 1 ? '1 publicación' : `${n} publicaciones`}</p>
+            </li>
+          );
+        })
+      }
+    </ul>
+  </div>
+</Base>
+
+<style>
+  .secciones { list-style: none; margin: 1.5rem 0 0; padding: 0; display: grid; gap: 0; max-width: 52rem; }
+  .secciones li { padding-block: 1.1rem; border-top: 1px solid var(--linea); }
+  .secciones a { font-family: var(--f-titulos); font-size: var(--t-2); font-style: italic; text-decoration: none; }
+  .secciones a:hover { text-decoration: underline; }
+  .secciones p { margin: 0.2rem 0 0; }
+</style>

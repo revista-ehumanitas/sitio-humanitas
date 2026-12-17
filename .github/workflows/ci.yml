@@ -1,0 +1,59 @@
+name: CI
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  calidad:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - uses: actions/setup-node@v4
+        with: { node-version-file: .nvmrc, cache: npm }
+      - run: sudo apt-get update && sudo apt-get install -y qpdf poppler-utils
+      - run: npm ci
+      - name: Validar contenido, verificar tipos y construir
+        run: npm run build
+      - name: Pruebas de punta a punta, accesibilidad y headers
+        run: |
+          npx playwright install --with-deps chromium
+          npx playwright test
+      - name: Auditoría de dependencias (altas y críticas)
+        run: npm audit --audit-level=high
+      - name: Enlaces rotos
+        uses: lycheeverse/lychee-action@v2
+        with:
+          args: --offline --no-progress --root-dir "${{ github.workspace }}/dist" "dist/**/*.html"
+          fail: true
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with: { name: informes-playwright, path: test-results/, retention-days: 7 }
+  secretos:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - name: gitleaks sobre todo el historial
+        run: |
+          curl -sSfL https://github.com/gitleaks/gitleaks/releases/download/v8.24.3/gitleaks_8.24.3_linux_x64.tar.gz | tar -xz gitleaks
+          ./gitleaks git --redact --verbose .
+  zap:
+    # ZAP baseline (escaneo pasivo) contra el sitio construido y servido en el propio runner.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version-file: .nvmrc, cache: npm }
+      - run: sudo apt-get update && sudo apt-get install -y qpdf poppler-utils
+      - run: npm ci && npm run build
+      - run: node scripts/servidor-local.mjs 4400 &
+      - name: ZAP baseline
+        run: |
+          mkdir -p zap-out && chmod 777 zap-out
+          docker run --rm --network host -v "$PWD/zap-out:/zap/wrk:rw" ghcr.io/zaproxy/zaproxy:stable \
+            zap-baseline.py -t http://localhost:4400 -m 3 -r zap.html -J zap.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: informe-zap, path: zap-out/, retention-days: 14 }

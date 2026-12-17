@@ -1,0 +1,24 @@
+---
+import type { GetStaticPaths } from 'astro';
+import Base from '../../layouts/Base.astro';
+import ListaArticulos from '../../components/ListaArticulos.astro';
+import { articulos } from '../../lib/contenido';
+import { SECCIONES, SECCION_IDS } from '../../config/secciones';
+
+export const getStaticPaths = (async () => {
+  const arts = await articulos();
+  return SECCION_IDS.map((id) => ({ params: { seccion: id }, props: { id, lista: arts.filter((a) => a.data.seccion === id) } }));
+}) satisfies GetStaticPaths;
+
+const { id, lista } = Astro.props;
+const s = SECCIONES[id];
+---
+
+<Base titulo={s.nombre} descripcion={`${s.nombre}: ${s.descripcion} Publicaciones de la Revista Estudiantil Humanitas.`}>
+  <div class="envoltura pagina">
+    <p class="meta"><a href="/secciones/">Secciones</a></p>
+    <h1 class="titulo-pagina">{s.nombre}</h1>
+    <p class="bajada">{s.descripcion}</p>
+    {lista.length ? <ListaArticulos articulos={lista} sinSeccion /> : <p>Todavía no hay publicaciones en esta sección.</p>}
+  </div>
+</Base>

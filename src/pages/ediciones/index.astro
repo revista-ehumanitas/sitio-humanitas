@@ -1,0 +1,45 @@
+---
+import Base from '../../layouts/Base.astro';
+import Portada from '../../components/Portada.astro';
+import { ediciones, url } from '../../lib/contenido';
+
+const todas = await ediciones();
+const porAnio = Map.groupBy(todas, (e) => e.data.anio);
+const anios = [...porAnio.keys()].sort((a, b) => b - a);
+---
+
+<Base titulo="Ediciones" descripcion="Todas las ediciones de la Revista Estudiantil Humanitas, ordenadas por año.">
+  <div class="envoltura archivo">
+    <h1 class="titulo-pagina">Ediciones</h1>
+    <p class="meta">{todas.length} ediciones publicadas.</p>
+    {
+      anios.map((anio) => (
+        <section aria-labelledby={`anio-${anio}`}>
+          <h2 id={`anio-${anio}`}>{anio}</h2>
+          <ul>
+            {porAnio.get(anio)!.map((e) => (
+              <li>
+                <a href={url.edicion(e.data.numero)}>
+                  <Portada edicion={e} ancho={240} />
+                  <span class="num">#{e.data.numero}</span>
+                  <span class="periodo">{e.data.periodo}</span>
+                  {e.data.titulo && <span class="tema">{e.data.titulo}</span>}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))
+    }
+  </div>
+</Base>
+
+<style>
+  .archivo { padding-top: 2rem; }
+  h2 { font-size: var(--t-3); font-style: italic; font-weight: 400; color: var(--bordo); margin: 2.5rem 0 1.25rem; padding-top: 0.75rem; border-top: 1px solid var(--linea); }
+  ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(10rem, 1fr)); gap: 2rem 1.5rem; }
+  a { text-decoration: none; color: var(--texto); display: grid; gap: 0.15rem; }
+  .num { font-family: var(--f-titulos); font-size: var(--t-1); font-weight: 700; color: var(--bordo); margin-top: 0.6rem; }
+  .periodo { font-family: var(--f-ui); font-size: 0.95rem; }
+  .tema { font-style: italic; color: var(--texto-suave); }
+</style>

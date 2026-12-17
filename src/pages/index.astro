@@ -1,0 +1,165 @@
+---
+import Base from '../layouts/Base.astro';
+import Portada from '../components/Portada.astro';
+import Sumario from '../components/Sumario.astro';
+import ListaArticulos from '../components/ListaArticulos.astro';
+import { ediciones, articulos, articulosDe, url } from '../lib/contenido';
+import { REVISTA } from '../config/revista';
+
+const todas = await ediciones();
+const [ultima, ...anteriores] = todas;
+const arts = await articulos();
+// Artículos recientes: los de las ediciones anteriores a la última (la última ya se ve en el sumario).
+const recientes = arts.filter((a) => !ultima || !a.id.startsWith(`${String(ultima.data.numero).padStart(3, '0')}/`)).slice(0, 4);
+
+const jsonld = {
+  '@context': 'https://schema.org',
+  '@type': 'Periodical',
+  name: REVISTA.nombre,
+  url: Astro.site?.href,
+  issn: [REVISTA.issnEnLinea, REVISTA.issnImpreso],
+  inLanguage: 'es',
+  publisher: { '@type': 'Organization', name: REVISTA.institucion },
+  email: REVISTA.email,
+};
+---
+
+<Base jsonld={jsonld}>
+  <h1 class="visualmente-oculto">{REVISTA.nombre}</h1>
+  {
+    ultima && (
+      <section class="destacada envoltura" aria-labelledby="ultima-titulo">
+        <div class="destacada-portada">
+          <a href={url.edicion(ultima.data.numero)} aria-label={`Edición ${ultima.data.numero}`}>
+            <Portada edicion={ultima} prioridad />
+          </a>
+        </div>
+        <div class="destacada-texto">
+          <p class="destacada-etiqueta">Última edición</p>
+          <h2 id="ultima-titulo" class="destacada-numero">
+            <span class="visualmente-oculto">Edición </span>
+            <span aria-hidden="true">#</span>{ultima.data.numero}
+          </h2>
+          <p class="destacada-periodo">{ultima.data.periodo}</p>
+          {ultima.data.titulo && <p class="destacada-tema">{ultima.data.titulo}</p>}
+          <div class="destacada-acciones">
+            <a class="boton" href={url.edicion(ultima.data.numero)}>
+              Ver la edición
+            </a>
+            <a class="boton boton-secundario" href={url.pdfEdicion(ultima)} download>
+              Descargar PDF
+            </a>
+          </div>
+        </div>
+        <div class="destacada-sumario">
+          <h3 class="visualmente-oculto">Sumario de la edición {ultima.data.numero}</h3>
+          <Sumario articulos={articulosDe(arts, ultima.data.numero)} nivel={3} />
+        </div>
+      </section>
+    )
+  }
+
+  <section class="banda" aria-label="Buscar en la revista">
+    <div class="envoltura banda-cuerpo">
+      <form class="buscador" role="search" action="/buscar/" method="get">
+        <label class="visualmente-oculto" for="q-inicio">Buscar en todas las ediciones</label>
+        <input id="q-inicio" name="q" type="search" placeholder="Buscar en todas las ediciones" />
+        <button class="boton" type="submit">Buscar</button>
+      </form>
+      <p class="meta">También por <a href="/autores/">autores</a>, <a href="/secciones/">secciones</a> y <a href="/palabras-clave/">palabras clave</a>.</p>
+    </div>
+  </section>
+
+  {
+    recientes.length > 0 && (
+      <section class="recientes envoltura" aria-labelledby="rec-titulo">
+        <h2 id="rec-titulo">Artículos recientes</h2>
+        <ListaArticulos articulos={recientes} />
+      </section>
+    )
+  }
+
+  <section class="convocatoria" aria-labelledby="conv-titulo">
+    <div class="envoltura convocatoria-cuerpo">
+      <h2 id="conv-titulo">Convocatoria abierta</h2>
+      <div>
+        <p>
+          La revista recibe artículos, ensayos, reseñas, narrativa, poesía y obra visual de estudiantes de la UNSAM y
+          de otras universidades, provincias y países.
+        </p>
+        <p><a href="/convocatoria/">Ver la convocatoria</a> y las <a href="/como-publicar/">normas para autores</a>.</p>
+      </div>
+    </div>
+  </section>
+
+  {
+    anteriores.length > 0 && (
+      <section class="anteriores envoltura" aria-labelledby="ant-titulo">
+        <div class="anteriores-cabeza">
+          <h2 id="ant-titulo">Ediciones anteriores</h2>
+          <a href="/ediciones/">Ver todas las ediciones</a>
+        </div>
+        <ul class="anteriores-lista">
+          {anteriores.slice(0, 6).map((e) => (
+            <li>
+              <a href={url.edicion(e.data.numero)}>
+                <Portada edicion={e} ancho={220} />
+                <span class="anteriores-num">#{e.data.numero}</span>
+                <span class="anteriores-periodo">{e.data.periodo}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
+    )
+  }
+</Base>
+
+<style>
+  .destacada {
+    display: grid; gap: 1.75rem; padding-block: 2rem 3rem;
+    grid-template-areas: 'texto' 'portada' 'sumario';
+  }
+  .destacada-portada { grid-area: portada; max-width: 15rem; }
+  @media (min-width: 40rem) { .destacada-portada { max-width: 22rem; } }
+  .destacada-texto { grid-area: texto; }
+  .destacada-sumario { grid-area: sumario; }
+  @media (min-width: 60rem) {
+    .destacada {
+      grid-template-columns: minmax(16rem, 22rem) 1fr;
+      grid-template-areas: 'portada texto' 'portada sumario';
+      grid-template-rows: auto 1fr;
+      column-gap: 3.5rem; padding-block: 3rem 4rem;
+    }
+    .destacada-portada { position: sticky; top: 1.5rem; align-self: start; }
+  }
+  .destacada-etiqueta { font-family: var(--f-ui); font-size: 1rem; font-weight: 600; color: var(--bordo); margin: 0; }
+  .destacada-numero {
+    font-size: var(--t-5); font-weight: 300; font-style: italic; line-height: 0.9; color: var(--bordo);
+    letter-spacing: -0.03em; margin: 0.15em 0 0.1em;
+  }
+  .destacada-periodo { font-size: var(--t-1); margin: 0; }
+  .destacada-tema { font-size: var(--t-2); font-style: italic; margin: 0.25rem 0 0; }
+  .destacada-acciones { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.5rem; }
+
+  .banda { border-block: 1px solid var(--linea); background: var(--fondo-alt); }
+  .banda-cuerpo { padding-block: 1.75rem; display: grid; gap: 0.75rem; }
+  .banda .meta { margin: 0; }
+
+  .recientes { padding-top: 3.5rem; }
+  .recientes h2, .anteriores-cabeza h2 { font-size: var(--t-2); font-style: italic; font-weight: 400; margin-bottom: 1.25rem; }
+
+  .convocatoria { margin-top: 3.5rem; border-block: 1px solid var(--linea); }
+  .convocatoria-cuerpo { padding-block: 2.5rem; display: grid; gap: 0.5rem 3rem; }
+  @media (min-width: 48rem) { .convocatoria-cuerpo { grid-template-columns: 1fr 1.6fr; } }
+  .convocatoria h2 { font-size: var(--t-3); font-style: italic; font-weight: 400; }
+  .convocatoria p:last-child { margin: 0; }
+
+  .anteriores { padding-top: 3.5rem; }
+  .anteriores-cabeza { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0.5rem 2rem; }
+  .anteriores-cabeza a { font-family: var(--f-ui); font-size: 1rem; }
+  .anteriores-lista { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(9rem, 1fr)); gap: 1.5rem; }
+  .anteriores-lista a { text-decoration: none; color: var(--texto); display: grid; gap: 0.2rem; }
+  .anteriores-num { font-family: var(--f-titulos); font-size: var(--t-1); font-style: italic; color: var(--bordo); margin-top: 0.6rem; }
+  .anteriores-periodo { font-family: var(--f-ui); font-size: 0.9rem; color: var(--texto-suave); }
+</style>

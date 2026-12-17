@@ -1,0 +1,41 @@
+---
+import type { GetStaticPaths } from 'astro';
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import ListaArticulos from '../../components/ListaArticulos.astro';
+import { articulos } from '../../lib/contenido';
+
+export const getStaticPaths = (async () => {
+  const arts = await articulos();
+  return (await getCollection('autores'))
+    .map((autor) => ({ params: { autor: autor.id }, props: { autor, suyos: arts.filter((a) => a.data.autores.some((x) => x.id === autor.id)) } }))
+    .filter((r) => r.props.suyos.length > 0);
+}) satisfies GetStaticPaths;
+
+const { autor, suyos } = Astro.props;
+const d = autor.data;
+const { Content } = await render(autor);
+const jsonld = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: d.nombre,
+  ...(d.afiliacion && { affiliation: d.afiliacion }),
+  ...(d.orcid && { sameAs: `https://orcid.org/${d.orcid}` }),
+};
+---
+
+<Base titulo={d.nombre} descripcion={`Textos de ${d.nombre} publicados en la Revista Estudiantil Humanitas.`} jsonld={jsonld}>
+  <div class="envoltura pagina">
+    <p class="meta"><a href="/autores/">Autores</a></p>
+    <h1 class="titulo-pagina">{d.nombre}</h1>
+    {d.afiliacion && <p class="bajada">{d.afiliacion}</p>}
+    {d.orcid && <p class="meta"><a href={`https://orcid.org/${d.orcid}`} rel="noopener">ORCID {d.orcid}</a></p>}
+    <div class="prosa"><Content /></div>
+    <h2 class="subtitulo">Publicaciones ({suyos.length})</h2>
+    <ListaArticulos articulos={suyos} />
+  </div>
+</Base>
+
+<style>
+  .subtitulo { font-size: var(--t-2); font-style: italic; font-weight: 400; margin: 2.5rem 0 1.25rem; }
+</style>

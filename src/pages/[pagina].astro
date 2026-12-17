@@ -1,0 +1,28 @@
+---
+import type { GetStaticPaths } from 'astro';
+import { getCollection, render } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import { fechaLarga } from '../lib/contenido';
+
+export const getStaticPaths = (async () =>
+  (await getCollection('paginas')).map((pagina) => ({ params: { pagina: pagina.id }, props: { pagina } }))) satisfies GetStaticPaths;
+
+const { pagina } = Astro.props;
+const { Content } = await render(pagina);
+---
+
+<Base titulo={pagina.data.titulo} descripcion={pagina.data.descripcion}>
+  <div class="envoltura pagina">
+    <h1 class="titulo-pagina">{pagina.data.titulo}</h1>
+    <div class="prosa">
+      <Content />
+    </div>
+    {pagina.data.actualizado && <p class="meta">Última actualización: {fechaLarga(pagina.data.actualizado)}.</p>}
+  </div>
+</Base>
+
+<style>
+  .prosa :global(h2) { font-style: italic; font-weight: 400; color: var(--texto); }
+  .prosa :global(h2:first-child) { margin-top: 0.5em; }
+  .meta { margin-top: 3rem; }
+</style>

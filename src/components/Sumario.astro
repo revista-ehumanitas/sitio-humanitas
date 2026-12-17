@@ -1,0 +1,52 @@
+---
+import { porSeccion, autoresDe, url, listaNombres, type Articulo } from '../lib/contenido';
+
+interface Props {
+  articulos: Articulo[];
+  nivel?: 2 | 3;
+}
+const { articulos, nivel = 2 } = Astro.props;
+const grupos = await Promise.all(
+  porSeccion(articulos).map(async (g) => ({
+    ...g,
+    items: await Promise.all(
+      g.articulos.map(async (a) => ({ a, autores: listaNombres((await autoresDe(a)).map((x) => x.data.nombre)) })),
+    ),
+  })),
+);
+const H = nivel === 2 ? 'h2' : 'h3';
+---
+
+<div class="sumario-grupos">
+  {
+    grupos.map((g) => (
+      <section class="sumario-grupo" aria-labelledby={`sec-${g.id}`}>
+        <H class="seccion-nombre" id={`sec-${g.id}`}>
+          {g.nombre}
+        </H>
+        <ul class="sumario">
+          {g.items.map(({ a, autores }) => (
+            <li>
+              <a href={url.articulo(a)}>
+                <span class="sumario-fila">
+                  <span class="sumario-titulo">{a.data.titulo}</span>
+                  <span class="sumario-relleno" aria-hidden="true" />
+                  <span class="sumario-pag">
+                    <span class="visualmente-oculto">páginas </span>
+                    {a.data.paginas.inicio === a.data.paginas.fin ? `p. ${a.data.paginas.inicio}` : `pp. ${a.data.paginas.inicio}-${a.data.paginas.fin}`}
+                  </span>
+                </span>
+                <span class="sumario-autores">{autores}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))
+  }
+</div>
+
+<style>
+  .sumario-grupos { display: grid; gap: 2rem; }
+  .sumario-grupo .seccion-nombre { border-bottom: 0; padding-bottom: 0; }
+</style>

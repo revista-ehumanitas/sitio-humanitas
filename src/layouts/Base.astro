@@ -1,0 +1,113 @@
+---
+import { Font } from 'astro:assets';
+import '../styles/global.css';
+import { REVISTA } from '../config/revista';
+
+interface Props {
+  titulo?: string;
+  descripcion?: string;
+  /** Imagen para compartir (URL absoluta o relativa al sitio). */
+  imagen?: string;
+  tipo?: 'website' | 'article';
+  /** Datos estructurados JSON-LD de la página. */
+  jsonld?: Record<string, unknown>;
+}
+const {
+  titulo,
+  descripcion = `${REVISTA.nombre}. ${REVISTA.institucion}.`,
+  imagen = '/logo-humanitas.jpg',
+  tipo = 'website',
+  jsonld,
+} = Astro.props;
+const tituloCompleto = titulo ? `${titulo} | ${REVISTA.nombreCorto}` : REVISTA.nombre;
+const canonica = new URL(Astro.url.pathname, Astro.site);
+const imagenAbs = new URL(imagen, Astro.site);
+const actual = Astro.url.pathname;
+const nav = [
+  { href: '/ediciones/', texto: 'Ediciones' },
+  { href: '/autores/', texto: 'Autores' },
+  { href: '/secciones/', texto: 'Secciones' },
+  { href: '/buscar/', texto: 'Buscar' },
+  { href: '/como-publicar/', texto: 'Cómo publicar' },
+  { href: '/sobre-la-revista/', texto: 'La revista' },
+];
+const activo = (href: string) => actual === href || (actual.startsWith(href) && href !== '/');
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{tituloCompleto}</title>
+    <meta name="description" content={descripcion} />
+    <link rel="canonical" href={canonica} />
+    <link rel="icon" href="/favicon.png" type="image/png" />
+    <link rel="alternate" type="application/rss+xml" title={`${REVISTA.nombre}: novedades`} href="/rss.xml" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <meta name="color-scheme" content="light dark" />
+    <meta property="og:site_name" content={REVISTA.nombre} />
+    <meta property="og:locale" content="es_AR" />
+    <meta property="og:type" content={tipo} />
+    <meta property="og:title" content={titulo ?? REVISTA.nombre} />
+    <meta property="og:description" content={descripcion} />
+    <meta property="og:url" content={canonica} />
+    <meta property="og:image" content={imagenAbs} />
+    <meta name="twitter:card" content="summary" />
+    <Font cssVariable="--fuente-texto" />
+    <Font cssVariable="--fuente-titulos" />
+    <Font cssVariable="--fuente-interfaz" />
+    {jsonld && <script type="application/ld+json" set:html={JSON.stringify(jsonld).replace(/</g, '\\u003c')} />}
+    <slot name="head" />
+  </head>
+  <body>
+    <a class="saltar" href="#contenido">Ir al contenido</a>
+    <header class="cabecera">
+      <div class="cabecera-cuerpo envoltura">
+        <a class="cabezal" href="/" aria-label={`${REVISTA.nombre}, inicio`}>
+          <img src="/logo-humanitas.jpg" alt="" width="56" height="56" />
+          <span class="cabezal-nombre">Humanitas</span>
+        </a>
+        <nav aria-label="Principal">
+          <ul>
+            {
+              nav.map((n) => (
+                <li>
+                  <a href={n.href} aria-current={activo(n.href) ? 'page' : undefined}>
+                    {n.texto}
+                  </a>
+                </li>
+              ))
+            }
+          </ul>
+        </nav>
+      </div>
+    </header>
+    <main id="contenido" tabindex="-1">
+      <slot />
+    </main>
+    <footer class="pie">
+      <div class="envoltura pie-cuerpo">
+        <div>
+          <p class="pie-nombre">{REVISTA.nombre}</p>
+          <p>{REVISTA.institucion}</p>
+          <p>ISSN {REVISTA.issnEnLinea} (en línea)<br />ISSN {REVISTA.issnImpreso} (impresa)</p>
+          <p>Publicación {REVISTA.periodicidad}.</p>
+        </div>
+        <ul>
+          <li><a href="/sobre-la-revista/">Sobre la revista</a></li>
+          <li><a href="/equipo-editorial/">Equipo editorial</a></li>
+          <li><a href="/como-publicar/">Cómo publicar</a></li>
+          <li><a href="/convocatoria/">Convocatoria</a></li>
+          <li><a href="/palabras-clave/">Palabras clave</a></li>
+        </ul>
+        <ul>
+          <li><a href="/contacto/">Contacto</a></li>
+          <li><a href={`mailto:${REVISTA.email}`}>{REVISTA.email}</a></li>
+          <li><a href={REVISTA.instagram} rel="noopener">Instagram</a></li>
+          <li><a href="/rss.xml">Novedades (RSS)</a></li>
+        </ul>
+      </div>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,10 @@
+---
+titulo: "Nombrar y visibilizar"
+slug: nombrar-y-visibilizar
+autores: [abril-burgos]
+seccion: el-aleph
+orden: 9
+paginas: { inicio: 49, fin: 49 }
+pdf: nombrar-y-visibilizar.pdf
+estado: publicado
+---

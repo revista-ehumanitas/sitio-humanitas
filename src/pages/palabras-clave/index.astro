@@ -1,0 +1,29 @@
+---
+import Base from '../../layouts/Base.astro';
+import { indicePalabrasClave } from '../../lib/indices';
+
+const claves = await indicePalabrasClave();
+---
+
+<Base titulo="Palabras clave" descripcion="Índice de palabras clave de los artículos de la Revista Estudiantil Humanitas.">
+  <div class="envoltura pagina">
+    <h1 class="titulo-pagina">Palabras clave</h1>
+    <p class="bajada">Palabras clave declaradas por las autoras y los autores, en orden alfabético.</p>
+    <ul class="claves">
+      {
+        claves.map((k) => (
+          <li>
+            <a href={`/palabras-clave/${k.slug}/`}>{k.etiqueta}</a> <span class="meta">({k.articulos.length})</span>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</Base>
+
+<style>
+  .claves { list-style: none; margin: 1.5rem 0 0; padding: 0; columns: 15rem; column-gap: 2rem; max-width: 60rem; }
+  .claves li { padding-block: 0.25rem; break-inside: avoid; }
+  .claves a { color: var(--texto); text-decoration: none; font-size: 1.1rem; }
+  .claves a:hover { color: var(--bordo); text-decoration: underline; }
+</style>

@@ -1,0 +1,172 @@
+---
+import Base from '../layouts/Base.astro';
+import { articulos, ediciones, autoresDe, nombreSeccion } from '../lib/contenido';
+import { SECCION_IDS } from '../config/secciones';
+
+// Pagefind ejecuta su índice con WebAssembly: solo esta página necesita 'wasm-unsafe-eval'
+// (no habilita eval de JavaScript). Ver DECISIONES, D-018.
+// Al agregar un recurso, Astro deja de incluir 'self' por defecto: se agregan los dos.
+Astro.csp?.insertScriptResource("'self'");
+Astro.csp?.insertScriptResource("'wasm-unsafe-eval'");
+
+const arts = await articulos();
+const eds = await ediciones();
+const autores = [...new Set((await Promise.all(arts.map(autoresDe))).flat().map((x) => x.data.nombre))].sort((a, b) => a.localeCompare(b, 'es'));
+const anios = [...new Set(eds.map((e) => e.data.fecha_publicacion.getUTCFullYear()))].sort((a, b) => b - a);
+const secciones = SECCION_IDS.filter((id) => arts.some((a) => a.data.seccion === id)).map(nombreSeccion);
+const filtros = [
+  { clave: 'Edición', param: 'edicion', opciones: eds.map((e) => String(e.data.numero)), todas: 'Todas las ediciones' },
+  { clave: 'Año', param: 'anio', opciones: anios.map(String), todas: 'Todos los años' },
+  { clave: 'Sección', param: 'seccion', opciones: secciones, todas: 'Todas las secciones' },
+  { clave: 'Autor', param: 'autor', opciones: autores, todas: 'Todos los autores' },
+];
+---
+
+<Base titulo="Buscar" descripcion="Buscar artículos de la Revista Estudiantil Humanitas por texto, edición, año, sección o autor.">
+  <div class="envoltura pagina">
+    <h1 class="titulo-pagina">Buscar</h1>
+    <form class="busqueda" role="search" action="/buscar/" method="get">
+      <div class="buscador">
+        <label class="visualmente-oculto" for="q">Texto a buscar</label>
+        <input id="q" name="q" type="search" autocomplete="off" placeholder="Título, autor, tema…" />
+        <button class="boton" type="submit">Buscar</button>
+      </div>
+      <fieldset class="filtros">
+        <legend class="visualmente-oculto">Filtros</legend>
+        {
+          filtros.map((f) => (
+            <label>
+              <span class="meta">{f.clave}</span>
+              <select name={f.param} data-filtro={f.clave}>
+                <option value="">{f.todas}</option>
+                {f.opciones.map((o) => (
+                  <option value={o}>{f.param === 'edicion' ? `N.º ${o}` : o}</option>
+                ))}
+              </select>
+            </label>
+          ))
+        }
+      </fieldset>
+    </form>
+
+    <p class="meta estado" role="status" aria-live="polite" id="estado"></p>
+    <ol class="lista-articulos resultados" id="resultados"></ol>
+
+    <noscript>
+      <p>La búsqueda necesita JavaScript. También se puede navegar por <a href="/ediciones/">ediciones</a>, <a href="/autores/">autores</a>, <a href="/secciones/">secciones</a> y <a href="/palabras-clave/">palabras clave</a>.</p>
+    </noscript>
+  </div>
+</Base>
+
+<script>
+  type Pagefind = {
+    init: () => Promise<void>;
+    search: (q: string | null, o?: { filters?: Record<string, string> }) => Promise<{ results: { data: () => Promise<Resultado> }[] } | null>;
+  };
+  type Resultado = { url: string; excerpt: string; meta: Record<string, string> };
+
+  const form = document.querySelector<HTMLFormElement>('form.busqueda')!;
+  const entrada = form.querySelector<HTMLInputElement>('#q')!;
+  const selects = [...form.querySelectorAll<HTMLSelectElement>('select[data-filtro]')];
+  const estado = document.getElementById('estado')!;
+  const lista = document.getElementById('resultados')!;
+
+  // Restaurar la búsqueda desde la URL (permite enlazar y volver atrás).
+  const params = new URLSearchParams(location.search);
+  entrada.value = params.get('q') ?? '';
+  for (const s of selects) s.value = params.get(s.name) ?? '';
+
+  let pagefind: Pagefind | undefined;
+  async function cargar() {
+    if (pagefind) return pagefind;
+    const ruta = '/pagefind/pagefind.js';
+    pagefind = (await import(/* @vite-ignore */ ruta)) as Pagefind;
+    await pagefind.init();
+    return pagefind;
+  }
+
+  /** Copia el extracto de Pagefind conservando solo el texto y las marcas <mark>. */
+  function extracto(html: string) {
+    const frag = document.createDocumentFragment();
+    const doc = new DOMParser().parseFromString(`<p>${html}</p>`, 'text/html');
+    for (const n of doc.body.firstChild!.childNodes) {
+      if (n.nodeName === 'MARK') {
+        const m = document.createElement('mark');
+        m.textContent = n.textContent;
+        frag.append(m);
+      } else frag.append(document.createTextNode(n.textContent ?? ''));
+    }
+    return frag;
+  }
+
+  async function buscar() {
+    const q = entrada.value.trim();
+    const filters: Record<string, string> = {};
+    for (const s of selects) if (s.value) filters[s.dataset.filtro!] = s.value;
+    const url = new URL(location.href);
+    url.search = new URLSearchParams([['q', q], ...selects.map((s) => [s.name, s.value])].filter(([, v]) => v)).toString();
+    history.replaceState(null, '', url);
+    lista.replaceChildren();
+    if (!q && !Object.keys(filters).length) {
+      estado.textContent = '';
+      return;
+    }
+    estado.textContent = 'Buscando…';
+    let pf: Pagefind;
+    try {
+      pf = await cargar();
+    } catch {
+      estado.textContent = 'El índice de búsqueda no está disponible. Se genera al construir el sitio (npm run build).';
+      return;
+    }
+    const r = await pf.search(q || null, { filters });
+    if (!r) return;
+    const datos = await Promise.all(r.results.slice(0, 50).map((x) => x.data()));
+    estado.textContent = datos.length === 0 ? 'No hay resultados. Probar con otras palabras o quitar filtros.' : datos.length === 1 ? '1 resultado.' : `${r.results.length} resultados.`;
+    for (const d of datos) {
+      const li = document.createElement('li');
+      const a = document.createElement('a');
+      a.href = d.url;
+      const t = document.createElement('span');
+      t.className = 'la-titulo';
+      t.textContent = d.meta.title ?? d.url;
+      const au = document.createElement('span');
+      au.className = 'la-autores';
+      au.textContent = d.meta.autores ?? '';
+      const m = document.createElement('span');
+      m.className = 'la-meta';
+      m.textContent = d.meta.datos ?? '';
+      a.append(t, au, m);
+      li.append(a);
+      if (q && d.excerpt) {
+        const p = document.createElement('p');
+        p.className = 'extracto';
+        p.append(extracto(d.excerpt));
+        li.append(p);
+      }
+      lista.append(li);
+    }
+  }
+
+  let espera: number | undefined;
+  entrada.addEventListener('input', () => {
+    clearTimeout(espera);
+    espera = window.setTimeout(buscar, 250);
+  });
+  for (const s of selects) s.addEventListener('change', buscar);
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    buscar();
+  });
+  buscar();
+</script>
+
+<style>
+  .busqueda { display: grid; gap: 1rem; margin-bottom: 1.5rem; }
+  .filtros { border: 0; padding: 0; margin: 0; display: grid; gap: 0.75rem 1rem; grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); max-width: 52rem; }
+  .filtros label { display: grid; gap: 0.25rem; }
+  .filtros select { font: inherit; font-family: var(--f-ui); font-size: 1rem; padding: 0.5rem; border: 1.5px solid var(--texto-suave); border-radius: 2px; background: var(--fondo); color: var(--texto); }
+  .estado { min-height: 1.5em; }
+  .resultados :global(.extracto) { margin: 0.4rem 0 0; font-size: 1rem; color: var(--texto-suave); }
+  .resultados :global(mark) { background: color-mix(in srgb, var(--bordo) 18%, transparent); color: inherit; padding-inline: 0.1em; }
+</style>

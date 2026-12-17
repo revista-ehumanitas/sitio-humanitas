@@ -1,0 +1,29 @@
+---
+import { autoresDe, url, listaNombres, nombreSeccion, numeroDeCarpeta, rangoPaginas, type Articulo } from '../lib/contenido';
+
+interface Props {
+  articulos: Articulo[];
+  /** Ocultar la sección en la línea de datos (p. ej. en la página de una sección). */
+  sinSeccion?: boolean;
+}
+const { articulos, sinSeccion = false } = Astro.props;
+const items = await Promise.all(
+  articulos.map(async (a) => ({ a, autores: listaNombres((await autoresDe(a)).map((x) => x.data.nombre)) })),
+);
+---
+
+<ul class="lista-articulos">
+  {
+    items.map(({ a, autores }) => (
+      <li>
+        <a href={url.articulo(a)}>
+          <span class="la-titulo">{a.data.titulo}</span>
+          <span class="la-autores">{autores}</span>
+          <span class="la-meta">
+            {!sinSeccion && `${nombreSeccion(a.data.seccion)}. `}Edición {numeroDeCarpeta(a.id)}, {rangoPaginas(a.data.paginas)}.
+          </span>
+        </a>
+      </li>
+    ))
+  }
+</ul>

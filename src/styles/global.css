@@ -1,0 +1,155 @@
+/* ── Tokens ────────────────────────────────────────────────────────────────
+   Dirección visual B, «Sala de lectura» (D-017): papel claro, títulos en
+   Newsreader, texto en Literata e interfaz en IBM Plex Sans. El bordó es el
+   del impreso (#AE1120, edición 11), un punto más oscuro sobre fondo claro. */
+:root {
+  --bordo: #a3122a;
+  --bordo-hondo: #7f0c18;
+  --texto: #1f1b19;
+  --texto-suave: #625b56;
+  --fondo: #fdfcf9;
+  --fondo-alt: #f4f1ec;
+  --linea: #e3ded6;
+  --sobre-bordo: #fffce5;
+
+  --f-texto: var(--fuente-texto), Georgia, serif;
+  --f-titulos: var(--fuente-titulos), Georgia, serif;
+  --f-ui: var(--fuente-interfaz), system-ui, sans-serif;
+
+  /* Escala modular 1.25 sobre 1.125rem (18 px) para lectura. */
+  --t--1: 0.875rem;
+  --t-0: 1.125rem;
+  --t-1: 1.375rem;
+  --t-2: 1.75rem;
+  --t-3: 2.2rem;
+  --t-4: 2.75rem;
+  --t-5: clamp(3.5rem, 15vw, 9rem);
+
+  --medida: 68ch;
+  --ancho: 72rem;
+  --gutter: 1rem;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bordo: #f08a8f;
+    --bordo-hondo: #ffb3b5;
+    --texto: #efe6d2;
+    --texto-suave: #b9ad99;
+    --fondo: #181615;
+    --fondo-alt: #22201e;
+    --linea: #34302d;
+  }
+}
+
+@media (min-width: 48rem) {
+  :root { --gutter: 2rem; }
+}
+
+/* ── Base ─────────────────────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--fondo);
+  color: var(--texto);
+  font-family: var(--f-texto);
+  font-size: var(--t-0);
+  line-height: 1.6;
+  font-optical-sizing: auto;
+  text-rendering: optimizeLegibility;
+}
+img { max-width: 100%; height: auto; display: block; }
+a { color: var(--bordo); text-decoration-thickness: 1px; text-underline-offset: 0.18em; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 3px solid var(--bordo); outline-offset: 3px; border-radius: 2px; }
+main:focus { outline: none; }
+h1, h2, h3 { font-family: var(--f-titulos); line-height: 1.15; font-weight: 500; text-wrap: balance; margin: 0; }
+p { margin: 0 0 1em; }
+
+.envoltura { max-width: var(--ancho); margin-inline: auto; padding-inline: var(--gutter); }
+.saltar { position: absolute; left: -999px; top: 0; background: var(--bordo); color: var(--sobre-bordo); padding: 0.5rem 1rem; z-index: 10; font-family: var(--f-ui); }
+.saltar:focus { left: 0; }
+.visualmente-oculto, .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* ── Cabecera ─────────────────────────────────────────────────────────── */
+.cabecera { border-top: 6px solid var(--bordo); }
+.cabecera-cuerpo {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: 0.5rem 2rem; padding-block: 0.9rem;
+  border-bottom: 1px solid var(--linea);
+}
+.cabezal { display: flex; align-items: center; gap: 0.75rem; text-decoration: none; color: var(--texto); }
+.cabezal img { width: 2.75rem; height: 2.75rem; border-radius: 50%; }
+.cabezal-nombre { font-family: var(--f-titulos); font-weight: 500; font-style: italic; font-size: var(--t-3); letter-spacing: -0.01em; line-height: 1; }
+nav ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0 1.25rem; font-family: var(--f-ui); font-size: 1rem; }
+nav a { color: var(--texto); text-decoration: none; padding-block: 0.6rem; display: inline-block; }
+nav a:hover, nav a[aria-current='page'] { color: var(--bordo); box-shadow: inset 0 -2px 0 currentColor; }
+
+/* ── Pie ──────────────────────────────────────────────────────────────── */
+.pie { margin-top: 5rem; border-top: 3px solid var(--bordo); background: var(--fondo-alt); font-family: var(--f-ui); font-size: 0.95rem; color: var(--texto-suave); }
+.pie-cuerpo { display: grid; gap: 1.5rem; padding-block: 2.5rem; }
+@media (min-width: 48rem) { .pie-cuerpo { grid-template-columns: 2fr 1fr 1fr; } }
+.pie p { margin: 0 0 0.35rem; }
+.pie ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.35rem; }
+.pie-nombre { font-family: var(--f-titulos); font-size: var(--t-1); color: var(--texto); }
+
+/* ── Piezas comunes ───────────────────────────────────────────────────── */
+.seccion-nombre { font-family: var(--f-ui); color: var(--bordo); font-size: 0.95rem; font-weight: 600; }
+
+.boton {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  font-family: var(--f-ui); font-size: 1rem; font-weight: 500;
+  background: var(--bordo); color: var(--sobre-bordo);
+  padding: 0.7rem 1.1rem; border: 0; border-radius: 2px; text-decoration: none; cursor: pointer;
+}
+.boton:hover { background: var(--bordo-hondo); }
+@media (prefers-color-scheme: dark) { .boton { background: #9e1526; color: #fffce5; } .boton:hover { background: #b51d30; } }
+.boton-secundario { background: transparent; color: var(--bordo); box-shadow: inset 0 0 0 1.5px currentColor; }
+.boton-secundario:hover { background: var(--fondo-alt); }
+@media (prefers-color-scheme: dark) { .boton-secundario { background: transparent; color: var(--bordo); } .boton-secundario:hover { background: var(--fondo-alt); } }
+
+.meta { font-family: var(--f-ui); font-size: 0.95rem; color: var(--texto-suave); }
+.titulo-pagina { font-size: clamp(2.2rem, 6vw, 3.5rem); letter-spacing: -0.015em; margin: 0 0 0.75rem; }
+.pagina { padding-top: 2rem; }
+.bajada { font-size: var(--t-1); max-width: var(--medida); color: var(--texto-suave); }
+
+/* Campo de búsqueda */
+.buscador { display: flex; gap: 0.5rem; max-width: 36rem; }
+.buscador input {
+  flex: 1; min-width: 0; font: inherit; font-family: var(--f-ui); font-size: 1rem;
+  padding: 0.65rem 0.8rem; border: 1.5px solid var(--texto-suave); border-radius: 2px;
+  background: var(--fondo); color: var(--texto);
+}
+.buscador input:focus-visible { outline-offset: 1px; }
+
+/* Sumario: título, autores y páginas, con líneas de puntos como el índice de un libro */
+.sumario { list-style: none; margin: 0; padding: 0; }
+.sumario li { padding-block: 0.6rem; }
+.sumario a { text-decoration: none; color: var(--texto); }
+.sumario a:hover .sumario-titulo { color: var(--bordo); text-decoration: underline; text-decoration-thickness: 1px; }
+.sumario-fila { display: flex; gap: 1rem; align-items: baseline; }
+.sumario-titulo { font-family: var(--f-titulos); font-size: 1.45rem; font-weight: 500; line-height: 1.25; flex: 0 1 auto; }
+.sumario-relleno { flex: 1; border-bottom: 1.5px dotted var(--texto-suave); opacity: 0.6; transform: translateY(-0.3em); min-width: 1.5rem; }
+.sumario-pag { font-family: var(--f-ui); font-size: 0.9rem; color: var(--texto-suave); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.sumario-autores { display: block; font-size: 1rem; color: var(--texto-suave); margin-top: 0.2rem; font-style: italic; }
+
+/* Listas de artículos (autores, secciones, palabras clave, búsqueda) */
+.lista-articulos { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.5rem; max-width: 52rem; }
+.lista-articulos a { text-decoration: none; color: var(--texto); }
+.lista-articulos a:hover .la-titulo { color: var(--bordo); text-decoration: underline; text-decoration-thickness: 1px; }
+.la-titulo { display: block; font-family: var(--f-titulos); font-size: 1.45rem; line-height: 1.25; }
+.la-autores { display: block; font-style: italic; color: var(--texto-suave); font-size: 1rem; margin-top: 0.15rem; }
+.la-meta { display: block; font-family: var(--f-ui); font-size: 0.9rem; color: var(--texto-suave); margin-top: 0.2rem; }
+
+/* Prosa (artículos y páginas institucionales) */
+.prosa { max-width: var(--medida); font-size: 1.15rem; line-height: 1.7; hyphens: auto; }
+.prosa h2 { font-size: var(--t-2); margin: 2.2em 0 0.6em; color: var(--bordo); }
+.prosa h3 { font-size: var(--t-1); margin: 1.8em 0 0.5em; }
+.prosa blockquote { margin: 1.5em 0; padding-left: 1.25rem; border-left: 3px solid var(--bordo); font-size: 1.05rem; }
+.prosa ul, .prosa ol { padding-left: 1.4em; }
+.prosa li { margin-bottom: 0.4em; }
+.prosa .footnotes, .prosa section[data-footnotes] { margin-top: 3rem; padding-top: 1rem; border-top: 1px solid var(--linea); font-size: 0.95rem; color: var(--texto-suave); }
+.prosa sup a { text-decoration: none; font-family: var(--f-ui); font-size: 0.75em; padding-inline: 0.1em; }
+
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation: none !important; } }

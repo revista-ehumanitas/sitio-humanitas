@@ -1,0 +1,128 @@
+# Panel de carga (Sveltia CMS). Cada carga es un commit en GitHub.
+# Los campos replican los esquemas de src/content.config.ts: si se cambia uno, se cambia el otro.
+backend:
+  name: github
+  repo: revista-ehumanitas/sitio-humanitas
+  branch: main
+  commit_messages:
+    create: 'Carga: nueva {{collection}} «{{slug}}»'
+    update: 'Carga: actualiza {{collection}} «{{slug}}»'
+    delete: 'Carga: elimina {{collection}} «{{slug}}»'
+    uploadMedia: 'Carga: sube archivo «{{path}}»'
+    deleteMedia: 'Carga: elimina archivo «{{path}}»'
+
+app_title: Panel de carga · Humanitas
+publish_mode: simple
+media_folder: ''
+public_folder: ''
+
+collections:
+  - name: ediciones
+    label: Ediciones
+    label_singular: Edición
+    folder: src/content/ediciones
+    path: '{{slug}}/edicion'
+    slug: '{{numero}}'
+    identifier_field: numero
+    filter: { field: numero, pattern: '.+' }
+    media_folder: ''
+    public_folder: '.'
+    summary: 'N.º {{numero}} · {{periodo}} ({{estado}})'
+    create: true
+    delete: false
+    fields:
+      - { name: numero, label: Número, widget: number, value_type: int, min: 1, hint: 'Es también el nombre de la carpeta de la edición. No se cambia después de publicar.' }
+      - { name: anio, label: Año, widget: number, value_type: int, min: 2025 }
+      - { name: periodo, label: Período impreso en la tapa, widget: string, hint: 'Por ejemplo: Febrero - Marzo 2027' }
+      - { name: fecha_publicacion, label: Fecha de publicación, widget: datetime, time_format: false, date_format: 'YYYY-MM-DD', format: 'YYYY-MM-DD' }
+      - { name: titulo, label: Título o tema (opcional), widget: string, required: false }
+      - { name: portada, label: Portada, widget: image, choose_url: false }
+      - { name: portada_alt, label: Texto alternativo de la portada, widget: string, hint: 'Describe la imagen para personas que no la ven.' }
+      - { name: portada_credito, label: Crédito de la portada (opcional), widget: string, required: false }
+      - { name: pdf, label: PDF completo de la edición, widget: file, choose_url: false, hint: 'Hasta 20 MiB. El nombre se escribe en minúsculas, sin espacios ni tildes (por ejemplo: humanitas-12.pdf).' }
+      - name: equipo
+        label: Equipo editorial de esta edición
+        widget: list
+        required: false
+        summary: '{{fields.rol}}'
+        fields:
+          - { name: rol, label: Rol, widget: string }
+          - { name: nombres, label: Nombres, widget: list, field: { name: nombre, label: Nombre y apellido, widget: string } }
+      - { name: estado, label: Estado, widget: select, options: [{ label: Borrador (no se publica), value: borrador }, { label: Publicado, value: publicado }], default: borrador }
+      - { name: body, label: Editorial o presentación (opcional), widget: markdown, required: false }
+
+  - name: articulos
+    label: Artículos y piezas
+    label_singular: Artículo
+    folder: src/content/ediciones
+    path: '{{edicion}}/articulos/{{slug}}'
+    slug: '{{slug}}'
+    identifier_field: slug
+    filter: { field: seccion, pattern: '.+' }
+    media_folder: ''
+    public_folder: '.'
+    summary: '{{titulo}} ({{estado}})'
+    create: true
+    delete: false
+    fields:
+      - { name: edicion, label: Número de la edición, widget: number, value_type: int, min: 1, hint: 'La edición tiene que existir. Es el nombre de la carpeta donde se guarda la pieza.' }
+      - { name: titulo, label: Título, widget: string }
+      - { name: subtitulo, label: Subtítulo (opcional), widget: string, required: false }
+      - { name: slug, label: Nombre para la dirección web, widget: string, pattern: ['^[a-z0-9]+(-[a-z0-9]+)*$', 'Solo minúsculas sin tildes, números y guiones (por ejemplo: dos-hombres-mismo-proposito). Una vez publicado, no se cambia.'] }
+      - { name: autores, label: Autores, widget: relation, collection: autores, value_field: '{{slug}}', search_fields: [nombre], display_fields: [nombre], multiple: true, hint: 'Si el autor no está en la lista, primero se crea en «Autores».' }
+      - name: seccion
+        label: Sección
+        widget: select
+        options:
+          - { label: Entrevistas, value: entrevistas }
+          - { label: El Atril, value: el-atril }
+          - { label: El Ágora, value: el-agora }
+          - { label: La Reseña, value: la-resena }
+          - { label: El Aleph, value: el-aleph }
+          - { label: Laboratorio de Ficción, value: laboratorio-de-ficcion }
+          - { label: La Galería, value: la-galeria }
+      - { name: orden, label: Orden dentro de la edición (opcional), widget: number, value_type: int, min: 1, required: false }
+      - { name: paginas, label: Páginas en la edición impresa, widget: object, fields: [{ name: inicio, label: Primera página, widget: number, value_type: int, min: 1 }, { name: fin, label: Última página, widget: number, value_type: int, min: 1 }] }
+      - { name: pdf, label: PDF de la pieza, widget: file, choose_url: false, required: false, hint: 'Nombre en minúsculas, sin espacios ni tildes.' }
+      - { name: resumen, label: Resumen (opcional), widget: text, required: false }
+      - { name: abstract, label: Abstract en inglés (opcional), widget: text, required: false }
+      - { name: palabras_clave, label: Palabras clave, widget: list, required: false, field: { name: palabra, label: Palabra clave, widget: string } }
+      - { name: keywords, label: Keywords en inglés, widget: list, required: false, field: { name: keyword, label: Keyword, widget: string } }
+      - { name: idioma, label: Idioma, widget: select, options: [{ label: Español, value: es }, { label: Inglés, value: en }, { label: Portugués, value: pt }], default: es }
+      - { name: imagen, label: Imagen (obligatoria en La Galería), widget: image, choose_url: false, required: false }
+      - { name: imagen_alt, label: Texto alternativo de la imagen (obligatorio en La Galería), widget: string, required: false }
+      - { name: tecnica, label: Técnica (La Galería), widget: string, required: false }
+      - { name: doi, label: DOI (opcional), widget: string, required: false, pattern: ['^10\.\d{4,9}/\S+$', 'Tiene que empezar con 10. (por ejemplo: 10.1234/abcd).'] }
+      - { name: estado, label: Estado, widget: select, options: [{ label: Borrador (no se publica), value: borrador }, { label: Publicado, value: publicado }], default: borrador }
+      - { name: body, label: Texto de la pieza (opcional; puede haber solo PDF), widget: markdown, required: false }
+
+  - name: autores
+    label: Autores
+    label_singular: Autor
+    folder: src/content/autores
+    slug: '{{nombre}}'
+    identifier_field: nombre
+    extension: md
+    format: frontmatter
+    create: true
+    delete: false
+    summary: '{{nombre}}'
+    fields:
+      - { name: nombre, label: Nombre tal como firma, widget: string, hint: 'Los seudónimos y los nombres de pila se publican como la persona firma.' }
+      - { name: nombre_cita, label: 'Forma para citar, estilo APA (opcional)', widget: string, required: false, hint: 'Apellido, N. N. Se completa cuando el apellido es compuesto (por ejemplo: Lingua Dahan, C.).' }
+      - { name: afiliacion, label: Afiliación (opcional), widget: string, required: false }
+      - { name: orcid, label: ORCID (opcional), widget: string, required: false, pattern: ['^\d{4}-\d{4}-\d{4}-\d{3}[\dX]$', 'Formato 0000-0000-0000-0000.'] }
+
+  - name: paginas
+    label: Páginas institucionales
+    label_singular: Página
+    folder: src/content/paginas
+    slug: '{{slug}}'
+    create: false
+    delete: false
+    summary: '{{titulo}}'
+    fields:
+      - { name: titulo, label: Título, widget: string }
+      - { name: descripcion, label: Descripción breve, widget: string }
+      - { name: actualizado, label: Fecha de actualización, widget: datetime, time_format: false, date_format: 'YYYY-MM-DD', format: 'YYYY-MM-DD' }
+      - { name: body, label: Texto, widget: markdown }

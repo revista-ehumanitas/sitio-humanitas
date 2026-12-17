@@ -1,0 +1,98 @@
+---
+import type { GetStaticPaths } from 'astro';
+import { render } from 'astro:content';
+import Base from '../../../layouts/Base.astro';
+import Portada from '../../../components/Portada.astro';
+import Sumario from '../../../components/Sumario.astro';
+import { ediciones, articulos, articulosDe, url, fechaLarga, listaNombres } from '../../../lib/contenido';
+import { REVISTA } from '../../../config/revista';
+
+export const getStaticPaths = (async () => {
+  const arts = await articulos();
+  return (await ediciones()).map((edicion) => ({
+    params: { numero: String(edicion.data.numero) },
+    props: { edicion, arts: articulosDe(arts, edicion.data.numero) },
+  }));
+}) satisfies GetStaticPaths;
+
+const { edicion, arts } = Astro.props;
+const d = edicion.data;
+const { Content } = await render(edicion);
+const jsonld = {
+  '@context': 'https://schema.org',
+  '@type': 'PublicationIssue',
+  issueNumber: String(d.numero),
+  datePublished: d.fecha_publicacion.toISOString().slice(0, 10),
+  ...(d.titulo && { name: d.titulo }),
+  url: new URL(url.edicion(d.numero), Astro.site).href,
+  image: new URL(d.portada.src, Astro.site).href,
+  isPartOf: { '@type': 'Periodical', name: REVISTA.nombre, issn: [REVISTA.issnEnLinea, REVISTA.issnImpreso] },
+  hasPart: arts.map((a) => ({ '@type': 'ScholarlyArticle', headline: a.data.titulo, url: new URL(url.articulo(a), Astro.site).href })),
+};
+---
+
+<Base titulo={`Edición ${d.numero}, ${d.periodo}`} descripcion={`Sumario y PDF de la edición ${d.numero} de la Revista Estudiantil Humanitas (${d.periodo}).`} imagen={d.portada.src} jsonld={jsonld}>
+  <article class="edicion envoltura">
+    <header class="edicion-cabeza">
+      <div class="edicion-portada">
+        <Portada edicion={edicion} prioridad />
+        {d.portada_credito && <p class="meta credito">{d.portada_credito}</p>}
+      </div>
+      <div class="edicion-datos">
+        <p class="meta"><a href="/ediciones/">Ediciones</a></p>
+        <h1><span class="num">#{d.numero}</span> <span class="periodo">{d.periodo}</span></h1>
+        {d.titulo && <p class="tema">{d.titulo}</p>}
+        <p class="meta">Publicada el {fechaLarga(d.fecha_publicacion)}</p>
+        <p><a class="boton" href={url.pdfEdicion(edicion)} download>Descargar la edición completa (PDF)</a></p>
+        <div class="editorial">
+          <h2 class="seccion-nombre">Editorial</h2>
+          <Content />
+        </div>
+      </div>
+    </header>
+
+    <section class="edicion-sumario" aria-labelledby="sumario-titulo">
+      <h2 id="sumario-titulo" class="titulo-bloque">Sumario</h2>
+      <Sumario articulos={arts} nivel={3} />
+    </section>
+
+    {
+      d.equipo.length > 0 && (
+        <section class="equipo" aria-labelledby="equipo-titulo">
+          <h2 id="equipo-titulo" class="titulo-bloque">Equipo editorial de esta edición</h2>
+          <dl>
+            {d.equipo.map((e) => (
+              <div>
+                <dt>{e.rol}</dt>
+                <dd>{listaNombres(e.nombres)}</dd>
+              </div>
+            ))}
+          </dl>
+        </section>
+      )
+    }
+  </article>
+</Base>
+
+<style>
+  .edicion { padding-top: 2rem; }
+  .edicion-cabeza { display: grid; gap: 2rem; }
+  .edicion-portada { max-width: 20rem; }
+  @media (min-width: 60rem) { .edicion-cabeza { grid-template-columns: 20rem 1fr; gap: 3.5rem; } }
+  .credito { margin-top: 0.6rem; }
+  h1 { font-size: var(--t-4); margin: 0.3rem 0 0.5rem; }
+  h1 .num { color: var(--bordo); font-weight: 800; }
+  h1 .periodo { display: block; font-size: var(--t-2); font-weight: 500; }
+  .tema { font-size: var(--t-1); font-style: italic; }
+  .editorial { max-width: var(--medida); margin-top: 2rem; }
+  .editorial .seccion-nombre { margin-bottom: 0.5rem; }
+  .titulo-bloque { font-size: var(--t-3); margin: 3.5rem 0 1.5rem; padding-top: 1rem; border-top: 3px solid var(--bordo); }
+  .edicion-sumario { max-width: 52rem; }
+  dl { display: grid; gap: 0.75rem; margin: 0; font-family: var(--f-ui); font-size: 1rem; }
+  dl div { display: grid; gap: 0.1rem; }
+  @media (min-width: 48rem) { dl div { grid-template-columns: 16rem 1fr; } }
+  dt { color: var(--texto-suave); }
+  dd { margin: 0; }
+  h1 .num { font-weight: 300; font-style: italic; }
+  .titulo-bloque { border-top-width: 1px; font-weight: 400; font-style: italic; }
+</style>

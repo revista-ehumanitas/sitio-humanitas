@@ -1,0 +1,46 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import { articulos, nombreApa } from '../../lib/indices';
+
+const arts = await articulos();
+const cuenta = new Map<string, number>();
+for (const a of arts) for (const x of a.data.autores) cuenta.set(x.id, (cuenta.get(x.id) ?? 0) + 1);
+// Solo autores con al menos un artículo publicado, en orden alfabético por apellido.
+const autores = (await getCollection('autores'))
+  .filter((x) => cuenta.has(x.id))
+  .map((x) => ({ x, clave: nombreApa(x.data.nombre, x.data.nombre_cita) }))
+  .sort((p, q) => p.clave.localeCompare(q.clave, 'es'));
+const porLetra = Map.groupBy(autores, (p) => p.clave[0].toLocaleUpperCase('es').normalize('NFD')[0]);
+---
+
+<Base titulo="Autores" descripcion="Índice de autoras y autores publicados en la Revista Estudiantil Humanitas.">
+  <div class="envoltura pagina">
+    <h1 class="titulo-pagina">Autores</h1>
+    <p class="bajada">{autores.length} autoras y autores publicados, por orden alfabético.</p>
+    {
+      [...porLetra].map(([letra, grupo]) => (
+        <section aria-labelledby={`letra-${letra}`} class="letra">
+          <h2 id={`letra-${letra}`}>{letra}</h2>
+          <ul>
+            {grupo.map(({ x, clave }) => (
+              <li>
+                <a href={`/autores/${x.id}/`}>{clave}</a>
+                <span class="meta"> ({cuenta.get(x.id)})</span>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))
+    }
+  </div>
+</Base>
+
+<style>
+  .letra { display: grid; grid-template-columns: 3rem 1fr; gap: 1rem; padding-block: 1rem; border-top: 1px solid var(--linea); max-width: 52rem; }
+  .letra h2 { font-size: var(--t-2); color: var(--bordo); font-style: italic; }
+  ul { list-style: none; margin: 0; padding: 0; columns: 16rem; column-gap: 2rem; }
+  li { break-inside: avoid; padding-block: 0.2rem; }
+  li a { color: var(--texto); text-decoration: none; font-size: 1.1rem; }
+  li a:hover { color: var(--bordo); text-decoration: underline; }
+</style>

@@ -1,0 +1,287 @@
+---
+import type { GetStaticPaths } from 'astro';
+import { render } from 'astro:content';
+import { Image } from 'astro:assets';
+import Base from '../../../../layouts/Base.astro';
+import ComoCitar from '../../../../components/ComoCitar.astro';
+import ListaArticulos from '../../../../components/ListaArticulos.astro';
+import {
+  ediciones, articulos, articulosDe, autoresDe, url, numeroDeCarpeta, nombreSeccion,
+  listaNombres, relacionados, rangoPaginas, slugificar,
+} from '../../../../lib/contenido';
+import { REVISTA } from '../../../../config/revista';
+
+export const getStaticPaths = (async () => {
+  const eds = await ediciones();
+  const arts = await articulos();
+  return arts.map((articulo) => {
+    const n = numeroDeCarpeta(articulo.id);
+    const hermanos = articulosDe(arts, n);
+    const i = hermanos.indexOf(articulo);
+    return {
+      params: { numero: String(n), slug: articulo.data.slug },
+      props: {
+        articulo,
+        edicion: eds.find((e) => e.data.numero === n)!,
+        anterior: hermanos[i - 1],
+        siguiente: hermanos[i + 1],
+        afines: relacionados(articulo, arts),
+      },
+    };
+  });
+}) satisfies GetStaticPaths;
+
+const { articulo, edicion, anterior, siguiente, afines } = Astro.props;
+const a = articulo.data;
+const e = edicion.data;
+const autores = await autoresDe(articulo);
+const { Content } = await render(articulo);
+const pdf = url.pdfArticulo(articulo);
+const canonica = new URL(url.articulo(articulo), Astro.site).href;
+const pdfAbs = pdf ? new URL(pdf, Astro.site).href : undefined;
+const fecha = e.fecha_publicacion;
+const fechaScholar = `${fecha.getUTCFullYear()}/${String(fecha.getUTCMonth() + 1).padStart(2, '0')}/${String(fecha.getUTCDate()).padStart(2, '0')}`;
+const tituloCompleto = a.subtitulo ? `${a.titulo}: ${a.subtitulo}` : a.titulo;
+
+const jsonld = {
+  '@context': 'https://schema.org',
+  '@type': 'ScholarlyArticle',
+  headline: tituloCompleto,
+  inLanguage: a.idioma,
+  url: canonica,
+  datePublished: fecha.toISOString().slice(0, 10),
+  author: autores.map((x) => ({
+    '@type': 'Person',
+    name: x.data.nombre,
+    ...(x.data.afiliacion && { affiliation: x.data.afiliacion }),
+    ...(x.data.orcid && { sameAs: `https://orcid.org/${x.data.orcid}` }),
+  })),
+  ...(a.resumen && { abstract: a.resumen }),
+  ...(a.palabras_clave.length && { keywords: a.palabras_clave.join(', ') }),
+  pageStart: a.paginas.inicio,
+  pageEnd: a.paginas.fin,
+  ...(a.doi && { identifier: `https://doi.org/${a.doi}` }),
+  isPartOf: {
+    '@type': 'PublicationIssue',
+    issueNumber: String(e.numero),
+    datePublished: fecha.toISOString().slice(0, 10),
+    url: new URL(url.edicion(e.numero), Astro.site).href,
+    isPartOf: { '@type': 'Periodical', name: REVISTA.nombre, issn: [REVISTA.issnEnLinea, REVISTA.issnImpreso] },
+  },
+};
+---
+
+<Base
+  titulo={a.titulo}
+  descripcion={a.resumen?.slice(0, 160) ?? `${a.titulo}, de ${listaNombres(autores.map((x) => x.data.nombre))}. Edición ${e.numero} de ${REVISTA.nombre}.`}
+  tipo="article"
+  imagen={a.imagen?.src ?? edicion.data.portada.src}
+  jsonld={jsonld}
+>
+  <Fragment slot="head">
+    <meta name="citation_title" content={tituloCompleto} />
+    {
+      autores.map((x) => (
+        <>
+          <meta name="citation_author" content={x.data.nombre} />
+          {x.data.afiliacion && <meta name="citation_author_institution" content={x.data.afiliacion} />}
+          {x.data.orcid && <meta name="citation_author_orcid" content={`https://orcid.org/${x.data.orcid}`} />}
+        </>
+      ))
+    }
+    <meta name="citation_publication_date" content={fechaScholar} />
+    <meta name="citation_journal_title" content={REVISTA.nombre} />
+    <meta name="citation_issn" content={REVISTA.issnEnLinea} />
+    <meta name="citation_issn" content={REVISTA.issnImpreso} />
+    <meta name="citation_issue" content={String(e.numero)} />
+    <meta name="citation_firstpage" content={String(a.paginas.inicio)} />
+    <meta name="citation_lastpage" content={String(a.paginas.fin)} />
+    <meta name="citation_language" content={a.idioma} />
+    <meta name="citation_abstract_html_url" content={canonica} />
+    {pdfAbs && <meta name="citation_pdf_url" content={pdfAbs} />}
+    {a.palabras_clave.length > 0 && <meta name="citation_keywords" content={a.palabras_clave.join('; ')} />}
+    {a.doi && <meta name="citation_doi" content={a.doi} />}
+  </Fragment>
+
+  <article class="articulo envoltura" lang={a.idioma} data-pagefind-body>
+    <div hidden data-pagefind-ignore>
+      <span data-pagefind-filter="Edición">{e.numero}</span>
+      <span data-pagefind-filter="Año">{fecha.getUTCFullYear()}</span>
+      <span data-pagefind-filter="Sección">{nombreSeccion(a.seccion)}</span>
+      {autores.map((x) => <span data-pagefind-filter="Autor">{x.data.nombre}</span>)}
+      <span data-pagefind-meta="autores">{listaNombres(autores.map((x) => x.data.nombre))}</span>
+      <span data-pagefind-meta="datos">{`${nombreSeccion(a.seccion)}. Edición ${e.numero}, ${rangoPaginas(a.paginas)}.`}</span>
+    </div>
+    <header class="articulo-cabeza">
+      <p class="meta migas" data-pagefind-ignore>
+        <a href={url.edicion(e.numero)}>Edición {e.numero}, {e.periodo}</a>
+        <span aria-hidden="true">/</span>
+        <a class="seccion-nombre" href={`/secciones/${a.seccion}/`}>{nombreSeccion(a.seccion)}</a>
+      </p>
+      <h1 data-pagefind-meta="title">{a.titulo}</h1>
+      {a.subtitulo && <p class="subtitulo">{a.subtitulo}</p>}
+      <ul class="autores">
+        {
+          autores.map((x) => (
+            <li>
+              <a class="autor-nombre" href={`/autores/${x.id}/`}>
+                {x.data.nombre}
+              </a>
+              {x.data.afiliacion && <span class="autor-afil">{x.data.afiliacion}</span>}
+              {x.data.orcid && (
+                <a class="autor-orcid" href={`https://orcid.org/${x.data.orcid}`} rel="noopener">
+                  ORCID {x.data.orcid}
+                </a>
+              )}
+            </li>
+          ))
+        }
+      </ul>
+      <p class="meta">{rangoPaginas(a.paginas)} de la edición impresa. Publicado el {fecha.toLocaleDateString('es-AR', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })}.</p>
+      {
+        pdf && (
+          <p class="acciones">
+            <a class="boton" href={pdf} download>
+              Descargar PDF
+            </a>
+            <a class="boton boton-secundario" href="#citar-titulo">
+              Cómo citar
+            </a>
+          </p>
+        )
+      }
+    </header>
+
+    {
+      a.imagen && (
+        <figure class="obra">
+          <Image src={a.imagen} alt={a.imagen_alt!} width={1000} widths={[500, 1000, 1600]} sizes="(min-width: 72rem) 68rem, 100vw" />
+          <figcaption class="meta">
+            {a.titulo}, {listaNombres(autores.map((x) => x.data.nombre))}
+            {a.tecnica && `. ${a.tecnica}`}.
+          </figcaption>
+        </figure>
+      )
+    }
+
+    {
+      (a.resumen || a.abstract) && (
+        <section class="resumenes" aria-label="Resumen y palabras clave">
+          {a.resumen && (
+            <div lang="es">
+              <h2 class="seccion-nombre">Resumen</h2>
+              <p>{a.resumen}</p>
+              {a.palabras_clave.length > 0 && (
+                <p class="claves">
+                  <strong>Palabras clave:</strong>{' '}
+                  {a.palabras_clave.map((k, i) => (
+                    <><a href={`/palabras-clave/${slugificar(k)}/`}>{k}</a>{i < a.palabras_clave.length - 1 && '; '}</>
+                  ))}
+                </p>
+              )}
+            </div>
+          )}
+          {a.abstract && (
+            <div lang="en">
+              <h2 class="seccion-nombre">Abstract</h2>
+              <p>{a.abstract}</p>
+              {a.keywords.length > 0 && (
+                <p class="claves">
+                  <strong>Keywords:</strong> {a.keywords.join('; ')}
+                </p>
+              )}
+            </div>
+          )}
+        </section>
+      )
+    }
+
+    <div class="prosa">
+      <Content />
+    </div>
+
+    {
+      pdf && (
+        <details class="visor" data-pagefind-ignore>
+          <summary>Leer el PDF en esta página</summary>
+          <iframe src={pdf} title={`PDF de «${a.titulo}»`} loading="lazy" />
+          <p class="meta">
+            Si el PDF no se muestra, <a href={pdf}>abrirlo en una pestaña nueva</a>.
+          </p>
+        </details>
+      )
+    }
+
+    <ComoCitar
+      datos={{
+        autores: autores.map((x) => ({ nombre: x.data.nombre, nombre_cita: x.data.nombre_cita })),
+        anio: fecha.getUTCFullYear(),
+        titulo: a.titulo,
+        subtitulo: a.subtitulo,
+        numero: e.numero,
+        paginas: a.paginas,
+        url: canonica,
+        doi: a.doi,
+      }}
+    />
+
+    <nav class="vecinos" aria-label="Otros artículos de esta edición" data-pagefind-ignore>
+      {
+        anterior && (
+          <a class="vecino" href={url.articulo(anterior)} rel="prev">
+            <span class="meta">Anterior en la edición</span>
+            <span>{anterior.data.titulo}</span>
+          </a>
+        )
+      }
+      {
+        siguiente && (
+          <a class="vecino vecino-sig" href={url.articulo(siguiente)} rel="next">
+            <span class="meta">Siguiente en la edición</span>
+            <span>{siguiente.data.titulo}</span>
+          </a>
+        )
+      }
+    </nav>
+
+    {
+      afines.length > 0 && (
+        <section class="afines" aria-labelledby="afines-titulo" data-pagefind-ignore>
+          <h2 id="afines-titulo">Artículos relacionados</h2>
+          <ListaArticulos articulos={afines} />
+        </section>
+      )
+    }
+  </article>
+</Base>
+
+<style>
+  .articulo { padding-top: 2rem; }
+  .articulo > * { max-width: var(--medida); }
+  .articulo > .obra, .articulo > .afines { max-width: none; }
+  .migas { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: baseline; }
+  .migas .seccion-nombre { text-decoration: none; }
+  h1 { color: var(--texto); font-weight: 500; letter-spacing: -0.015em; font-size: clamp(2.2rem, 6vw, 3.5rem); margin: 0.75rem 0 0.5rem; }
+  .subtitulo { font-size: var(--t-1); font-style: italic; }
+  .autores { list-style: none; padding: 0; margin: 1.25rem 0; display: grid; gap: 0.6rem; }
+  .autores li { display: grid; }
+  .autor-nombre { font-weight: 600; font-size: var(--t-1); color: var(--texto); text-decoration: none; }
+  .autor-nombre:hover { color: var(--bordo); text-decoration: underline; }
+  .autor-afil, .autor-orcid { font-family: var(--f-ui); font-size: 0.95rem; color: var(--texto-suave); }
+  .autor-orcid { color: var(--bordo); }
+  .acciones { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+  .obra { margin: 2rem 0; }
+  .obra figcaption { margin-top: 0.75rem; }
+  .resumenes { display: grid; gap: 1.5rem; margin: 2.5rem 0; padding: 1.5rem 0; border-block: 1px solid var(--linea); font-size: 1.05rem; }
+  .claves { font-size: 1rem; }
+  .claves strong { color: var(--bordo); font-weight: 600; }
+  .visor { margin-top: 3rem; border: 1px solid var(--linea); padding: 0.75rem 1rem; }
+  .visor summary { font-family: var(--f-ui); cursor: pointer; color: var(--bordo); }
+  .visor iframe { width: 100%; height: 80vh; border: 1px solid var(--linea); margin-top: 1rem; background: #fff; }
+  .visor .meta { margin: 0.5rem 0 0; }
+  .vecinos { display: grid; gap: 1rem; margin-top: 4rem; padding-top: 1.5rem; border-top: 1px solid var(--bordo); }
+  @media (min-width: 48rem) { .vecinos { grid-template-columns: 1fr 1fr; } .vecino-sig { text-align: right; grid-column: 2; } }
+  .vecino { display: grid; gap: 0.2rem; text-decoration: none; font-family: var(--f-titulos); font-size: var(--t-1); }
+  .afines { margin-top: 4rem; }
+  .afines h2 { font-size: var(--t-2); font-style: italic; font-weight: 400; margin-bottom: 1.25rem; }
+</style>

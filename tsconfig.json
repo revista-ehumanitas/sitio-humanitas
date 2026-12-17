@@ -1,0 +1,5 @@
+{
+  "extends": "astro/tsconfigs/strict",
+  "include": [".astro/types.d.ts", "**/*"],
+  "exclude": ["dist", "public", "pdfs", "migracion", "ref", "tests", "playwright.config.ts", "test-results", "playwright-report"]
+}

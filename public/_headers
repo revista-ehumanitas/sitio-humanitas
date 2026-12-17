@@ -1,0 +1,23 @@
+# Headers de seguridad (formato de Cloudflare). Lo prueba tests/headers.spec.ts.
+# La CSP de contenido (hashes de scripts y estilos) la inserta Astro en cada página
+# con <meta>; aquí va lo que <meta> no admite (frame-ancestors) y el resto de headers.
+
+/*
+  Content-Security-Policy: frame-ancestors 'self'
+  Strict-Transport-Security: max-age=31536000; includeSubDomains
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: accelerometer=(), autoplay=(), camera=(), display-capture=(), geolocation=(), gyroscope=(), magnetometer=(), microphone=(), payment=(), usb=(), interest-cohort=()
+  Cross-Origin-Opener-Policy: same-origin
+  Cross-Origin-Resource-Policy: same-origin
+
+# El panel no se puede incrustar en ningún sitio y no se indexa.
+/admin/*
+  ! Content-Security-Policy
+  Content-Security-Policy: frame-ancestors 'none'
+  X-Robots-Tag: noindex, nofollow
+  Cache-Control: no-store
+
+# Los PDF y las imágenes subidos no cambian de contenido en una misma URL.
+/_astro/*
+  Cache-Control: public, max-age=31536000, immutable

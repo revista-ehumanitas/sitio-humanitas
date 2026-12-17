@@ -1,0 +1,27 @@
+---
+import { Image } from 'astro:assets';
+import type { Edicion } from '../lib/contenido';
+
+interface Props {
+  edicion: Edicion;
+  ancho?: number;
+  prioridad?: boolean;
+}
+const { edicion, ancho = 480, prioridad = false } = Astro.props;
+const { portada, portada_alt } = edicion.data;
+---
+
+<Image
+  class="portada"
+  src={portada}
+  alt={portada_alt}
+  width={ancho}
+  widths={[ancho / 2, ancho, ancho * 2].map(Math.round)}
+  sizes={`(min-width: 48rem) ${ancho}px, 90vw`}
+  loading={prioridad ? 'eager' : 'lazy'}
+  fetchpriority={prioridad ? 'high' : 'auto'}
+/>
+
+<style>
+  .portada { aspect-ratio: 210 / 297; object-fit: cover; width: 100%; box-shadow: 0 1px 2px rgb(42 29 26 / 0.18), 0 12px 28px -14px rgb(42 29 26 / 0.45); }
+</style>
