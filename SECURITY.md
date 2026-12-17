@@ -2,7 +2,7 @@
 
 ## Cómo avisar de un problema
 
-Escribir a **CORREO-DE-LA-REVISTA** (pendiente: casilla institucional o compartida) con el asunto «Seguridad Humanitas». Conviene indicar la dirección de la página, qué se vio y cuándo. No hace falta adjuntar datos personales. Se responde dentro de los 7 días.
+Usar el **reporte privado de GitHub**: https://github.com/revista-ehumanitas/sitio-humanitas/security/advisories/new (pestaña *Security* del repositorio → *Report a vulnerability*). Solo lo ven las personas administradoras. Conviene indicar la dirección de la página, qué se vio y cuándo. No hace falta adjuntar datos personales. Se responde dentro de los 7 días.
 
 ## Qué hacer ante un incidente
 

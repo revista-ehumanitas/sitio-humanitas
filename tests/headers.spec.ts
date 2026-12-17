@@ -16,6 +16,7 @@ for (const ruta of RUTAS) {
     expect(h['permissions-policy']).toContain('geolocation=()');
     expect(h['content-security-policy']).toContain("frame-ancestors 'self'");
     expect(h['cross-origin-opener-policy']).toBe('same-origin');
+    expect(h['cache-control']).toBe('public, max-age=0, must-revalidate');
   });
 }
 
@@ -34,4 +35,11 @@ test('la CSP de las páginas no permite scripts ni estilos en línea sin hash', 
   expect(script).not.toContain("'unsafe-inline'");
   expect(script).not.toContain("'unsafe-eval'");
   expect(csp).not.toMatch(/default-src[^;]*\*/);
+});
+
+test('los archivos con hash de /_astro/ se guardan un año', async ({ request }) => {
+  const html = await (await request.get('/')).text();
+  const css = html.match(/\/_astro\/[^"']+\.css/)?.[0];
+  expect(css).toBeTruthy();
+  expect((await request.get(css!)).headers()['cache-control']).toBe('public, max-age=31536000, immutable');
 });

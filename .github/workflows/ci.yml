@@ -1,6 +1,7 @@
 name: CI
 on:
   push:
+    branches: [main]
   pull_request:
 permissions:
   contents: read
@@ -50,10 +51,17 @@ jobs:
       - run: npm ci && npm run build
       - run: node scripts/servidor-local.mjs 4400 &
       - name: ZAP baseline
+        # ZAP sale con código 2 si hay advertencias; eso no falla el job. El criterio
+        # (sin Media o Alta sin justificar) lo aplica el paso siguiente.
         run: |
           mkdir -p zap-out && chmod 777 zap-out
+          set +e
           docker run --rm --network host -v "$PWD/zap-out:/zap/wrk:rw" ghcr.io/zaproxy/zaproxy:stable \
             zap-baseline.py -t http://localhost:4400 -m 3 -r zap.html -J zap.json
+          codigo=$?
+          [ "$codigo" -le 2 ] || exit "$codigo"
+      - name: Evaluar alertas (Media o Alta sin justificar fallan)
+        run: node scripts/evaluar-zap.mjs zap-out/zap.json
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: informe-zap, path: zap-out/, retention-days: 14 }

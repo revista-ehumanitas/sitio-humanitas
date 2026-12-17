@@ -1,0 +1,3 @@
+{
+  "10055": "Solo en /admin/: Sveltia CMS aplica estilos en línea y necesita style-src 'unsafe-inline'. Los scripts siguen con script-src 'self' (sin unsafe-inline ni unsafe-eval), la página tiene noindex, no se puede incrustar y el resto del sitio usa hashes. Revisar al actualizar Sveltia."
+}
