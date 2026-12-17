@@ -1,3 +1,10 @@
 {
-  "10055": "Solo en /admin/: Sveltia CMS aplica estilos en línea y necesita style-src 'unsafe-inline'. Los scripts siguen con script-src 'self' (sin unsafe-inline ni unsafe-eval), la página tiene noindex, no se puede incrustar y el resto del sitio usa hashes. Revisar al actualizar Sveltia."
+  "10055": {
+    "solo_en": ["/admin/"],
+    "motivo": "Solo en /admin/: Sveltia CMS aplica estilos en línea y necesita style-src 'unsafe-inline'. Los scripts siguen con script-src 'self' (sin unsafe-inline ni unsafe-eval), la página tiene noindex, no se puede incrustar y el resto del sitio usa hashes. Revisar al actualizar Sveltia."
+  },
+  "90003": {
+    "solo_en": ["/admin/cms/sveltia-cms.js"],
+    "motivo": "Falso positivo probable: ZAP señala el archivo JavaScript de Sveltia, no una página. El código contiene una plantilla de texto «<link rel=\"stylesheet\" href=\"${...}\">» para la vista previa, que ZAP parece interpretar como una etiqueta. El <script> real del panel en /admin/ es del mismo origen y lleva integrity (SRI), verificado por tests/admin.spec.ts."
+  }
 }
