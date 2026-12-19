@@ -165,3 +165,8 @@ src/content/ediciones/005/
 - **Motivo:** con red simulada de 4G lenta, las fuentes compiten por el ancho de banda con la portada y el texto, y retrasan el LCP. Sin las fuentes el puntaje es 99.
 - **Costo:** los títulos grandes ya no ajustan el trazo según el tamaño. Captura de control: `capturas/2026-12-16-tipografias-reducidas-articulo.png`. Los originales siguen en el historial de Git.
 - **Pendiente:** Lighthouse oscila entre 77 y 100 según la corrida contra el servidor local, sin compresión. Se vuelve a medir contra el preview de Cloudflare.
+
+## D-031 · 2026-12-18 · Sveltia CMS fijado en 5.0.6; Dependabot lo ignora salvo seguridad · firme
+- **Hallazgo:** al probar la 5.7.5, `scripts/copiar-cms.mjs` falla a propósito porque las URL de fuentes de la CDN cambiaron de versión, y el código nuevo suma pedidos a `unpkg.com` (`@sveltia/ui`, `dist/`, `@shikijs`, esquema) que la CSP del panel bloquearía. En el momento de la prueba ya existía la 5.11.0: el paquete publica casi todos los días.
+- **Decisión:** se mantiene la 5.0.6 (verificada: panel sin pedidos a terceros, con SRI). `dependabot.yml` ignora las actualizaciones de versión de `@sveltia/cms`; las de seguridad siguen llegando. Se revisa a mano una vez por trimestre o ante un aviso de seguridad, adaptando el script y corriendo `tests/admin.spec.ts`.
+- **También:** Dependabot ignora las versiones mayores de `@types/node` (deben coincidir con `.nvmrc`) y de `typescript`.

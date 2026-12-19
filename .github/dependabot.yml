@@ -6,6 +6,17 @@ updates:
     open-pull-requests-limit: 10
     groups:
       astro: { patterns: ["astro", "@astrojs/*"] }
+    ignore:
+      # Sveltia CMS publica casi a diario y cada versión puede traer pedidos a servicios
+      # externos que scripts/copiar-cms.mjs tiene que reemplazar (ver D-031). Se revisa a mano.
+      # Las actualizaciones de seguridad de Dependabot siguen llegando igual.
+      - dependency-name: "@sveltia/cms"
+      # Los tipos de Node tienen que coincidir con la versión de Node del proyecto (.nvmrc).
+      - dependency-name: "@types/node"
+        update-types: ["version-update:semver-major"]
+      # Versiones mayores de TypeScript: se prueban a propósito, no automáticamente.
+      - dependency-name: "typescript"
+        update-types: ["version-update:semver-major"]
   - package-ecosystem: github-actions
     directory: /
     schedule: { interval: weekly }
