@@ -11,5 +11,6 @@ export default defineConfig({
     { name: 'escritorio', use: { ...devices['Desktop Chrome'], viewport: { width: 1366, height: 900 } } },
     { name: 'celular', use: { ...devices['Pixel 7'] } },
   ],
-  webServer: { command: 'node scripts/servidor-local.mjs 4321', url: 'http://localhost:4321', reuseExistingServer: !process.env.CI },
+  // Con BASE_URL (sitio publicado) no se levanta el servidor local.
+  webServer: process.env.BASE_URL ? undefined : { command: 'node scripts/servidor-local.mjs 4321', url: 'http://localhost:4321', reuseExistingServer: !process.env.CI },
 });

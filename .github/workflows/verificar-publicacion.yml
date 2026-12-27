@@ -1,0 +1,51 @@
+name: Verificar publicación
+# Se corre a mano (Actions → Verificar publicación → Run workflow) sobre el sitio publicado:
+# headers de seguridad, Lighthouse en celular y ZAP baseline (pasivo).
+on:
+  workflow_dispatch:
+    inputs:
+      url:
+        description: Dirección completa del sitio, sin barra final (https://...)
+        required: true
+permissions:
+  contents: read
+jobs:
+  headers:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: { node-version-file: .nvmrc, cache: npm }
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - name: Headers de seguridad sobre el sitio publicado
+        run: npx playwright test tests/headers.spec.ts --project=escritorio
+        env:
+          BASE_URL: ${{ inputs.url }}
+  lighthouse:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: { node-version-file: .nvmrc }
+      - name: Lighthouse en celular (mediana de 3 corridas)
+        run: node scripts/lighthouse-url.mjs "${{ inputs.url }}" 3
+  zap:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: { node-version-file: .nvmrc }
+      - name: ZAP baseline (pasivo)
+        run: |
+          mkdir -p zap-out && chmod 777 zap-out
+          set +e
+          docker run --rm -v "$PWD/zap-out:/zap/wrk:rw" ghcr.io/zaproxy/zaproxy:stable \
+            zap-baseline.py -t "${{ inputs.url }}" -m 3 -r zap.html -J zap.json
+          codigo=$?
+          [ "$codigo" -le 2 ] || exit "$codigo"
+      - name: Evaluar alertas (Media o Alta sin justificar fallan)
+        run: node scripts/evaluar-zap.mjs zap-out/zap.json
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with: { name: informe-zap-publicado, path: zap-out/, retention-days: 14 }
