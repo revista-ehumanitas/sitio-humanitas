@@ -1,0 +1,13 @@
+{
+  // Sitio estático de Humanitas servido con Workers + assets estáticos (D-032).
+  // El nombre define la dirección provisoria: humanitas.<subdominio-de-la-cuenta>.workers.dev
+  "name": "humanitas",
+  "compatibility_date": "2026-12-27",
+  "assets": {
+    "directory": "./dist/",
+    // Páginas que no existen: se sirve dist/404.html con estado 404.
+    "not_found_handling": "404-page",
+    // Carpetas con index.html y barra final (coincide con trailingSlash: 'always' de Astro).
+    "html_handling": "auto-trailing-slash"
+  }
+}

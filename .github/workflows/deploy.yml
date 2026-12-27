@@ -1,0 +1,48 @@
+name: Deploy
+# Publica en Cloudflare solo cuando el CI terminó en verde sobre un push a main
+# (calidad, secretos y zap). Un check en rojo bloquea el deploy.
+on:
+  workflow_run:
+    workflows: ["CI"]
+    types: [completed]
+permissions:
+  contents: read
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+jobs:
+  deploy:
+    if: >-
+      github.event.workflow_run.conclusion == 'success' &&
+      github.event.workflow_run.event == 'push' &&
+      github.event.workflow_run.head_branch == 'main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.workflow_run.head_sha }}
+      - uses: actions/setup-node@v7
+        with: { node-version-file: .nvmrc, cache: npm }
+      - run: sudo apt-get update && sudo apt-get install -y qpdf poppler-utils
+      - run: npm ci
+      - name: Construir el sitio
+        run: npm run build
+        env:
+          # Dirección pública del sitio (variable del repositorio). Mientras no haya dominio
+          # propio se usa la provisoria de workers.dev.
+          SITE_URL: ${{ vars.SITE_URL || 'https://humanitas.example' }}
+      - name: Sitio provisorio sin indexar
+        # Mientras la dirección sea de workers.dev (o no esté definida), se pide a los
+        # buscadores que no indexen: las URL canónicas todavía no son las definitivas.
+        if: ${{ vars.SITE_URL == '' || contains(vars.SITE_URL, 'workers.dev') }}
+        run: |
+          {
+            echo ""
+            echo "/*"
+            echo "  X-Robots-Tag: noindex, nofollow"
+          } >> dist/_headers
+      - name: Publicar en Cloudflare
+        uses: cloudflare/wrangler-action@v4
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
