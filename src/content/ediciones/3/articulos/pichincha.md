@@ -7,6 +7,7 @@ orden: 14
 paginas: { inicio: 48, fin: 48 }
 pdf: pichincha.pdf
 imagen: ./pichincha.jpg
-imagen_alt: "Página de La Galería con la obra «Pichincha», de Camila Lingua Dahan."
+imagen_alt: "Silueta de un edificio y de broches en una soga, contra un cielo de atardecer anaranjado."
+imagen_leyenda: "Pentax K1000, rollo 35 mm Kodak color"
 estado: publicado
 ---

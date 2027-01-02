@@ -7,6 +7,9 @@ orden: 19
 paginas: { inicio: 93, fin: 93 }
 pdf: fotografias.pdf
 imagen: ./fotografias.jpg
-imagen_alt: "Página de La Galería con la obra «Fotografías», de Camila Lingua Dahan."
+imagen_alt: "Gato de pelo largo sentado al sol, mirando a un costado."
+imagenes_extra:
+  - imagen: ./fotografias-2.jpg
+    alt: "Mandarina y un trozo de cáscara con sombras marcadas sobre una mesa blanca."
 estado: publicado
 ---

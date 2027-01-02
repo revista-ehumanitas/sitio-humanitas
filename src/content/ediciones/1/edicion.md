@@ -4,7 +4,7 @@ anio: 2025
 periodo: "Marzo - Abril 2025"
 fecha_publicacion: 2025-03-20
 portada: ./portada.jpg
-portada_alt: "Portada de la edición 1 de la Revista Estudiantil Humanitas."
+portada_alt: "Portada de la edición 1: un músico de chaleco de jean sin mangas toca una guitarra eléctrica y mira hacia arriba, delante de una bandera de Estados Unidos."
 pdf: humanitas-01.pdf
 equipo:
   - rol: "Coordinador General"

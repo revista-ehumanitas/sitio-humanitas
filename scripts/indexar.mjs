@@ -37,7 +37,9 @@ for (const ruta of html(DIST)) {
   const url = '/' + relative(DIST, ruta).replaceAll('\\', '/').replace(/index\.html$/, '');
   // Las páginas de artículo son /ediciones/N/slug/ y su PDF está en /ediciones/N/slug.pdf.
   const pdf = join(DIST, url.replace(/\/$/, '') + '.pdf');
-  if (/^\/ediciones\/[^/]+\/[^/]+\/$/.test(url) && existsSync(pdf) && contenido.includes('data-pagefind-body')) {
+  // En La Galería no se suma: las hojas traen texto de otras obras o restos ocultos de la plantilla, y la ficha ya lo tiene.
+  const galeria = /data-pagefind-filter="Sección"[^>]*>La Galería</.test(contenido);
+  if (!galeria && /^\/ediciones\/[^/]+\/[^/]+\/$/.test(url) && existsSync(pdf) && contenido.includes('data-pagefind-body')) {
     const texto = await textoPdf(pdf);
     if (texto) {
       contenido = contenido.replace('</article>', `<div>${escapar(texto)}</div></article>`);

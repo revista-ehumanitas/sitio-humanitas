@@ -170,3 +170,63 @@ src/content/ediciones/005/
 - **Hallazgo:** al probar la 5.7.5, `scripts/copiar-cms.mjs` falla a propósito porque las URL de fuentes de la CDN cambiaron de versión, y el código nuevo suma pedidos a `unpkg.com` (`@sveltia/ui`, `dist/`, `@shikijs`, esquema) que la CSP del panel bloquearía. En el momento de la prueba ya existía la 5.11.0: el paquete publica casi todos los días.
 - **Decisión:** se mantiene la 5.0.6 (verificada: panel sin pedidos a terceros, con SRI). `dependabot.yml` ignora las actualizaciones de versión de `@sveltia/cms`; las de seguridad siguen llegando. Se revisa a mano una vez por trimestre o ante un aviso de seguridad, adaptando el script y corriendo `tests/admin.spec.ts`.
 - **También:** Dependabot ignora las versiones mayores de `@types/node` (deben coincidir con `.nvmrc`) y de `typescript`.
+
+## D-032 · 2026-12-20 · Hosting en Cloudflare (Workers con assets estáticos); dominio propio a nombre de Lucas Marcelo Canteros; panel con token personal · firme
+- **Hosting:** Cloudflare, Workers con assets estáticos, plan gratuito. Límites verificados en la documentación oficial el 2026-12-19: 25 MiB por archivo y 20 000 archivos por versión; las solicitudes a assets estáticos son gratuitas e ilimitadas. El sitio construido tiene 963 archivos y ningún PDF pasa de 15 MiB. Alternativa: Netlify (también sirve `_headers`); se descarta por no aportar nada que Cloudflare no dé y por separar hosting y DNS.
+- **Cómo se publica:** el deploy sale de GitHub Actions, después de que `calidad`, `secretos` y `zap` pasan, con una credencial de Cloudflare guardada como secreto del repositorio. Así «un check en rojo bloquea el deploy» y no depende de que el build de Cloudflare tenga `qpdf`, que el validador necesita.
+- **Dominio:** propio, no subdominio de la UNSAM, bajo `.com.ar` (NIC Argentina, 2026-12-24). Titular deseado: **Revista Estudiantil Humanitas** (2026-12-24, reemplaza a Lucas Marcelo Canteros). NIC Argentina pide que el titular tenga CUIT o CUIL; si la revista no tiene CUIT propio, el titular legal del trámite tiene que ser una persona con CUIL (el responsable técnico tiene CUIL y clave fiscal) hasta que la revista o una institución con CUIT pueda serlo. A confirmar en el trámite.
+- **Riesgo registrado:** la sección 9 pide que dominio, hosting y GitHub estén a nombre de la revista o la institución y no de una persona, para sobrevivir a los cambios de equipo. Mitigación: usar el email compartido de la revista como contacto del dominio y de la cuenta de Cloudflare, 2FA, al menos un segundo administrador y dejar escrito en `docs/` cómo transferir la titularidad. Se revisa al cerrar el proyecto.
+- **Panel:** alcanza con el token personal de GitHub (sin autenticador OAuth propio).
+- **Puntos abiertos de la fase 4:** el responsable técnico los desestima por ahora; se revisan todos al finalizar el proyecto.
+
+## D-033 · 2026-12-27 · Overrides de `domutils` y `css-what` por alertas de `npm audit` · firme
+- **Hallazgo:** el 2026-12-27 `npm audit` pasó a marcar 2 vulnerabilidades **altas** en `domutils` (≤ 4.0.2) además de las moderadas de `css-what`. Llegan por `svgo` → `css-select`, dependencia de `astro` y `@sveltia/cms`. El CI quedó en rojo en `calidad` y el deploy no se ejecutó, como corresponde. El arreglo que propone npm (`npm audit fix --force`) instalaría `@sveltia/cms@0.220.0` y `astro@5.15.9`, versiones muy anteriores: se descarta.
+- **Decisión:** en `package.json`, `overrides`: `domutils` 4.1.2 y `css-what` 8.1.0, que son las versiones corregidas. Resultado: `npm audit` sin vulnerabilidades, build sin errores, 70 de 70 pruebas, y una prueba de `svgo` con selectores CSS que sigue funcionando.
+- **Alcance:** esos paquetes se usan solo al construir (optimización de SVG) y el sitio no procesa SVG de terceros; el riesgo real era bajo, pero el criterio de la sección 10 se cumple corrigiendo y no justificando.
+- **Revisar:** quitar los `overrides` cuando `svgo` o `css-select` pidan por sí solos versiones corregidas.
+
+## D-034 · 2027-01-01 · Color propio por sección, tomado del impreso · firme
+
+- **Decisión:** cada sección usa su color en todo el sitio (sumarios, listas, resultados de búsqueda, página de sección y ficha del artículo). Entrevistas #0E643A, El Atril #AE1120, El Ágora #CD5225, La Reseña #8A4821, El Aleph #3491A6, Laboratorio de Ficción #751F75, La Galería #5D6264. Se suma la pestaña con ícono que abre cada pieza en el impreso.
+- **Fuente:** sumarios de las ediciones 5 a 11. Donde el impreso varía se eligió un valor legible: La Reseña, el de la edición 11; La Galería, el de las ediciones 5 y 6 (desde la 7 es un gris más claro, #9D9C9C, que no se lee bien en pantalla).
+- **Accesibilidad:** El Ágora y El Aleph se oscurecen cuando son texto, y en modo oscuro todos tienen una versión clara (WCAG AA, con test). El bordó sigue siendo el color de la revista en cabecera, pie y portada.
+- **Dónde:** `src/styles/secciones.css` y `src/components/Pestana.astro`. Una sección nueva sin color hace fallar un test.
+
+## D-035 · 2027-01-01 · Página de cookies sin cartel de aceptación · firme
+
+- **Decisión:** página `/cookies/` enlazada en el pie, sin cartel. **Motivo:** el sitio no guarda nada en el navegador de quien lee (hay un test que lo verifica). Si se agrega una herramienta que use cookies, primero hay que actualizar la página.
+
+## D-036 · 2027-01-01 · Título e idioma de los PDF al construir el sitio · firme
+
+- **Decisión:** `scripts/titular-pdf.mjs` los escribe con `qpdf` sobre `dist/`, sin tocar los originales, así vale también para lo cargado desde el panel. Las etiquetas de estructura solo se pueden agregar al exportar desde el programa de maquetado.
+
+## D-037 · 2027-01-01 · Sitio siempre oscuro · firme (pedido de Lucas; reemplaza el modo claro/oscuro automático de D-017)
+
+- **Decisión:** fondo negro con un degradé leve a gris, igual para todas las personas. El rojo del impreso (#AE1120) se usa en superficies; como texto, su versión clara, porque el original no se lee sobre negro. Al imprimir, la página sale en papel blanco.
+- **También:** nombre completo en la cabecera, menú de texto simple con «Cómo publicar» como único botón de color y la búsqueda como ícono (referencia: 421.news), botones redondeados, marco con reflejo en la última edición y portadas que se elevan al pasar el mouse (sin movimiento para quien lo desactiva en su dispositivo).
+
+## D-038 · 2027-01-01 · Normas para autores e inteligencia artificial · firme
+
+- **Fuente:** PDF «Convocatoria» entregado por Lucas y sus indicaciones del mismo día.
+- **Imágenes generadas por IA:** no se aceptan en ningún caso. Reemplaza la norma anterior, que todavía figura en el PDF («sin intervención humana significativa»).
+- **Textos con IA:** se admite como apoyo, con el apartado «Declaración de uso de Inteligencia Artificial» antes de las referencias.
+- **Resumen:** 50 a 250 palabras (antes el sitio decía 200 a 250). Confirmado por Lucas (el esquema de El Atril del PDF, con 100 a 150, está desactualizado).
+- **Trabajo aceptado sin lugar en la edición:** queda almacenado y editado para las próximas; no hay que reenviarlo.
+- **Reseñas:** se envían a El Ágora (Lucas, 2027-01-01). Las seis ya publicadas siguen en «La Reseña», como figuran en los sumarios impresos.
+
+## D-039 · 2027-01-01 · PDF de mejor calidad y La Galería por obra · firme (pedido de Lucas)
+
+- **PDF:** los 11 entregados el 2027-01-01 (130 a 150 ppp; los anteriores, 72). De ahí salen el PDF completo, la portada, el de cada pieza y las obras. Se regenera con `migracion/reemplazar_pdf.py`, que no toca resúmenes ni textos. Ediciones 2 y 8 aligeradas (JPEG 92) para no pasar los 20 MiB.
+- **La Galería:** cada imagen se saca del PDF en su resolución original, sin los textos encimados (pasan a epígrafe). Una ficha por obra con título propio; las series sin título siguen juntas. Si dos obras comparten hoja, el PDF de cada una muestra solo su parte. Tabla completa: `migracion/galeria.py`.
+- **Direcciones:** las fichas agrupadas que se separaron redirigen a su edición (`public/_redirects`).
+- **«Ritualitos» en las ediciones 8 y 9:** en borrador. No está en el impreso ni en el sumario: es texto oculto que quedó de la plantilla de la edición 7.
+
+## D-040 · 2027-01-01 · Políticas editoriales · firme (datos de Lucas)
+
+- Acceso abierto diamante, autofinanciada, sin cargos. Evaluación por al menos dos editores **desde enero de 2027** (compromiso nuevo: no se declara para lo anterior). Página `/politicas-editoriales/`.
+- El ORCID de la revista no se publica: ORCID solo admite personas. Requisitos de DOAJ y Latindex y qué falta: `docs/INDEXACION.md`.
+
+## D-041 · 2027-01-01 · Licencia CC BY 4.0, visible; los autores conservan los derechos · firme (Lucas; reemplaza lo decidido en D-019 sobre no mostrarla)
+
+- **Motivo:** DOAJ exige mostrarla. Aparece en cada ficha, en los metadatos y en las políticas. No alcanza a imágenes de terceros.
+- **Alcance:** todas las ediciones. Lucas confirmó el 2027-01-01 que las autoras y los autores aceptaron CC BY 4.0. Conviene guardar constancia escrita.

@@ -9,6 +9,10 @@ import { existsSync, readFileSync } from 'node:fs';
 import { extname, join, normalize } from 'node:path';
 
 const RAIZ = fileURLToPath(new URL('../dist/', import.meta.url));
+if (!existsSync(join(RAIZ, '404.html'))) {
+  console.error('Falta construir el sitio: no existe la carpeta dist/. Corré primero:\n  npm install\n  npm run build');
+  process.exit(1);
+}
 const PUERTO = Number(process.argv[2] ?? 4321);
 const TIPOS = {
   '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.json': 'application/json',

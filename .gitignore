@@ -8,3 +8,4 @@ test-results/
 playwright-report/
 pdfs/
 public/admin/cms/
+migracion/__pycache__/

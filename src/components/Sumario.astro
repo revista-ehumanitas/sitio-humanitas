@@ -20,7 +20,7 @@ const H = nivel === 2 ? 'h2' : 'h3';
 <div class="sumario-grupos">
   {
     grupos.map((g) => (
-      <section class="sumario-grupo" aria-labelledby={`sec-${g.id}`}>
+      <section class="sumario-grupo" data-seccion={g.id} aria-labelledby={`sec-${g.id}`}>
         <H class="seccion-nombre" id={`sec-${g.id}`}>
           {g.nombre}
         </H>
@@ -48,5 +48,5 @@ const H = nivel === 2 ? 'h2' : 'h3';
 
 <style>
   .sumario-grupos { display: grid; gap: 2rem; }
-  .sumario-grupo .seccion-nombre { border-bottom: 0; padding-bottom: 0; }
+  .sumario-grupo .seccion-nombre { border-bottom: 2px solid var(--sec-fondo); padding-bottom: 0.35rem; margin-bottom: 0.35rem; font-size: 1rem; }
 </style>

@@ -1,6 +1,8 @@
 ---
 import type { GetStaticPaths } from 'astro';
 import Base from '../../layouts/Base.astro';
+import Pestana from '../../components/Pestana.astro';
+import GrillaObras from '../../components/GrillaObras.astro';
 import ListaArticulos from '../../components/ListaArticulos.astro';
 import { articulos } from '../../lib/contenido';
 import { SECCIONES, SECCION_IDS } from '../../config/secciones';
@@ -15,10 +17,20 @@ const s = SECCIONES[id];
 ---
 
 <Base titulo={s.nombre} descripcion={`${s.nombre}: ${s.descripcion} Publicaciones de la Revista Estudiantil Humanitas.`}>
-  <div class="envoltura pagina">
-    <p class="meta"><a href="/secciones/">Secciones</a></p>
+  <div class="envoltura" data-seccion={id}>
+    <div class="cabeza">
+      <Pestana seccion={id} />
+      <p class="meta"><a href="/secciones/">Secciones</a></p>
+    </div>
     <h1 class="titulo-pagina">{s.nombre}</h1>
     <p class="bajada">{s.descripcion}</p>
-    {lista.length ? <ListaArticulos articulos={lista} sinSeccion /> : <p>Todavía no hay publicaciones en esta sección.</p>}
+    {id === 'la-galeria' ? <GrillaObras articulos={lista} /> : lista.length ? <ListaArticulos articulos={lista} sinSeccion /> : <p>Todavía no hay publicaciones en esta sección.</p>}
   </div>
 </Base>
+
+<style>
+  .cabeza { display: flex; align-items: flex-end; gap: 1rem; margin-bottom: 1.5rem; }
+  .cabeza .meta { margin: 0; }
+  h1 { color: var(--sec); }
+  .bajada { padding-bottom: 1.25rem; margin-bottom: 2rem; border-bottom: 2px solid var(--sec-fondo); max-width: 52rem; }
+</style>

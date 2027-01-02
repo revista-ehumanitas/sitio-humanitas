@@ -3,6 +3,7 @@ import type { GetStaticPaths } from 'astro';
 import { render } from 'astro:content';
 import { Image } from 'astro:assets';
 import Base from '../../../../layouts/Base.astro';
+import Pestana from '../../../../components/Pestana.astro';
 import ComoCitar from '../../../../components/ComoCitar.astro';
 import ListaArticulos from '../../../../components/ListaArticulos.astro';
 import {
@@ -60,6 +61,7 @@ const jsonld = {
   ...(a.palabras_clave.length && { keywords: a.palabras_clave.join(', ') }),
   pageStart: a.paginas.inicio,
   pageEnd: a.paginas.fin,
+  license: REVISTA.licenciaUrl,
   ...(a.doi && { identifier: `https://doi.org/${a.doi}` }),
   isPartOf: {
     '@type': 'PublicationIssue',
@@ -91,6 +93,7 @@ const jsonld = {
     }
     <meta name="citation_publication_date" content={fechaScholar} />
     <meta name="citation_journal_title" content={REVISTA.nombre} />
+    <meta name="dc.rights" content={REVISTA.licenciaUrl} />
     <meta name="citation_issn" content={REVISTA.issnEnLinea} />
     <meta name="citation_issn" content={REVISTA.issnImpreso} />
     <meta name="citation_issue" content={String(e.numero)} />
@@ -103,7 +106,7 @@ const jsonld = {
     {a.doi && <meta name="citation_doi" content={a.doi} />}
   </Fragment>
 
-  <article class="articulo envoltura" lang={a.idioma} data-pagefind-body>
+  <article class="articulo envoltura" data-seccion={a.seccion} lang={a.idioma} data-pagefind-body>
     <div hidden data-pagefind-ignore>
       <span data-pagefind-filter="Edición">{e.numero}</span>
       <span data-pagefind-filter="Año">{fecha.getUTCFullYear()}</span>
@@ -113,11 +116,14 @@ const jsonld = {
       <span data-pagefind-meta="datos">{`${nombreSeccion(a.seccion)}. Edición ${e.numero}, ${rangoPaginas(a.paginas)}.`}</span>
     </div>
     <header class="articulo-cabeza">
-      <p class="meta migas" data-pagefind-ignore>
+      <div class="cabeza-seccion" data-pagefind-ignore>
+      <Pestana seccion={a.seccion} />
+      <p class="meta migas">
         <a href={url.edicion(e.numero)}>Edición {e.numero}, {e.periodo}</a>
         <span aria-hidden="true">/</span>
         <a class="seccion-nombre" href={`/secciones/${a.seccion}/`}>{nombreSeccion(a.seccion)}</a>
       </p>
+      </div>
       <h1 data-pagefind-meta="title">{a.titulo}</h1>
       {a.subtitulo && <p class="subtitulo">{a.subtitulo}</p>}
       <ul class="autores">
@@ -156,10 +162,7 @@ const jsonld = {
       a.imagen && (
         <figure class="obra">
           <Image src={a.imagen} alt={a.imagen_alt!} width={1000} widths={[500, 1000, 1600]} sizes="(min-width: 72rem) 68rem, 100vw" />
-          <figcaption class="meta">
-            {a.titulo}, {listaNombres(autores.map((x) => x.data.nombre))}
-            {a.tecnica && `. ${a.tecnica}`}.
-          </figcaption>
+          <figcaption class="meta">{[`${a.titulo}, ${listaNombres(autores.map((x) => x.data.nombre))}`, a.tecnica, a.imagen_leyenda].filter(Boolean).map((t) => `${t}.`).join(' ')}</figcaption>
         </figure>
       )
     }
@@ -168,6 +171,7 @@ const jsonld = {
       a.imagenes_extra.map((e) => (
         <figure class="obra">
           <Image src={e.imagen} alt={e.alt} width={1000} widths={[500, 1000, 1600]} sizes="(min-width: 72rem) 68rem, 100vw" loading="lazy" />
+          {e.leyenda && <figcaption class="meta">{e.leyenda}.</figcaption>}
         </figure>
       ))
     }
@@ -233,10 +237,14 @@ const jsonld = {
       }}
     />
 
+    <p class="meta derechos" data-pagefind-ignore>
+      © {fecha.getUTCFullYear()}, {listaNombres(autores.map((x) => x.data.nombre))}. Publicado bajo la licencia <a href={REVISTA.licenciaUrl} rel="license noopener">Creative Commons Atribución 4.0 (CC BY 4.0)</a>, salvo las imágenes de terceros.
+    </p>
+
     <nav class="vecinos" aria-label="Otros artículos de esta edición" data-pagefind-ignore>
       {
         anterior && (
-          <a class="vecino" href={url.articulo(anterior)} rel="prev">
+          <a class="vecino" data-seccion={anterior.data.seccion} href={url.articulo(anterior)} rel="prev">
             <span class="meta">Anterior en la edición</span>
             <span>{anterior.data.titulo}</span>
           </a>
@@ -244,7 +252,7 @@ const jsonld = {
       }
       {
         siguiente && (
-          <a class="vecino vecino-sig" href={url.articulo(siguiente)} rel="next">
+          <a class="vecino vecino-sig" data-seccion={siguiente.data.seccion} href={url.articulo(siguiente)} rel="next">
             <span class="meta">Siguiente en la edición</span>
             <span>{siguiente.data.titulo}</span>
           </a>
@@ -264,12 +272,14 @@ const jsonld = {
 </Base>
 
 <style>
-  .articulo { padding-top: 2rem; }
+  .articulo { padding-top: 0; }
+  .cabeza-seccion { display: flex; align-items: flex-end; gap: 1rem; margin-bottom: 1.5rem; }
+  .cabeza-seccion .migas { margin: 0; }
   .articulo > * { max-width: var(--medida); }
   .articulo > .obra, .articulo > .afines { max-width: none; }
   .migas { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: baseline; }
   .migas .seccion-nombre { text-decoration: none; }
-  h1 { color: var(--texto); font-weight: 500; letter-spacing: -0.015em; font-size: clamp(2.2rem, 6vw, 3.5rem); margin: 0.75rem 0 0.5rem; }
+  h1 { color: var(--texto); font-weight: 500; letter-spacing: -0.015em; font-size: clamp(2.2rem, 6vw, 3.5rem); margin: 0 0 0.5rem; }
   .subtitulo { font-size: var(--t-1); font-style: italic; }
   .autores { list-style: none; padding: 0; margin: 1.25rem 0; display: grid; gap: 0.6rem; }
   .autores li { display: grid; }
@@ -290,6 +300,7 @@ const jsonld = {
   .vecinos { display: grid; gap: 1rem; margin-top: 4rem; padding-top: 1.5rem; border-top: 1px solid var(--bordo); }
   @media (min-width: 48rem) { .vecinos { grid-template-columns: 1fr 1fr; } .vecino-sig { text-align: right; grid-column: 2; } }
   .vecino { display: grid; gap: 0.2rem; text-decoration: none; font-family: var(--f-titulos); font-size: var(--t-1); }
+  .derechos { margin: 1.25rem 0 0; }
   .afines { margin-top: 4rem; }
   .afines h2 { font-size: var(--t-2); font-style: italic; font-weight: 400; margin-bottom: 1.25rem; }
 </style>

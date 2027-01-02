@@ -77,7 +77,10 @@ for await (const archivo of recorrer(CONTENIDO)) {
       // Si qpdf está instalado, se confirma sobre la estructura real (sin los datos de los streams).
       const estructura = estructuraPdf(archivo);
       if (estructura !== null && !PDF_PELIGROSO_JSON.test(estructura)) { avisos.push(`${nombre}: coincidencia casual con «${re.source.replace(/\\[/b]/g, '').replace('\\', '')}» dentro de datos comprimidos; la estructura del PDF está limpia (verificado con qpdf).`); break; }
-      errores.push(`${nombre}: el PDF contiene ${re.source.replace(/\\[/b]/g, '').replace('\\', '')} (código o archivos embebidos). Exportarlo de nuevo sin esas funciones.`);
+      const patron = re.source.replace(/\\[/b]/g, '').replace('\\', '');
+      errores.push(estructura === null
+        ? `${nombre}: el PDF contiene «${patron}» en sus bytes y no se pudo confirmar si es código real, porque falta el programa qpdf (instalarlo: https://github.com/qpdf/qpdf/releases o «winget install QPDF.QPDF», y volver a abrir la terminal). Si qpdf está instalado y el error persiste, el PDF tiene código embebido: exportarlo de nuevo sin esas funciones.`
+        : `${nombre}: el PDF contiene ${patron} (código o archivos embebidos). Exportarlo de nuevo sin esas funciones.`);
     }
     const autor = txt.match(/\/Author\s*\(([^)]+)\)/);
     if (autor && autor[1].trim()) avisos.push(`${nombre}: los metadatos del PDF incluyen un autor («${autor[1].slice(0, 30)}»). Se limpiarán antes de publicar.`);

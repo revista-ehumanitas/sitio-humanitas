@@ -15,12 +15,12 @@ const items = await Promise.all(
 <ul class="lista-articulos">
   {
     items.map(({ a, autores }) => (
-      <li>
+      <li data-seccion={a.data.seccion}>
         <a href={url.articulo(a)}>
           <span class="la-titulo">{a.data.titulo}</span>
           <span class="la-autores">{autores}</span>
           <span class="la-meta">
-            {!sinSeccion && `${nombreSeccion(a.data.seccion)}. `}Edición {numeroDeCarpeta(a.id)}, {rangoPaginas(a.data.paginas)}.
+            {!sinSeccion && <><span class="seccion-marca">{nombreSeccion(a.data.seccion)}</span>{'. '}</>}Edición {numeroDeCarpeta(a.id)}, {rangoPaginas(a.data.paginas)}.
           </span>
         </a>
       </li>

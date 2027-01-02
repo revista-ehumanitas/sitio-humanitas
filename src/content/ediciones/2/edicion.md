@@ -4,7 +4,7 @@ anio: 2025
 periodo: "Mayo - Julio 2025"
 fecha_publicacion: 2025-07-21
 portada: ./portada.jpg
-portada_alt: "Portada de la edición 2 de la Revista Estudiantil Humanitas."
+portada_alt: "Portada de la edición 2: detalle de una pintura de dos cuerpos desnudos; una mano ofrece una fruta dorada a la otra."
 pdf: humanitas-02.pdf
 equipo:
   - rol: "Coordinador General"

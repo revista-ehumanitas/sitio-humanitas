@@ -16,7 +16,7 @@ const anios = [...porAnio.keys()].sort((a, b) => b - a);
       anios.map((anio) => (
         <section aria-labelledby={`anio-${anio}`}>
           <h2 id={`anio-${anio}`}>{anio}</h2>
-          <ul>
+          <ul class="estante-portadas">
             {porAnio.get(anio)!.map((e) => (
               <li>
                 <a href={url.edicion(e.data.numero)}>

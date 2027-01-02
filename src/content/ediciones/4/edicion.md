@@ -4,7 +4,8 @@ anio: 2025
 periodo: "Octubre - Noviembre 2025"
 fecha_publicacion: 2025-10-14
 portada: ./portada.jpg
-portada_alt: "Portada de la edición 4 de la Revista Estudiantil Humanitas."
+portada_alt: "Portada de la edición 4: dibujo en tinta de una mujer mayor con pañuelo en la cabeza y una flor en la mano, con la frase «Mujer bonita es la que lucha»."
+portada_credito: "Dibujo: Morena Escobar"
 pdf: humanitas-04.pdf
 equipo:
   - rol: "Coordinador General"

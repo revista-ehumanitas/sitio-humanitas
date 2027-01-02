@@ -1,0 +1,49 @@
+---
+// La Galería como muro de obras: una imagen por ficha, agrupadas por edición y en el orden del impreso.
+import { Image } from 'astro:assets';
+import { autoresDe, ordenSumario, url, listaNombres, numeroDeCarpeta, type Articulo } from '../lib/contenido';
+interface Props { articulos: Articulo[] }
+const obras = await Promise.all(
+  Astro.props.articulos.map(async (a) => ({ a, n: numeroDeCarpeta(a.id), autores: listaNombres((await autoresDe(a)).map((x) => x.data.nombre)) })),
+);
+const grupos = [...Map.groupBy(obras, (o) => o.n)].sort(([x], [y]) => y - x);
+---
+
+{
+  grupos.map(([n, lista]) => (
+    <section aria-labelledby={`ed-${n}`}>
+      <h2 id={`ed-${n}`}>Edición {n}</h2>
+      <ul class="obras">
+        {lista.sort((x, y) => ordenSumario(x.a, y.a)).map(({ a, autores }) => (
+          <li>
+            <a href={url.articulo(a)}>
+              <span class="obra-marco">
+                <Image src={a.data.imagen!} alt={a.data.imagen_alt!} width={480} widths={[240, 480]} sizes="(min-width: 48rem) 15rem, 45vw" loading="lazy" />
+                {a.data.imagenes_extra.length > 0 && <span class="obra-cant">{a.data.imagenes_extra.length + 1} imágenes</span>}
+              </span>
+              <span class="obra-titulo">{a.data.titulo}</span>
+              <span class="obra-autor">{autores}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+  ))
+}
+
+<style>
+  section + section { margin-top: 3rem; }
+  h2 { font-size: var(--t-2); font-style: italic; font-weight: 400; margin-bottom: 1rem; }
+  .obras { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(9.5rem, 100%), 1fr)); gap: 1.5rem 1.25rem; }
+  @media (min-width: 48rem) { .obras { grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr)); } }
+  a { display: block; text-decoration: none; color: var(--texto); }
+  .obra-marco { position: relative; display: block; overflow: hidden; aspect-ratio: 4 / 3; background: #000; box-shadow: 0 0 0 1px rgb(255 255 255 / 0.12); transition: box-shadow 0.25s ease; }
+  .obra-marco :global(img) { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease; }
+  a:is(:hover, :focus-visible) .obra-marco { box-shadow: 0 0 0 2px var(--sec); }
+  a:is(:hover, :focus-visible) .obra-marco :global(img) { transform: scale(1.05); }
+  a:hover .obra-titulo { text-decoration: underline; text-decoration-thickness: 1px; }
+  .obra-cant { position: absolute; right: 0.5rem; bottom: 0.5rem; padding: 0.15rem 0.6rem; border-radius: 999px; background: #000000cc; color: #fff; font-family: var(--f-ui); font-size: 0.8rem; }
+  .obra-titulo { display: block; margin-top: 0.6rem; font-family: var(--f-titulos); font-size: 1.2rem; line-height: 1.25; }
+  .obra-autor { display: block; font-style: italic; font-size: 0.95rem; color: var(--texto-suave); }
+  @media (prefers-reduced-motion: reduce) { a:is(:hover, :focus-visible) .obra-marco :global(img) { transform: none; } }
+</style>

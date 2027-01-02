@@ -8,12 +8,20 @@ export const getStaticPaths = (async () =>
   (await getCollection('paginas')).map((pagina) => ({ params: { pagina: pagina.id }, props: { pagina } }))) satisfies GetStaticPaths;
 
 const { pagina } = Astro.props;
-const { Content } = await render(pagina);
+const { Content, headings } = await render(pagina);
+// En las páginas largas (Cómo publicar) se agrega un índice con los títulos.
+const indice = headings.filter((h) => h.depth === 2);
 ---
 
 <Base titulo={pagina.data.titulo} descripcion={pagina.data.descripcion}>
   <div class="envoltura pagina">
     <h1 class="titulo-pagina">{pagina.data.titulo}</h1>
+    {indice.length > 7 && (
+      <nav class="indice" aria-label="En esta página">
+        <h2>En esta página</h2>
+        <ul>{indice.map((h) => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}</ul>
+      </nav>
+    )}
     <div class="prosa">
       <Content />
     </div>
@@ -22,6 +30,19 @@ const { Content } = await render(pagina);
 </Base>
 
 <style>
+  .indice { max-width: 52rem; margin: 1.5rem 0 1rem; padding: 1.25rem 1.5rem; background: var(--fondo-alt); border-top: 3px solid var(--rojo); }
+  .indice h2 { font-size: var(--t-1); font-style: italic; font-weight: 400; margin-bottom: 0.5rem; }
+  .indice ul { display: grid; gap: 0 2rem; grid-template-columns: repeat(auto-fit, minmax(min(18rem, 100%), 1fr)); }
+  .indice a { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.18em; padding-block: 0.35rem; }
+  .indice a:hover { box-shadow: none; }
+  .prosa :global(:is(h2, h3)) { scroll-margin-top: 1.5rem; }
+  /* Los títulos que nombran una sección llevan su color (ver src/styles/secciones.css). */
+  .prosa :global(h2[id^='el-atril']) { --c: #ae1120; --t: #f58c92; }
+  .prosa :global(h2[id^='el-ágora']) { --c: #cd5225; --t: #fb9360; }
+  .prosa :global(h2[id^='el-aleph']) { --c: #3491a6; --t: #6fc6d9; }
+  .prosa :global(h2[id^='laboratorio']) { --c: #751f75; --t: #dc97dc; }
+  .prosa :global(h2[id^='la-galería']) { --c: #5d6264; --t: #b9bec0; }
+  .prosa :global(h2:is([id^='el-'], [id^='la-g'], [id^='laboratorio']):not([id^='el-envío'])) { color: var(--t); border-top: 4px solid var(--c); padding-top: 0.8rem; }
   .prosa :global(h2) { font-style: italic; font-weight: 400; color: var(--texto); }
   .prosa :global(h2:first-child) { margin-top: 0.5em; }
   .meta { margin-top: 3rem; }

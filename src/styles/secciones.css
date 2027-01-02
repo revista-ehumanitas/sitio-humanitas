@@ -1,0 +1,27 @@
+/* ── Color de cada sección (D-034) ─────────────────────────────────────────
+   Tomados del sumario impreso (ediciones 5 a 11). Al agregar una sección en
+   src/config/secciones.ts hay que sumar acá su color (lo verifica un test).
+   --sec-fondo  tono del impreso: pestañas, filetes y botones (con blanco encima).
+   --sec-claro  el mismo tono, más hondo si hace falta: botones con texto blanco e impresión.
+   --sec-oscuro el tono aclarado para leerse como texto sobre el fondo negro (AA).
+   Dentro de [data-seccion] el acento general (--bordo) pasa a ser el de la sección. */
+[data-seccion='entrevistas'] { --sec-fondo: #0e643a; --sec-claro: #0e643a; --sec-oscuro: #6cc498; }
+[data-seccion='el-atril'] { --sec-fondo: #ae1120; --sec-claro: #ae1120; --sec-oscuro: #f58c92; }
+[data-seccion='el-agora'] { --sec-fondo: #cd5225; --sec-claro: #b4441a; --sec-oscuro: #fb9360; }
+[data-seccion='la-resena'] { --sec-fondo: #8a4821; --sec-claro: #8a4821; --sec-oscuro: #d6ab8c; }
+[data-seccion='el-aleph'] { --sec-fondo: #3491a6; --sec-claro: #1f6f81; --sec-oscuro: #6fc6d9; }
+[data-seccion='laboratorio-de-ficcion'] { --sec-fondo: #751f75; --sec-claro: #751f75; --sec-oscuro: #dc97dc; }
+[data-seccion='la-galeria'] { --sec-fondo: #5d6264; --sec-claro: #5d6264; --sec-oscuro: #b9bec0; }
+
+[data-seccion] { --sec: var(--sec-oscuro); --bordo: var(--sec); --bordo-hondo: var(--sec); }
+[data-seccion] .boton:not(.boton-secundario) { background: var(--sec-claro); color: #fff; }
+[data-seccion] .boton:not(.boton-secundario):hover { background: color-mix(in srgb, var(--sec-claro) 82%, #000); }
+
+/* Pestaña: el señalador de color con ícono que abre cada pieza en el impreso. */
+.pestana {
+  display: inline-flex; align-items: flex-end; justify-content: center; flex: none;
+  width: 3.25rem; height: 6rem; padding-bottom: 0.6rem;
+  background: var(--sec-fondo); color: #fff;
+}
+.pestana svg { width: 2rem; height: 2rem; }
+.seccion-marca { color: var(--sec); font-weight: 600; }

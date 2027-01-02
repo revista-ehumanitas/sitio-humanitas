@@ -1,0 +1,19 @@
+---
+// Señalador de sección, como el del impreso. Es decorativo: el nombre de la sección va siempre escrito al lado.
+import type { SeccionId } from '../config/secciones';
+interface Props { seccion: SeccionId }
+const { seccion } = Astro.props;
+const TRAZOS: Record<SeccionId, string> = {
+  entrevistas: 'M15 3a5 5 0 0 1 6 6l-5 2-3-3zM13.5 8.5 4 18l2 2 9.500-9.500M6 20c-1 1.500-2.500 1.500-3 1',
+  'el-atril': 'M4 21h16v-3H4zM6 18h12v-3H6zM10.500 12.500h3M10.500 12c0-2-2-2.500-2-5a3.500 3.500 0 0 1 7 0c0 2.500-2 3-2 5M12 1v.5M6 3l.7.6M18 3l-.7.6',
+  'el-agora': 'M10 3a7 7 0 1 1-3.500 13L3 17l1-3.500A7 7 0 0 1 10 3zM8 8a2 2 0 1 1 2.800 1.800c-.6.3-.8.700-.8 1.400M10 13.500v.1M18.500 11a5 5 0 0 1 1.700 6.500L21 21l-3.500-.8a5 5 0 0 1-5-1.200',
+  'la-resena': 'M12 6c-2-1.500-5-2-9-2v14c4 0 7 .5 9 2 2-1.500 5-2 9-2V4c-4 0-7 .5-9 2zM12 6v14M5.500 8c1.500 0 3 .3 4 .7M5.500 11.500c1.500 0 3 .3 4 .7M18.500 8c-1.500 0-3 .3-4 .7M18.500 11.500c-1.500 0-3 .3-4 .7',
+  'el-aleph': 'M12 20c-2-1.200-5-1.500-9-1.500M12 20c2-1.200 5-1.500 9-1.500M12 17c-2-1.200-5-1.500-9-1.500M12 17c2-1.200 5-1.500 9-1.500M12 17v3M5 12c2-2-1-4 1-7M19 12c-2-2 1-4-1-7M12 3v4M10 5h4M9.500 9.500v3M8 11h3M14.500 9.500v3M13 11h3',
+  'laboratorio-de-ficcion': 'M12 20c-2-1.200-5-1.500-9-1.500M12 20c2-1.200 5-1.500 9-1.500M12 17c-2-1.200-5-1.500-9-1.500M12 17c2-1.200 5-1.500 9-1.500M12 17v3M5 12c2-2-1-4 1-7M19 12c-2-2 1-4-1-7M12 3v4M10 5h4M9.500 9.500v3M8 11h3M14.500 9.500v3M13 11h3',
+  'la-galeria': 'M3 5h18v15H3zM6 8h12v9H6zM6 15l3.500-3.500 3 3 2-2L18 16M15 10.200v.1M9 5l3-3 3 3',
+};
+---
+
+<span class="pestana" aria-hidden="true">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d={TRAZOS[seccion]} /></svg>
+</span>
