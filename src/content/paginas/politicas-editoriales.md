@@ -1,7 +1,7 @@
 ---
 titulo: Políticas editoriales
 descripcion: Acceso abierto, financiamiento, evaluación, licencia y uso de inteligencia artificial en la Revista Estudiantil Humanitas.
-actualizado: 2027-01-01
+actualizado: 2027-01-02
 ---
 
 ## Acceso abierto
@@ -28,6 +28,10 @@ Todo trabajo recibido pasa por una **evaluación editorial a cargo de, como mín
 
 El mismo procedimiento rige para todas las secciones y todas las ediciones. Se aplica a los trabajos recibidos desde enero de 2027.
 
+## Autoría
+
+Los artículos de El Atril y de El Ágora pueden firmarse en coautoría, con un máximo de seis autoras o autores. Las obras de La Galería también admiten autoría compartida.
+
 ## Derechos de autor
 
 Las autoras y los autores **conservan los derechos de autor** de sus trabajos y autorizan a la revista a publicarlos y difundirlos.
@@ -40,9 +44,9 @@ La licencia no alcanza a las imágenes u otros materiales de terceros incluidos 
 
 ## Inteligencia artificial
 
-La revista admite el uso de herramientas de inteligencia artificial como apoyo de la investigación, a condición de que se informe en un apartado rotulado **«Declaración de uso de Inteligencia Artificial»**, ubicado antes de las referencias bibliográficas. Allí se declaran la herramienta, su proveedor, la versión o el modelo y las tareas para las cuales se usó, con la razón y el alcance de ese uso.
+La revista admite el uso de herramientas de inteligencia artificial como apoyo de la investigación, a condición de que su uso en el texto se informe en un apartado rotulado **«Declaración de uso de Inteligencia Artificial»**, ubicado antes de las referencias bibliográficas. Allí se declaran la herramienta, su proveedor, la versión o el modelo y las tareas para las cuales se usó, con la razón y el alcance de ese uso.
 
-Estas herramientas no pueden ser reconocidas como autoras, dado que no pueden asumir las responsabilidades que corresponden a la autoría científica. No se aceptan, bajo ninguna circunstancia, imágenes generadas por inteligencia artificial.
+Estas herramientas no pueden ser reconocidas como autoras, dado que no pueden asumir las responsabilidades que corresponden a la autoría científica. La revista no acepta imágenes generadas por inteligencia artificial, salvo cuando son el objeto mismo del análisis o forman parte de lo que el trabajo busca analizar.
 
 ## Contacto
 

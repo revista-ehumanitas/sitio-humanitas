@@ -89,6 +89,8 @@ collections:
       - { name: palabras_clave, label: Palabras clave, widget: list, required: false, field: { name: palabra, label: Palabra clave, widget: string } }
       - { name: keywords, label: Keywords en inglés, widget: list, required: false, field: { name: keyword, label: Keyword, widget: string } }
       - { name: idioma, label: Idioma, widget: select, options: [{ label: Español, value: es }, { label: Inglés, value: en }, { label: Portugués, value: pt }], default: es }
+      - { name: portada, label: 'Foto de portada del artículo (aparece en Artículos recientes)', widget: image, choose_url: false, required: false }
+      - { name: portada_alt, label: 'Descripción de la foto de portada (obligatoria si hay foto)', widget: string, required: false }
       - { name: imagen, label: Imagen (obligatoria en La Galería), widget: image, choose_url: false, required: false }
       - { name: imagen_alt, label: Texto alternativo de la imagen (obligatorio en La Galería), widget: string, required: false }
       - { name: imagen_leyenda, label: 'Epígrafe de la imagen (lugar, fecha o técnica)', widget: string, required: false }
@@ -121,6 +123,27 @@ collections:
       - { name: nombre_cita, label: 'Forma para citar, estilo APA (opcional)', widget: string, required: false, hint: 'Apellido, N. N. Se completa cuando el apellido es compuesto (por ejemplo: Lingua Dahan, C.).' }
       - { name: afiliacion, label: Afiliación (opcional), widget: string, required: false }
       - { name: orcid, label: ORCID (opcional), widget: string, required: false, pattern: ['^\d{4}-\d{4}-\d{4}-\d{3}[\dX]$', 'Formato 0000-0000-0000-0000.'] }
+
+  - name: equipo
+    label: Equipo editorial
+    label_singular: Integrante
+    folder: src/content/equipo
+    slug: '{{nombre}}'
+    identifier_field: nombre
+    extension: md
+    format: frontmatter
+    create: true
+    delete: true
+    media_folder: ''
+    public_folder: '.'
+    summary: '{{nombre}}'
+    fields:
+      - { name: nombre, label: Nombre y apellido, widget: string }
+      - { name: funcion, label: Función, widget: string }
+      - { name: institucion, label: Institución, widget: string }
+      - { name: orden, label: Orden en la página, widget: number, value_type: int, min: 1 }
+      - { name: foto, label: Foto (opcional), widget: image, choose_url: false, required: false }
+      - { name: foto_alt, label: Descripción de la foto (obligatoria si hay foto), widget: string, required: false }
 
   - name: paginas
     label: Páginas institucionales

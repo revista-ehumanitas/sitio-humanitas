@@ -23,7 +23,7 @@ for (const colorScheme of ['light', 'dark'] as const) {
   test(`secciones, 404 y cookies accesibles con el dispositivo en modo ${colorScheme}`, async ({ page }) => {
     test.slow();
     await page.emulateMedia({ colorScheme });
-    const rutas = ['/secciones/', '/cookies/', '/sobre-la-revista/', '/politicas-editoriales/', '/como-publicar/', '/convocatoria/', '/no-existe/', '/ediciones/10/', '/buscar/?q=universidad', ...SECCION_IDS.map((id) => `/secciones/${id}/`)];
+    const rutas = ['/secciones/', '/cookies/', '/sobre-la-revista/', '/politicas-editoriales/', '/equipo-editorial/', '/', '/como-publicar/', '/convocatoria/', '/no-existe/', '/ediciones/10/', '/buscar/?q=universidad', ...SECCION_IDS.map((id) => `/secciones/${id}/`)];
     for (const id of SECCION_IDS) {
       await page.goto(`/secciones/${id}/`);
       rutas.push((await page.locator('.lista-articulos a, .obras a').first().getAttribute('href'))!);
@@ -102,7 +102,7 @@ test('La Galería muestra una imagen por obra, agrupadas por edición', async ({
 });
 
 test('todas las imágenes tienen un texto descriptivo', async ({ page }) => {
-  for (const ruta of ['/', '/ediciones/', '/secciones/la-galeria/', '/ediciones/4/tangible/', '/ediciones/11/']) {
+  for (const ruta of ['/', '/equipo-editorial/', '/ediciones/', '/secciones/la-galeria/', '/ediciones/4/tangible/', '/ediciones/11/']) {
     await page.goto(ruta);
     // El logo de la cabecera va sin texto a propósito: el enlace que lo contiene ya nombra a la revista.
     const pobres = await page.locator('main img').evaluateAll((l) => l.filter((i) => (i.getAttribute('alt') ?? '').length < 25).map((i) => i.getAttribute('src')));
@@ -116,4 +116,26 @@ test('lema, políticas editoriales y licencia', async ({ page }) => {
   await expect(page.locator('a[rel~="license"]')).toHaveAttribute('href', /creativecommons\.org\/licenses\/by\/4\.0/);
   await page.getByRole('contentinfo').getByRole('link', { name: 'Políticas editoriales' }).click();
   for (const t of ['acceso abierto diamante', 'autofinanciada', 'no aplica cargos ni tarifas', 'dos integrantes del equipo de editores']) await expect(page.locator('main')).toContainText(t);
+});
+
+test('artículos recientes con foto detrás del título, uno por sección', async ({ page }) => {
+  await page.goto('/');
+  const t = page.locator('.tarjetas li');
+  expect(await t.count()).toBeGreaterThan(3);
+  await expect(page.locator('.tarjetas img')).toHaveCount(await t.count());
+  const secs = await t.evaluateAll((l) => l.map((e) => (e as HTMLElement).dataset.seccion));
+  expect(new Set(secs).size).toBe(secs.length);
+});
+
+test('normas y equipo según las indicaciones del 2027-01-02', async ({ page }) => {
+  await page.goto('/como-publicar/');
+  const main = page.locator('main');
+  await expect(main).not.toContainText(/carilla|UNSAM/);
+  await expect(main.getByRole('heading', { name: /^La Reseña/ })).toBeVisible();
+  await expect(main.getByRole('row', { name: /Una reseña/ })).toContainText('La Reseña');
+  await expect(main).toContainText('máximo de seis');
+  await page.goto('/equipo-editorial/');
+  await expect(page.locator('.equipo li')).toHaveCount(15);
+  await expect(main).not.toContainText(/Casablanca|Composición según/);
+  for (const n of ['LinkedIn', 'Linktree', 'Instagram']) await expect(page.getByRole('contentinfo').getByRole('link', { name: n })).toBeVisible();
 });

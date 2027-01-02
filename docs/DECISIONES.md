@@ -230,3 +230,12 @@ src/content/ediciones/005/
 
 - **Motivo:** DOAJ exige mostrarla. Aparece en cada ficha, en los metadatos y en las políticas. No alcanza a imágenes de terceros.
 - **Alcance:** todas las ediciones. Lucas confirmó el 2027-01-01 que las autoras y los autores aceptaron CC BY 4.0. Conviene guardar constancia escrita.
+
+## D-042 · 2027-01-02 · Ajustes de normas, equipo y portada · firme (pedido de Lucas)
+
+- **La Reseña** vuelve a ser una sección propia en las normas (reemplaza lo anotado en D-038). Requisitos: los mismos que El Ágora.
+- **El Aleph:** sin resumen. **El Atril y El Ágora:** hasta seis autores, temática libre. Sin equivalencias en carillas ni archivo aparte para notas y fotos.
+- **Laboratorio de Ficción:** eventual; se informa en el Instagram @laboratoriodeficcion26.
+- **Imágenes con IA:** solo si son el objeto del análisis. La declaración obligatoria se refiere al texto.
+- **Equipo:** sin Josefina Casablanca; con fotos tomadas del sitio anterior de la revista. Se edita desde el panel («Equipo editorial»). Faltan las fotos de Valentina Cerone, Carolina López y Brenda Bogado.
+- **Inicio:** «Artículos recientes» muestra un artículo por sección de la última edición, con su foto (`portada` en la ficha; si falta, la tapa de la edición).

@@ -91,3 +91,12 @@
 - Hecho (2027-01-01): PDF de mejor calidad en todo el sitio y La Galería separada por obra (D-039).
 - Hecho (2027-01-01): lema, descripciones de portadas, políticas editoriales y licencia (D-040, D-041). Pendientes para postular: `docs/INDEXACION.md`.
 - Para el equipo: corregir en el PDF de la convocatoria la norma de IA en imágenes y la extensión del resumen en el esquema de El Atril.
+
+## Publicado el 2027-01-01 (pull request #25)
+
+- Todo lo anterior está en https://humanitas.revista-humanitas-unsam.workers.dev/. Headers y ZAP en verde sobre el sitio publicado.
+- Lighthouse en celular: accesibilidad y buenas prácticas 100; rendimiento 97 a 100, salvo `/ediciones/` (87, objetivo 90: aligerar las portadas). SEO 69 por el `noindex` provisorio.
+- Claude puede subir cambios al repositorio desde 2027-01-01 (aplicación de GitHub instalada en la organización).
+- **Próximo paso:** dominio `.com.ar`. Después: README, guía de publicación, prueba del panel con una persona del equipo y cierre de `docs/INDEXACION.md`.
+
+- **En revisión (2027-01-02):** ajustes de normas, equipo con fotos y artículos recientes con portada (D-042).

@@ -10,5 +10,7 @@ resumen: "Este trabajo analiza la reescritura de Hermócrates y Artajerjes II en
 palabras_clave: ["Caritón de Afrodisias", "intertextualidad", "novela griega", "Hermócrates", "Artajerjes II"]
 abstract: "This paper analyzes the rewriting of Hermocrates and Artaxerxes II in Chariton of Aphrodisias' Chaereas and Callirhoe as a paradigmatic case to question the Bakhtinian thesis that denies the presence of historical time in the Greek novel (Bakhtin, 1989). Through a comparative philological-literary analysis with Thucydides and Plutarch, and supported by the theoretical frameworks of Nachleben (Agamben, 2007), hypertextuality (Genette, 1982), and quotation (Compagnon, 1979), this study examines how these historical figures, already mediated by historiographical discourse, are reconfigured to serve the logic of the novelistic genre. The hypothesis holds that, in this fictionalization process, the public and civic values attributed to these figures in their original tradition are strained and redefined by the force of desire and the demands of the adventure and love narrative."
 keywords: ["Chariton of Aphrodisias", "intertextuality", "Greek novel", "Hermocrates", "Artaxerxes II"]
+portada: ./dos-hombres-mismo-proposito-el-caso-de-hermocrates-y-el-rey-portada.jpg
+portada_alt: "Dos bustos de mármol enfrentados de perfil, muy cerca uno del otro."
 estado: publicado
 ---

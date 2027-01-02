@@ -1,12 +1,12 @@
 ---
 titulo: Convocatoria
 descripcion: Convocatoria abierta para publicar en la Revista Estudiantil Humanitas.
-actualizado: 2027-01-01
+actualizado: 2027-01-02
 ---
 
 La Revista Estudiantil Humanitas recibe trabajos para sus próximas ediciones: artículos académicos, textos de opinión, reseñas, narrativa, poesía y obra visual.
 
-**Abierta a toda la comunidad de otras universidades, provincias y países.**
+**Abierta a todas las universidades y casas de estudio, de distintas provincias y países.**
 
 ## Plazos
 
@@ -24,4 +24,4 @@ El plazo de cada edición se anuncia cada bimestre en el Instagram de la revista
 
 - **Es gratuito:** no se cobra por enviar, evaluar ni publicar un trabajo.
 - **Si no queda lugar en la edición,** el trabajo aceptado queda almacenado para las próximas. No es necesario volver a enviarlo.
-- **El uso de inteligencia artificial en los textos debe declararse.** No se aceptan imágenes generadas por inteligencia artificial.
+- **El uso de inteligencia artificial en los textos debe declararse.** No se aceptan imágenes generadas por inteligencia artificial, salvo que sean el objeto del análisis.

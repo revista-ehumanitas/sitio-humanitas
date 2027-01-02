@@ -1,10 +1,10 @@
 ---
 titulo: Cómo publicar
 descripcion: Normas para autoras y autores de la Revista Estudiantil Humanitas, paso a paso y por sección.
-actualizado: 2027-01-01
+actualizado: 2027-01-02
 ---
 
-La revista recibe trabajos de estudiantes de la Universidad Nacional de San Martín y de otras universidades, provincias y países. **Enviar, publicar y leer es gratuito.** Los plazos de cada edición se informan en la [convocatoria](/convocatoria/).
+La convocatoria es general y abierta: la revista recibe trabajos de todas las universidades y casas de estudio, de distintas provincias y países. **Enviar, publicar y leer es gratuito.** Los plazos de cada edición se informan en la [convocatoria](/convocatoria/).
 
 ## El envío, en cuatro pasos
 
@@ -18,8 +18,8 @@ La revista recibe trabajos de estudiantes de la Universidad Nacional de San Mart
 | El trabajo es… | Sección | Extensión |
 | --- | --- | --- |
 | Un artículo académico | [El Atril](#el-atril-artículos-académicos) | 3200 a 8000 palabras |
-| Un artículo de opinión | [El Ágora](#el-ágora-artículos-de-opinión-y-reseñas) | Hasta 3200 palabras |
-| Una reseña de un libro, una película o un evento | [El Ágora](#el-ágora-artículos-de-opinión-y-reseñas) | Hasta 3200 palabras |
+| Un artículo de opinión | [El Ágora](#el-ágora-artículos-de-opinión) | Hasta 3200 palabras |
+| Una reseña de un libro, una película, un evento u otra obra | [La Reseña](#la-reseña-reseñas-de-obras) | Hasta 3200 palabras |
 | Un cuento, una microficción o un ensayo literario | [El Aleph](#el-aleph-obras-literarias) | 400 a 2400 palabras |
 | Una poesía | [El Aleph](#el-aleph-obras-literarias) | Hasta 50 versos |
 | Una fotografía, un dibujo, una ilustración o un diseño | [La Galería](#la-galería-obras-visuales) | JPG o PNG |
@@ -33,9 +33,9 @@ El **asunto** lleva el nombre de la sección, seguido del nombre y el apellido. 
 > **Asunto:** El Atril - Ana Pérez
 >
 > **Nombre y apellido:** Ana Pérez\
-> **Universidad:** Universidad Nacional de San Martín\
+> **Universidad:** Universidad Nacional de Cuyo\
 > **Carrera:** Licenciatura en Historia\
-> **Provincia y país:** Buenos Aires, Argentina\
+> **Provincia y país:** Mendoza, Argentina\
 > **Usuario de Instagram:** @anaperez
 >
 > **Adjunto:** el trabajo en formato .docx
@@ -43,16 +43,17 @@ El **asunto** lleva el nombre de la sección, seguido del nombre y el apellido. 
 ## Requisitos para todos los textos
 
 - **Formato:** Word (.docx) u OpenDocument (.odt).
-- **Resumen (abstract):** de 50 a 250 palabras para El Atril y El Ágora; de 50 a 100 palabras para El Aleph.
-- **Palabras clave:** cinco, para El Atril y El Ágora.
+- **Resumen (abstract):** de 50 a 250 palabras para El Atril, El Ágora y La Reseña.
+- **Palabras clave:** cinco, para El Atril, El Ágora y La Reseña.
 - **Citas:** todo fragmento, dato o idea de otra autoría debe citarse, de forma directa o indirecta, según las **normas APA (7.ª edición)**.
 - **Referencias bibliográficas:** se incluyen en un apartado al final del trabajo.
-- **Notas al pie y fotografías del cuerpo del texto:** si las hay, se adjuntan en un archivo de Word aparte.
-- **Inteligencia artificial:** si se utilizó, es obligatorio declararlo (ver [Uso de inteligencia artificial](#uso-de-inteligencia-artificial)).
+- **Inteligencia artificial:** si se utilizó en el texto, es obligatorio declararlo (ver [Uso de inteligencia artificial](#uso-de-inteligencia-artificial)).
 
 ## El Atril: artículos académicos
 
-- **Extensión:** entre **3200 y 8000 palabras** (aproximadamente, de 8 a 15 carillas), sin contar las referencias.
+- **Autoría:** individual o en coautoría, con un **máximo de seis autoras o autores**.
+- **Temática:** libre y a consideración de quien escribe, siempre que el trabajo cumpla las normas propias de una investigación académica y científica seria.
+- **Extensión:** entre **3200 y 8000 palabras**, sin contar las referencias.
 - **Resumen:** de 50 a 250 palabras, con **cinco palabras clave**.
 - **Redacción:** según las normas del discurso académico, es decir, narración impersonal o en primera persona del plural, vocabulario específico empleado con precisión y argumentación basada en evidencias.
 - **También se envía:** usuario de Instagram.
@@ -67,16 +68,16 @@ El artículo se presenta en este orden:
 5. **Introducción:** expone el objetivo del trabajo y, preferentemente, un breve mapa del recorrido y una fundamentación de la relevancia del tema.
 6. **Desarrollo:** cumple el objetivo señalado y sigue los pasos descritos en la introducción.
 7. **Conclusiones:** puntualizan y resumen los aspectos más relevantes de la investigación.
-8. Declaración de uso de Inteligencia Artificial (solo si se utilizó).
+8. Declaración de uso de Inteligencia Artificial (solo si se utilizó en el texto).
 9. Referencias bibliográficas.
 
 [Escribir el correo para El Atril](mailto:revista.humanitas.unsam@gmail.com?subject=El%20Atril%20-%20Nombre%20y%20apellido&body=Nombre%20y%20apellido%3A%20%0D%0AUniversidad%3A%20%0D%0ACarrera%3A%20%0D%0AProvincia%20y%20pa%C3%ADs%3A%20%0D%0AUsuario%20de%20Instagram%3A%20%0D%0A%0D%0AAdjunto%3A%20)
 
-## El Ágora: artículos de opinión y reseñas
+## El Ágora: artículos de opinión
 
-Esta sección recibe artículos de opinión y reseñas de libros, películas y eventos. Las reseñas se envían con el asunto «El Ágora».
-
-- **Extensión:** hasta **3200 palabras** (aproximadamente, 8 carillas), sin contar las referencias.
+- **Autoría:** individual o en coautoría, con un **máximo de seis autoras o autores**.
+- **Temática:** libre y a consideración de quien escribe, siempre que el trabajo cumpla las normas propias de una investigación académica y científica seria.
+- **Extensión:** hasta **3200 palabras**, sin contar las referencias.
 - **Resumen:** de 50 a 250 palabras, con **cinco palabras clave**.
 - **Redacción:** según las normas del discurso académico, igual que en El Atril.
 - **También se envía:** usuario de Instagram.
@@ -84,12 +85,23 @@ Esta sección recibe artículos de opinión y reseñas de libros, películas y e
 
 [Escribir el correo para El Ágora](mailto:revista.humanitas.unsam@gmail.com?subject=El%20%C3%81gora%20-%20Nombre%20y%20apellido&body=Nombre%20y%20apellido%3A%20%0D%0AUniversidad%3A%20%0D%0ACarrera%3A%20%0D%0AProvincia%20y%20pa%C3%ADs%3A%20%0D%0AUsuario%20de%20Instagram%3A%20%0D%0A%0D%0AAdjunto%3A%20)
 
+## La Reseña: reseñas de obras
+
+Esta sección recibe reseñas de obras literarias, cinematográficas o de otro tipo, como muestras, discos, obras de teatro o eventos.
+
+- **Extensión:** hasta **3200 palabras**, sin contar las referencias.
+- **Resumen:** de 50 a 250 palabras, con **cinco palabras clave**.
+- **Redacción:** según las normas del discurso académico, igual que en El Atril.
+- **También se envía:** usuario de Instagram.
+- **Opcional:** imagen de autoría propia para la portada e imágenes para el cuerpo del texto.
+
+[Escribir el correo para La Reseña](mailto:revista.humanitas.unsam@gmail.com?subject=La%20Rese%C3%B1a%20-%20Nombre%20y%20apellido&body=Nombre%20y%20apellido%3A%20%0D%0AUniversidad%3A%20%0D%0ACarrera%3A%20%0D%0AProvincia%20y%20pa%C3%ADs%3A%20%0D%0AUsuario%20de%20Instagram%3A%20%0D%0A%0D%0AAdjunto%3A%20)
+
 ## El Aleph: obras literarias
 
 - **Microficción, cuento corto, ensayo literario y otras formas narrativas:** entre **400 y 2400 palabras**.
 - **Poesía:** hasta **50 versos**.
-- **Resumen:** de 50 a 100 palabras.
-- **Temática:** libre, con respeto por los valores de convivencia y diversidad que promueve la universidad.
+- **Temática:** libre, con respeto por los valores de convivencia y diversidad que promueve la revista.
 - **También se envía:** usuario de Instagram.
 - **Opcional:** imagen de autoría propia para la portada e imágenes para el cuerpo del texto.
 
@@ -97,7 +109,9 @@ Esta sección recibe artículos de opinión y reseñas de libros, películas y e
 
 ## Laboratorio de Ficción
 
-Esta sección reúne textos literarios producidos en talleres. Rigen los mismos requisitos que en El Aleph y el asunto del correo lleva el nombre «Laboratorio de Ficción».
+Es una sección **eventual**, que nace de convocatorias ocasionales publicadas en el Instagram [@laboratoriodeficcion26](https://www.instagram.com/laboratoriodeficcion26/). Se trata de una propuesta de Micaela De Iacovo y Maite Sebastiani, ofrecida en el Centro Universitario San Martín (CUSAM) y en talleres de escritura.
+
+No recibe envíos de manera permanente: los plazos y las pautas se informan en cada convocatoria.
 
 ## La Galería: obras visuales
 
@@ -130,9 +144,9 @@ Esta sección reúne textos literarios producidos en talleres. Rigen los mismos 
 
 **En los textos** se admite como apoyo de la investigación, siempre que se declare. Las herramientas de inteligencia artificial no pueden figurar como autoras, porque no pueden asumir las responsabilidades propias de la autoría científica.
 
-**En las imágenes no se admite bajo ninguna circunstancia.** La revista no publica imágenes generadas por inteligencia artificial, ni como obra, ni como portada, ni dentro de un texto.
+**En las imágenes no se admite,** ni como obra de La Galería, ni como portada, ni como ilustración de un texto. Existe una única excepción: se aceptan imágenes generadas o editadas con inteligencia artificial cuando son el **objeto mismo del análisis** o forman parte de lo que el trabajo busca analizar. En ese caso, debe indicarse en el epígrafe que fueron generadas o editadas con inteligencia artificial.
 
-Si se utilizó, el trabajo debe incluir un apartado con el título **«Declaración de uso de Inteligencia Artificial»**, ubicado **antes de las referencias bibliográficas**. Debe indicar:
+Si se utilizó inteligencia artificial **en el texto**, el trabajo debe incluir un apartado con el título **«Declaración de uso de Inteligencia Artificial»**, ubicado **antes de las referencias bibliográficas**. Debe indicar:
 
 1. La herramienta utilizada.
 2. Su proveedor.
@@ -162,10 +176,10 @@ Modelo para completar:
 - El correo incluye universidad, carrera, provincia y país.
 - El texto está en .docx o .odt, o la imagen en JPG o PNG.
 - La extensión está dentro de los límites de la sección.
-- El resumen y, si corresponden, las cinco palabras clave están incluidos.
+- En El Atril, El Ágora y La Reseña, el trabajo incluye el resumen y las cinco palabras clave.
 - Las citas y las referencias siguen las normas APA (7.ª edición).
-- El uso de inteligencia artificial está declarado, si lo hubo.
-- Ninguna imagen fue generada por inteligencia artificial.
+- El uso de inteligencia artificial en el texto está declarado, si lo hubo.
+- Ninguna imagen fue generada o editada con inteligencia artificial, salvo que sea objeto del análisis.
 - En La Galería, cada obra tiene su ficha técnica.
 
 ## Preguntas frecuentes
@@ -174,9 +188,17 @@ Modelo para completar:
 
 No. No se cobra por enviar, evaluar ni publicar un trabajo.
 
-### ¿Es necesario estudiar en la UNSAM?
+### ¿Quiénes pueden publicar?
 
-No. La convocatoria está abierta a estudiantes de otras universidades, provincias y países.
+La convocatoria está abierta a todas las universidades y casas de estudio, de distintas provincias y países.
+
+### ¿Se puede escribir en coautoría?
+
+Sí. Los artículos de El Atril y de El Ágora admiten hasta seis autoras o autores. Las obras de La Galería también pueden ser compartidas.
+
+### ¿Hay temas obligatorios?
+
+No. La temática es libre, siempre que el trabajo cumpla las normas de su sección.
 
 ### ¿Hasta cuándo se reciben trabajos?
 
@@ -200,7 +222,7 @@ Que no quedaba espacio en esa edición. El trabajo sigue aceptado y queda almace
 
 ### ¿Se puede usar inteligencia artificial?
 
-En los textos, sí, como apoyo y con la [declaración correspondiente](#uso-de-inteligencia-artificial). En las imágenes, no.
+En los textos, sí, como apoyo y con la [declaración correspondiente](#uso-de-inteligencia-artificial). En las imágenes, no, salvo que sean el objeto del análisis.
 
 ### ¿Dónde se consulta otra duda?
 

@@ -100,7 +100,6 @@ nav ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap
 
 /* ── Portadas ─────────────────────────────────────────────────────────── */
 .marco { position: relative; display: block; overflow: hidden; box-shadow: 0 0 0 1px rgb(255 255 255 / 0.14), 0 18px 34px -16px #000; }
-.marco::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(110deg, transparent 38%, rgb(255 255 255 / 0.32) 50%, transparent 62%); transform: translateX(-110%); }
 /* Portada destacada: marco fino que recibe la luz de un costado, y un brillo leve sobre la tapa. */
 .marco-destacado {
   border: 2px solid transparent; border-radius: 3px;
@@ -108,7 +107,6 @@ nav ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap
   box-shadow: 0 30px 60px -24px #000, 0 0 46px -14px rgb(174 17 32 / 0.55);
 }
 .marco-destacado::before { content: ''; position: absolute; inset: 0; z-index: 1; pointer-events: none; background: linear-gradient(125deg, rgb(255 255 255 / 0.24) 0%, rgb(255 255 255 / 0.06) 27%, transparent 27.3%); }
-a:is(:hover, :focus-visible) > .marco::after { transform: translateX(110%); transition: transform 0.75s ease; }
 
 /* Estantes de ediciones: la portada señalada se levanta y las demás bajan un tono. */
 .estante-portadas a { transition: opacity 0.25s ease; }
@@ -189,7 +187,6 @@ a:is(:hover, :focus-visible) > .marco::after { transform: translateX(110%); tran
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; animation: none !important; }
-  .marco::after { display: none; }
   .estante-portadas a:is(:hover, :focus-visible) .marco { transform: none; }
 }
 

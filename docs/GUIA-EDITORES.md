@@ -77,6 +77,7 @@ Antes de crear un autor, buscarlo en la lista: una misma persona no se carga dos
    - **Sección:** Entrevistas, El Atril, El Ágora, La Reseña, El Aleph, Laboratorio de Ficción o La Galería. En las entrevistas figura como autora la persona entrevistada.
    - **Páginas** de la edición impresa (primera y última).
    - **PDF de la pieza** (opcional), **resumen** y **palabras clave** (opcionales).
+   - **Foto de portada del artículo** y su descripción: recomendadas en todas las secciones de texto. Es la que aparece detrás del título en «Artículos recientes» del inicio.
    - **La Galería:** son obligatorias la **imagen** y su **texto alternativo**.
    - **Estado:** **Borrador** mientras se carga.
 3. **Guardar.** Repetir con cada pieza.

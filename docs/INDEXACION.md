@@ -26,7 +26,7 @@ Exige las 7 características básicas y al menos 23 de las otras 31.
 | **Dos años en línea y 13 números si es bimestral** | **Falta.** Hay 11; el 13 sería el de abril-mayo de 2027 |
 | **Evaluación con participación de evaluadores externos** (básica) | **Falta.** Dos editores alcanzan para DOAJ, no para Latindex |
 | Responsables, autoría, entidad editora, instrucciones, ISSN en línea (básicas) | Cumple en lo visible |
-| Dos tercios del consejo de instituciones externas; mitad de los trabajos de autores externos | **No cumple hoy el primero:** 14 de 16 integrantes son de la UNSAM. Es opcional, suma entre las 31 |
+| Dos tercios del consejo de instituciones externas; mitad de los trabajos de autores externos | **No cumple hoy el primero:** 13 de 15 integrantes son de la UNSAM. Es opcional, suma entre las 31 |
 | Resumen y palabras clave en dos idiomas | Parcial: solo algunos trabajos de la edición 11 |
 | Fechas de recepción y aceptación; afiliación completa con ciudad y país | Falta |
 | Código de ética, política de plagio, exigencia de originalidad, preservación digital | **Falta** definirlos |

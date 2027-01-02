@@ -109,6 +109,9 @@ const articulos = defineCollection({
           msj('paginas', 'un rango { inicio, fin }'),
         ),
         pdf: archivoPdf('pdf').optional(),
+        // Foto que identifica al artículo en «Artículos recientes» (La Galería usa su propia imagen).
+        portada: image().optional(),
+        portada_alt: texto('portada_alt').optional(),
         imagen: image().optional(),
         imagen_alt: texto('imagen_alt').optional(),
         // Epígrafe de la imagen: lugar, fecha, técnica o título propio dentro de la serie.
@@ -127,6 +130,8 @@ const articulos = defineCollection({
           ctx.addIssue({ code: 'custom', path: ['resumen'], message: `La sección ${SECCIONES[a.seccion].nombre} exige «resumen».` });
         if (a.seccion === 'la-galeria' && (!a.imagen || !a.imagen_alt))
           ctx.addIssue({ code: 'custom', path: ['imagen'], message: 'Las obras de La Galería necesitan «imagen» e «imagen_alt» (texto alternativo).' });
+        if (a.portada && !a.portada_alt)
+          ctx.addIssue({ code: 'custom', path: ['portada_alt'], message: 'La portada del artículo necesita «portada_alt» (texto alternativo).' });
         if (a.imagen && !a.imagen_alt)
           ctx.addIssue({ code: 'custom', path: ['imagen_alt'], message: 'Toda imagen necesita «imagen_alt» (texto alternativo).' });
       }),
@@ -142,4 +147,20 @@ const paginas = defineCollection({
   }),
 });
 
-export const collections = { ediciones, articulos, autores, paginas };
+// ── Equipo editorial vigente: src/content/equipo/slug.md ──────────────────
+const equipo = defineCollection({
+  loader: glob({ pattern: '*.md', base: './src/content/equipo' }),
+  schema: ({ image }) =>
+    z.strictObject({
+      nombre: texto('nombre'),
+      funcion: texto('funcion'),
+      institucion: texto('institucion'),
+      orden: entero('orden'),
+      foto: image().optional(),
+      foto_alt: texto('foto_alt').optional(),
+    }).superRefine((m, ctx) => {
+      if (m.foto && !m.foto_alt) ctx.addIssue({ code: 'custom', path: ['foto_alt'], message: 'La foto necesita «foto_alt» (texto alternativo).' });
+    }),
+});
+
+export const collections = { ediciones, articulos, autores, paginas, equipo };
