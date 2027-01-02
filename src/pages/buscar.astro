@@ -1,6 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
-import { articulos, ediciones, autoresDe, nombreSeccion } from '../lib/contenido';
+import { articulos, ediciones, autoresDe, nombreSeccion, hayPalabrasClave } from '../lib/contenido';
 import { SECCION_IDS } from '../config/secciones';
 
 // Pagefind ejecuta su índice con WebAssembly: solo esta página necesita 'wasm-unsafe-eval'
@@ -53,7 +53,7 @@ const filtros = [
     <ol class="lista-articulos resultados" id="resultados"></ol>
 
     <noscript>
-      <p>La búsqueda necesita JavaScript. También se puede navegar por <a href="/ediciones/">ediciones</a>, <a href="/autores/">autores</a>, <a href="/secciones/">secciones</a> y <a href="/palabras-clave/">palabras clave</a>.</p>
+      <p>La búsqueda necesita JavaScript. También se puede navegar por <a href="/ediciones/">ediciones</a>, <a href="/autores/">autores</a>{(await hayPalabrasClave()) ? <>, <a href="/secciones/">secciones</a> y <a href="/palabras-clave/">palabras clave</a></> : <> y <a href="/secciones/">secciones</a></>}.</p>
     </noscript>
   </div>
 </Base>
@@ -175,7 +175,8 @@ const filtros = [
 
 <style>
   .busqueda { display: grid; gap: 1rem; margin-bottom: 1.5rem; }
-  .filtros { border: 0; padding: 0; margin: 0; display: grid; gap: 0.75rem 1rem; grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); max-width: 52rem; }
+  .busqueda > * { min-width: 0; }
+  .filtros { min-inline-size: 0; border: 0; padding: 0; margin: 0; display: grid; gap: 0.75rem 1rem; grid-template-columns: repeat(auto-fit, minmax(min(12rem, 100%), 1fr)); max-width: 52rem; }
   .filtros label { display: grid; gap: 0.25rem; }
   .filtros select { font: inherit; font-family: var(--f-ui); font-size: 1rem; padding: 0.5rem; border: 1.5px solid var(--texto-suave); border-radius: 2px; background: var(--fondo); color: var(--texto); }
   .estado { min-height: 1.5em; }

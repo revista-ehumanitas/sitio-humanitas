@@ -3,7 +3,7 @@ import Base from '../layouts/Base.astro';
 import Portada from '../components/Portada.astro';
 import Sumario from '../components/Sumario.astro';
 import ListaArticulos from '../components/ListaArticulos.astro';
-import { ediciones, articulos, articulosDe, url } from '../lib/contenido';
+import { ediciones, articulos, articulosDe, url, hayPalabrasClave } from '../lib/contenido';
 import { REVISTA } from '../config/revista';
 
 const todas = await ediciones();
@@ -66,7 +66,7 @@ const jsonld = {
         <input id="q-inicio" name="q" type="search" placeholder="Buscar en todas las ediciones" />
         <button class="boton" type="submit">Buscar</button>
       </form>
-      <p class="meta">También por <a href="/autores/">autores</a>, <a href="/secciones/">secciones</a> y <a href="/palabras-clave/">palabras clave</a>.</p>
+      <p class="meta">También por <a href="/autores/">autores</a>{(await hayPalabrasClave()) ? <>, <a href="/secciones/">secciones</a> y <a href="/palabras-clave/">palabras clave</a></> : <> y <a href="/secciones/">secciones</a></>}.</p>
     </div>
   </section>
 
@@ -144,6 +144,7 @@ const jsonld = {
 
   .banda { border-block: 1px solid var(--linea); background: var(--fondo-alt); }
   .banda-cuerpo { padding-block: 1.75rem; display: grid; gap: 0.75rem; }
+  .banda-cuerpo > * { min-width: 0; }
   .banda .meta { margin: 0; }
 
   .recientes { padding-top: 3.5rem; }

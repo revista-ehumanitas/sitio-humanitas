@@ -101,3 +101,29 @@ test('una obra de La Galería de varias páginas muestra todas sus imágenes', a
   await page.goto('/ediciones/3/sombras/');
   await expect(page.locator('figure.obra')).toHaveCount(1);
 });
+
+test('sin palabras clave cargadas no se enlaza la página vacía', async ({ page }) => {
+  await page.goto('/');
+  const hay = await page.locator('a[href="/palabras-clave/"]').count();
+  const conClaves = await page.request.get('/palabras-clave/').then((r) => r.text()).then((t) => /href="\/palabras-clave\/[^"]+\/"/.test(t));
+  expect(hay > 0).toBe(conClaves);
+});
+
+test('artículo con resumen y palabras clave cargados', async ({ page }) => {
+  await page.goto('/ediciones/11/dos-dias-una-noche/');
+  await expect(page.getByRole('heading', { name: 'Resumen' })).toBeVisible();
+  await expect(page.locator('.claves a').first()).toHaveText('capitalismo');
+  await page.goto('/palabras-clave/');
+  await expect(page.locator('main a[href^="/palabras-clave/"]').first()).toBeVisible();
+});
+
+for (const ancho of [320, 360]) {
+  test(`sin desborde horizontal a ${ancho} px`, async ({ page }) => {
+    await page.setViewportSize({ width: ancho, height: 800 });
+    for (const ruta of ['/', '/contacto/', '/como-publicar/', '/convocatoria/', '/buscar/', '/ediciones/11/', '/ediciones/11/dos-dias-una-noche/']) {
+      await page.goto(ruta);
+      const sobra = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+      expect(sobra, `desborde en ${ruta}`).toBeLessThanOrEqual(0);
+    }
+  });
+}

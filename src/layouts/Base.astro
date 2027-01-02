@@ -2,6 +2,9 @@
 import { Font } from 'astro:assets';
 import '../styles/global.css';
 import { REVISTA } from '../config/revista';
+import { hayPalabrasClave } from '../lib/contenido';
+
+const conPalabrasClave = await hayPalabrasClave();
 
 interface Props {
   titulo?: string;
@@ -99,7 +102,7 @@ const activo = (href: string) => actual === href || (actual.startsWith(href) && 
           <li><a href="/equipo-editorial/">Equipo editorial</a></li>
           <li><a href="/como-publicar/">Cómo publicar</a></li>
           <li><a href="/convocatoria/">Convocatoria</a></li>
-          <li><a href="/palabras-clave/">Palabras clave</a></li>
+          {conPalabrasClave && <li><a href="/palabras-clave/">Palabras clave</a></li>}
         </ul>
         <ul>
           <li><a href="/contacto/">Contacto</a></li>
