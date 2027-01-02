@@ -2,7 +2,7 @@
 // pestaña (WCAG 2.4.2 y 3.1.1). Se hace sobre dist/ para que valga también para lo que se cargue desde el panel,
 // sin modificar los originales. Usa qpdf, que el build ya necesita. No agrega etiquetas de estructura: eso solo
 // se puede hacer al exportar el PDF desde el programa de maquetado.
-import { readdirSync, readFileSync, writeFileSync, existsSync, statSync, renameSync, mkdtempSync, rmSync } from 'node:fs';
+import { readdirSync, readFileSync, writeFileSync, existsSync, statSync, mkdtempSync, rmSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import { join } from 'node:path';
 import { tmpdir } from 'node:os';
@@ -26,8 +26,11 @@ function titular(ruta, titulo, idioma) {
   };
   const f = join(tmp, 'cambios.json');
   writeFileSync(f, JSON.stringify({ qpdf: [{ ...cab, maxobjectid: cab.maxobjectid + 1 }, cambios] }));
-  execFileSync('qpdf', [ruta, `--update-from-json=${f}`, `${ruta}.nuevo`]);
-  renameSync(`${ruta}.nuevo`, ruta);
+  // Sale por la salida estándar y lo escribe Node: en Ubuntu 26.04 (GitHub Actions) AppArmor no deja que qpdf cree
+  // archivos con cualquier extensión.
+  const nuevo = execFileSync('qpdf', [ruta, `--update-from-json=${f}`, '-'], { maxBuffer: 1 << 26 });
+  if (nuevo.subarray(0, 5).toString('latin1') !== '%PDF-') throw new Error(`${ruta}: qpdf no devolvió un PDF.`);
+  writeFileSync(ruta, nuevo);
   hechos++;
 }
 
