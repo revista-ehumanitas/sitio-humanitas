@@ -123,8 +123,9 @@ const tapaAlt = a.portada ? a.portada_alt : a.imagen_alt;
     </div>
     <header class:list={['articulo-cabeza', { 'con-foto': tapa }]}>
       {tapa && (
+        {/* En celular va muy oscurecida: alcanza con una versión de menos resolución, que carga más rápido. */}
         <div class="foto-cabeza" data-pagefind-ignore>
-          <Image src={tapa} alt={tapaAlt!} width={1200} widths={[640, 1200, 1400]} sizes="(min-width: 60rem) 70vw, 100vw" loading="eager" fetchpriority="high" />
+          <Image src={tapa} alt={tapaAlt!} width={1200} quality={60} widths={[480, 640, 1200, 1400]} sizes="(min-width: 60rem) 70vw, 45vw" loading="eager" fetchpriority="high" />
         </div>
       )}
       <div class="envoltura cabeza-texto">

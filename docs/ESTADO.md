@@ -99,4 +99,9 @@
 - Claude puede subir cambios al repositorio desde 2027-01-01 (aplicación de GitHub instalada en la organización).
 - **Próximo paso:** dominio `.com.ar`. Después: README, guía de publicación, prueba del panel con una persona del equipo y cierre de `docs/INDEXACION.md`.
 
-- **En revisión (2027-01-02, pull request #26, espera el OK de Lucas):** ajustes de normas, equipo con fotos, artículos recientes con portada (D-042), cabecera con foto, retratos de autores, texto justificado y limpieza de archivos (D-043), y La Galería en cuadrícula con visor (D-044). 122 pruebas en verde.
+
+## Publicado el 2027-01-02 (pull request #26)
+
+- ajustes de normas, equipo con fotos, artículos recientes con portada (D-042), cabecera con foto, retratos de autores, texto justificado y limpieza de archivos (D-043), y La Galería en cuadrícula con visor (D-044). 122 pruebas en verde.
+- Headers y ZAP en verde sobre el sitio publicado. Lighthouse en celular: accesibilidad y buenas prácticas 100; rendimiento 96 a 99, salvo `/ediciones/` (88) y los artículos (86; antes 99, por la foto de cabecera). SEO 69 por el `noindex` provisorio.
+- **En revisión:** foto de cabecera más liviana en celular. Medir de nuevo al publicarla.
