@@ -7,6 +7,9 @@ export type Articulo = CollectionEntry<'articulos'>;
 export type Autor = CollectionEntry<'autores'>;
 
 /** Número de edición a partir de la carpeta (p. ej. «002/articulos/x» → 2). */
+/** Hay al menos un artículo con palabras clave: mientras no, no se enlaza la página de palabras clave. */
+export const hayPalabrasClave = async () => (await articulos()).some((a) => a.data.palabras_clave.length > 0);
+
 export const numeroDeCarpeta = (id: string) => Number(id.split('/')[0]);
 
 export async function ediciones(): Promise<Edicion[]> {
