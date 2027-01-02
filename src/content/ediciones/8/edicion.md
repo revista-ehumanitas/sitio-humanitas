@@ -4,7 +4,8 @@ anio: 2026
 periodo: "Junio - Julio 2026"
 fecha_publicacion: 2026-06-21
 portada: ./portada.jpg
-portada_alt: "Portada de la edición 8 de la Revista Estudiantil Humanitas."
+portada_alt: "Portada de la edición 8: escultura de una figura recostada entre los árboles de un parque."
+portada_credito: "Fotografía: Brenda Bogado"
 pdf: humanitas-08.pdf
 equipo:
   - rol: "Coordinador General"

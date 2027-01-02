@@ -99,7 +99,7 @@ const jsonld = {
           <h2 id="ant-titulo">Ediciones anteriores</h2>
           <a href="/ediciones/">Ver todas las ediciones</a>
         </div>
-        <ul class="anteriores-lista">
+        <ul class="anteriores-lista estante-portadas">
           {anteriores.slice(0, 6).map((e) => (
             <li>
               <a href={url.edicion(e.data.numero)}>
@@ -159,7 +159,7 @@ const jsonld = {
   .anteriores { padding-top: 3.5rem; }
   .anteriores-cabeza { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0.5rem 2rem; }
   .anteriores-cabeza a { font-family: var(--f-ui); font-size: 1rem; }
-  .anteriores-lista { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(9rem, 1fr)); gap: 1.5rem; }
+  .anteriores-lista { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(9rem, 1fr)); gap: 2rem 1.5rem; }
   .anteriores-lista a { text-decoration: none; color: var(--texto); display: grid; gap: 0.2rem; }
   .anteriores-num { font-family: var(--f-titulos); font-size: var(--t-1); font-style: italic; color: var(--bordo); margin-top: 0.6rem; }
   .anteriores-periodo { font-family: var(--f-ui); font-size: 0.9rem; color: var(--texto-suave); }

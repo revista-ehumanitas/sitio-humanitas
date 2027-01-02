@@ -1,7 +1,7 @@
 ---
 titulo: Convocatoria
 descripcion: Convocatoria abierta para publicar en la Revista Estudiantil Humanitas.
-actualizado: 2026-12-16
+actualizado: 2027-01-01
 ---
 
 La Revista Estudiantil Humanitas recibe trabajos para sus próximas ediciones: artículos académicos, textos de opinión, reseñas, narrativa, poesía y obra visual.
@@ -19,3 +19,9 @@ El plazo de cada edición se anuncia cada bimestre en el Instagram de la revista
 1. Revisar las [normas para autores](/como-publicar/) de la sección elegida.
 2. Enviar el trabajo en Word (.docx) u OpenDocument (.odt) a [revista.humanitas.unsam@gmail.com](mailto:revista.humanitas.unsam@gmail.com), con la sección en el asunto.
 3. Indicar en el correo nombre y apellido, universidad y carrera, y provincia o país.
+
+## Antes de enviar
+
+- **Es gratuito:** no se cobra por enviar, evaluar ni publicar un trabajo.
+- **Si no queda lugar en la edición,** el trabajo aceptado queda almacenado para las próximas. No es necesario volver a enviarlo.
+- **El uso de inteligencia artificial en los textos debe declararse.** No se aceptan imágenes generadas por inteligencia artificial.

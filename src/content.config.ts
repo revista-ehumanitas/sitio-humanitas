@@ -111,8 +111,10 @@ const articulos = defineCollection({
         pdf: archivoPdf('pdf').optional(),
         imagen: image().optional(),
         imagen_alt: texto('imagen_alt').optional(),
+        // Epígrafe de la imagen: lugar, fecha, técnica o título propio dentro de la serie.
+        imagen_leyenda: texto('imagen_leyenda').optional(),
         // Otras imágenes de la misma obra (una obra de La Galería puede ocupar varias páginas).
-        imagenes_extra: z.array(z.object({ imagen: image(), alt: texto('imagenes_extra.alt') })).default([]),
+        imagenes_extra: z.array(z.object({ imagen: image(), alt: texto('imagenes_extra.alt'), leyenda: texto('imagenes_extra.leyenda').optional() })).default([]),
         tecnica: texto('tecnica').optional(),
         licencia: texto('licencia').optional(),
         doi: z.string().regex(/^10\.\d{4,9}\/\S+$/, { error: '«doi» tiene que empezar con 10. (por ejemplo: 10.1234/abcd).' }).optional(),

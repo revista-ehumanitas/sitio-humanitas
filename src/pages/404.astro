@@ -1,20 +1,64 @@
 ---
 import Base from '../layouts/Base.astro';
+import Pestana from '../components/Pestana.astro';
+import { SECCIONES, SECCION_IDS } from '../config/secciones';
 ---
 
-<Base titulo="Página no encontrada">
+<Base titulo="Página no encontrada" descripcion="La página buscada no existe en el sitio de la Revista Estudiantil Humanitas.">
   <div class="envoltura error">
-    <h1>Esta página no existe</h1>
-    <p>Puede que la dirección tenga un error de tipeo o que la página se haya movido.</p>
-    <ul>
-      <li><a href="/">Ir al inicio</a></li>
-      <li><a href="/ediciones/">Ver todas las ediciones</a></li>
-      <li><a href="/buscar/">Buscar en la revista</a></li>
-    </ul>
+    <p class="folio" aria-hidden="true">#404</p>
+    <div class="errata">
+      <h1>Esta página no existe</h1>
+      <p class="bajada">
+        <strong>Fe de erratas.</strong> Donde se buscaba <span id="ruta">esa dirección</span>, no hay ninguna página impresa. Puede
+        haber un error de tipeo, o la página pudo haberse movido.
+      </p>
+      <form class="buscador" role="search" action="/buscar/" method="get">
+        <label class="visualmente-oculto" for="q-404">Buscar en todas las ediciones</label>
+        <input id="q-404" name="q" type="search" placeholder="Título, autor o tema" />
+        <button class="boton" type="submit">Buscar</button>
+      </form>
+      <ul class="salidas">
+        <li><a href="/">Ir al inicio</a></li>
+        <li><a href="/ediciones/">Ver todas las ediciones</a></li>
+        <li><a href="/buscar/">Buscar en la revista</a></li>
+      </ul>
+    </div>
+    <nav class="estante" aria-label="Secciones de la revista">
+      <h2>O seguir por una sección</h2>
+      <ul>
+        {SECCION_IDS.map((id) => (
+          <li data-seccion={id}><a href={`/secciones/${id}/`}><Pestana seccion={id} /><span>{SECCIONES[id].nombre}</span></a></li>
+        ))}
+      </ul>
+    </nav>
   </div>
 </Base>
 
+<script>
+  // Muestra la dirección pedida, siempre como texto (nunca como HTML).
+  const r = document.getElementById('ruta');
+  if (r && !/^\/404/.test(location.pathname)) {
+    let t = location.pathname;
+    try { t = decodeURIComponent(t); } catch { /* dirección mal codificada: se muestra tal cual */ }
+    r.textContent = `«${t.length > 80 ? `${t.slice(0, 80)}…` : t}»`;
+  }
+</script>
+
 <style>
-  .error { padding-block: 4rem; max-width: 40rem; }
-  h1 { font-size: var(--t-4); font-style: italic; font-weight: 400; color: var(--bordo); margin-bottom: 1rem; }
+  .error { padding-block: 2.5rem 1rem; display: grid; gap: 1rem 3.5rem; }
+  .folio { font-family: var(--f-titulos); font-size: clamp(5.5rem, 27vw, 13rem); font-weight: 300; font-style: italic; line-height: 0.85; letter-spacing: -0.04em; color: var(--bordo); margin: 0; }
+  @media (min-width: 60rem) { .error { grid-template-columns: auto 1fr; align-items: end; } .estante { grid-column: 1 / -1; } }
+  h1 { font-size: var(--t-3); margin-bottom: 0.75rem; }
+  .errata { min-width: 0; }
+  .bajada { font-size: var(--t-0); }
+  .bajada strong { color: var(--bordo); font-weight: 600; }
+  #ruta { overflow-wrap: anywhere; }
+  .salidas { list-style: none; margin: 1.25rem 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; font-family: var(--f-ui); font-size: 1rem; }
+  .estante { margin-top: 3rem; }
+  .estante h2 { font-size: var(--t-1); font-style: italic; font-weight: 400; margin-bottom: 1rem; }
+  .estante ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(8.5rem, 1fr)); gap: 1.25rem 1rem; border-top: 1px solid var(--linea); }
+  .estante a { display: grid; gap: 0.5rem; padding: 0; color: var(--sec); }
+  .estante a:hover { box-shadow: none; text-decoration: underline; }
+  .estante a:hover :global(.pestana) { height: 7rem; margin-bottom: -1rem; }
 </style>

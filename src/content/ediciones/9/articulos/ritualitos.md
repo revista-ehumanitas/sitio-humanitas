@@ -8,5 +8,5 @@ paginas: { inicio: 79, fin: 79 }
 pdf: ritualitos.pdf
 imagen: ./ritualitos.jpg
 imagen_alt: "Página de La Galería con la obra «Ritualitos», de Camila Lingua Dahan."
-estado: publicado
+estado: borrador
 ---

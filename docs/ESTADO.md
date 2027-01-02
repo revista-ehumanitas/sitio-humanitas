@@ -85,3 +85,9 @@
 - Hecho: buscador sin resultados repetidos y con aviso de más de 50 resultados; PDF de la edición 3 recortados con el desfase correcto (`migracion/desfases.csv` admite `desde_pagina`); La Galería muestra todas las páginas de cada obra (`imagenes_extra`); `nombre_cita` cargado para todos los apellidos compuestos confirmados por Lucas.
 - Pendiente del informe: indexar el texto de los PDF en Pagefind (QA 3), resúmenes y palabras clave (QA 6), detalles de celular, poemas como imagen, PDF sin título y HTTPS (QA 7). El punto 1 (dominio) se resuelve con el dominio definitivo.
 - **Anotado para más adelante (no hacer todavía):** recortar La Galería obra por obra, porque hoy cada obra muestra la página completa y varias comparten página (p. ej. Angie y Pichincha, ed. 3). Lucas va a pasar PDF de mejor calidad: la parte gráfica se ve borrosa. Conviene hacerlo junto: volver a migrar con los PDF nuevos y recortar cada obra.
+- Hecho después (2027-01-01): texto de los PDF en el buscador; resúmenes de la edición 11; desbordes en celular; transcripción de los tres poemas de la edición 4; título e idioma en los PDF; color por sección (D-034); página 404 propia; página de cookies (D-035).
+- Sigue pendiente del informe de QA: redirección a HTTPS y `noindex` (con el dominio definitivo) y etiquetas de estructura en los PDF (al exportarlos).
+- Hecho (2027-01-01): sitio siempre oscuro y nuevo estilo de cabecera y portadas (D-037); «Cómo publicar», «Sobre la revista» y convocatoria reescritas (D-038). **Sin publicar: espera el OK de Lucas.**
+- Hecho (2027-01-01): PDF de mejor calidad en todo el sitio y La Galería separada por obra (D-039).
+- Hecho (2027-01-01): lema, descripciones de portadas, políticas editoriales y licencia (D-040, D-041). Pendientes para postular: `docs/INDEXACION.md`.
+- Para el equipo: corregir en el PDF de la convocatoria la norma de IA en imágenes y la extensión del resumen en el esquema de El Atril.

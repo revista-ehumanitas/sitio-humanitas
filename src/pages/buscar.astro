@@ -50,7 +50,7 @@ const filtros = [
     </form>
 
     <p class="meta estado" role="status" aria-live="polite" id="estado"></p>
-    <ol class="lista-articulos resultados" id="resultados"></ol>
+    <ol class="lista-articulos resultados" id="resultados" data-secciones={JSON.stringify(Object.fromEntries(SECCION_IDS.map((id) => [nombreSeccion(id), id])))}></ol>
 
     <noscript>
       <p>La búsqueda necesita JavaScript. También se puede navegar por <a href="/ediciones/">ediciones</a>, <a href="/autores/">autores</a>{(await hayPalabrasClave()) ? <>, <a href="/secciones/">secciones</a> y <a href="/palabras-clave/">palabras clave</a></> : <> y <a href="/secciones/">secciones</a></>}.</p>
@@ -63,8 +63,9 @@ const filtros = [
     init: () => Promise<void>;
     search: (q: string | null, o?: { filters?: Record<string, string> }) => Promise<{ results: { data: () => Promise<Resultado> }[] } | null>;
   };
-  type Resultado = { url: string; excerpt: string; meta: Record<string, string> };
+  type Resultado = { url: string; excerpt: string; meta: Record<string, string>; filters?: Record<string, string[]> };
 
+  const IDS: Record<string, string> = JSON.parse(document.getElementById('resultados')!.dataset.secciones!);
   const form = document.querySelector<HTMLFormElement>('form.busqueda')!;
   const entrada = form.querySelector<HTMLInputElement>('#q')!;
   const selects = [...form.querySelectorAll<HTMLSelectElement>('select[data-filtro]')];
@@ -146,7 +147,15 @@ const filtros = [
       au.textContent = d.meta.autores ?? '';
       const m = document.createElement('span');
       m.className = 'la-meta';
-      m.textContent = d.meta.datos ?? '';
+      const seccion = d.filters?.['Sección']?.[0];
+      const datos = d.meta.datos ?? '';
+      if (seccion && IDS[seccion] && datos.startsWith(seccion)) {
+        li.dataset.seccion = IDS[seccion];
+        const marca = document.createElement('span');
+        marca.className = 'seccion-marca';
+        marca.textContent = seccion;
+        m.append(marca, datos.slice(seccion.length));
+      } else m.textContent = datos;
       a.append(t, au, m);
       li.append(a);
       if (q && d.excerpt) {
@@ -178,7 +187,7 @@ const filtros = [
   .busqueda > * { min-width: 0; }
   .filtros { min-inline-size: 0; border: 0; padding: 0; margin: 0; display: grid; gap: 0.75rem 1rem; grid-template-columns: repeat(auto-fit, minmax(min(12rem, 100%), 1fr)); max-width: 52rem; }
   .filtros label { display: grid; gap: 0.25rem; }
-  .filtros select { font: inherit; font-family: var(--f-ui); font-size: 1rem; padding: 0.5rem; border: 1.5px solid var(--texto-suave); border-radius: 2px; background: var(--fondo); color: var(--texto); }
+  .filtros select { font: inherit; font-family: var(--f-ui); font-size: 1rem; padding: 0.5rem; border: 1.5px solid var(--texto-suave); border-radius: 0.6rem; background: var(--fondo); color: var(--texto); }
   .estado { min-height: 1.5em; }
   .resultados :global(.extracto) { margin: 0.4rem 0 0; font-size: 1rem; color: var(--texto-suave); }
   .resultados :global(mark) { background: color-mix(in srgb, var(--bordo) 18%, transparent); color: inherit; padding-inline: 0.1em; }

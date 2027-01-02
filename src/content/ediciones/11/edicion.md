@@ -4,7 +4,8 @@ anio: 2026
 periodo: "Diciembre 2026 - Enero 2027"
 fecha_publicacion: 2026-11-24
 portada: ./portada.jpg
-portada_alt: "Portada de la edición 11 de la Revista Estudiantil Humanitas."
+portada_alt: "Portada de la edición 11: pintura de una playa con pinceladas horizontales: cielo azul, mar verde, espuma blanca y arena ocre."
+portada_credito: "Ilustración: Morena Escobar"
 pdf: humanitas-11.pdf
 equipo:
   - rol: "Coordinador General"

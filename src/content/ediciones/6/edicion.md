@@ -4,7 +4,8 @@ anio: 2026
 periodo: "Febrero - Marzo 2026"
 fecha_publicacion: 2026-02-20
 portada: ./portada.jpg
-portada_alt: "Portada de la edición 6 de la Revista Estudiantil Humanitas."
+portada_alt: "Portada de la edición 6: silueta de una estatua ecuestre que parece señalar la Luna, junto a un edificio iluminado por el atardecer."
+portada_credito: "Fotografía: José Fechino"
 pdf: humanitas-06.pdf
 equipo:
   - rol: "Coordinador General"

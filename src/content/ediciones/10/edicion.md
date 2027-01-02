@@ -4,7 +4,8 @@ anio: 2026
 periodo: "Octubre - Noviembre 2026"
 fecha_publicacion: 2026-10-06
 portada: ./portada.jpg
-portada_alt: "Portada de la edición 10 de la Revista Estudiantil Humanitas."
+portada_alt: "Portada de la edición 10: escultura de una virgen con una corona de estrellas, contra el cielo celeste."
+portada_credito: "Fotografía: Lucas Canteros"
 pdf: humanitas-10.pdf
 equipo:
   - rol: "Coordinador General"

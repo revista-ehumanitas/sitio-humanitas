@@ -1,5 +1,5 @@
 // Lista cerrada de secciones de la revista (D-009).
-// Para agregar una sección: sumar una entrada acá. El orden define el orden del sumario.
+// Para agregar una sección: sumar una entrada acá, su color en src/styles/secciones.css y su ícono en src/components/Pestana.astro. El orden define el orden del sumario.
 export const SECCIONES = {
   entrevistas: {
     nombre: 'Entrevistas',

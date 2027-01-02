@@ -1,5 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
+import Pestana from '../../components/Pestana.astro';
 import { articulos } from '../../lib/contenido';
 import { SECCIONES, SECCION_IDS } from '../../config/secciones';
 
@@ -14,10 +15,13 @@ const arts = await articulos();
         SECCION_IDS.map((id) => {
           const n = arts.filter((a) => a.data.seccion === id).length;
           return (
-            <li>
+            <li data-seccion={id}>
+              <Pestana seccion={id} />
+              <div>
               <a href={`/secciones/${id}/`}>{SECCIONES[id].nombre}</a>
               <p>{SECCIONES[id].descripcion}</p>
               <p class="meta">{n === 1 ? '1 publicación' : `${n} publicaciones`}</p>
+              </div>
             </li>
           );
         })
@@ -28,7 +32,8 @@ const arts = await articulos();
 
 <style>
   .secciones { list-style: none; margin: 1.5rem 0 0; padding: 0; display: grid; gap: 0; max-width: 52rem; }
-  .secciones li { padding-block: 1.1rem; border-top: 1px solid var(--linea); }
+  .secciones li { display: flex; gap: 1.25rem; border-top: 2px solid var(--sec-fondo); padding-bottom: 1.75rem; }
+  .secciones li > div { padding-top: 0.9rem; }
   .secciones a { font-family: var(--f-titulos); font-size: var(--t-2); font-style: italic; text-decoration: none; }
   .secciones a:hover { text-decoration: underline; }
   .secciones p { margin: 0.2rem 0 0; }

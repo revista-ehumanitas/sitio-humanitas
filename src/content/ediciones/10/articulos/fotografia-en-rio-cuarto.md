@@ -7,6 +7,7 @@ orden: 18
 paginas: { inicio: 92, fin: 92 }
 pdf: fotografia-en-rio-cuarto.pdf
 imagen: ./fotografia-en-rio-cuarto.jpg
-imagen_alt: "Página de La Galería con la obra «Fotografía en Río Cuarto», de Lucas Canteros."
+imagen_alt: "Escultura de una virgen con una corona de estrellas, contra el cielo celeste."
+imagen_leyenda: "Río Cuarto, Córdoba, 2026"
 estado: publicado
 ---

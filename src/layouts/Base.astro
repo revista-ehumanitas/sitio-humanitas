@@ -1,6 +1,7 @@
 ---
 import { Font } from 'astro:assets';
 import '../styles/global.css';
+import '../styles/secciones.css';
 import { REVISTA } from '../config/revista';
 import { hayPalabrasClave } from '../lib/contenido';
 
@@ -30,8 +31,6 @@ const nav = [
   { href: '/ediciones/', texto: 'Ediciones' },
   { href: '/autores/', texto: 'Autores' },
   { href: '/secciones/', texto: 'Secciones' },
-  { href: '/buscar/', texto: 'Buscar' },
-  { href: '/como-publicar/', texto: 'Cómo publicar' },
   { href: '/sobre-la-revista/', texto: 'La revista' },
 ];
 const activo = (href: string) => actual === href || (actual.startsWith(href) && href !== '/');
@@ -48,7 +47,7 @@ const activo = (href: string) => actual === href || (actual.startsWith(href) && 
     <link rel="icon" href="/favicon.png" type="image/png" />
     <link rel="alternate" type="application/rss+xml" title={`${REVISTA.nombre}: novedades`} href="/rss.xml" />
     <link rel="sitemap" href="/sitemap-index.xml" />
-    <meta name="color-scheme" content="light dark" />
+    <meta name="color-scheme" content="dark" />
     <meta property="og:site_name" content={REVISTA.nombre} />
     <meta property="og:locale" content="es_AR" />
     <meta property="og:type" content={tipo} />
@@ -67,21 +66,30 @@ const activo = (href: string) => actual === href || (actual.startsWith(href) && 
     <a class="saltar" href="#contenido">Ir al contenido</a>
     <header class="cabecera">
       <div class="cabecera-cuerpo envoltura">
-        <a class="cabezal" href="/" aria-label={`${REVISTA.nombre}, inicio`}>
+        <a class="cabezal" href="/" aria-label={`${REVISTA.nombre}. ${REVISTA.lema} Ir al inicio`}>
           <img src="/logo-humanitas.jpg" alt="" width="56" height="56" />
-          <span class="cabezal-nombre">Humanitas</span>
+          <span class="cabezal-texto">
+            <span class="cabezal-nombre">{REVISTA.nombre}</span>
+            <span class="cabezal-lema">{REVISTA.lema}</span>
+          </span>
         </a>
-        <nav aria-label="Principal">
+        <nav class="menu" aria-label="Principal">
           <ul>
             {
               nav.map((n) => (
                 <li>
-                  <a href={n.href} aria-current={activo(n.href) ? 'page' : undefined}>
-                    {n.texto}
-                  </a>
+                  <a href={n.href} aria-current={activo(n.href) ? 'page' : undefined}><span>{n.texto}</span></a>
                 </li>
               ))
             }
+            <li class="menu-accion">
+              <a class="menu-destacado" href="/como-publicar/" aria-current={activo('/como-publicar/') ? 'page' : undefined}>Cómo publicar</a>
+            </li>
+            <li>
+              <a class="menu-icono" href="/buscar/" aria-label="Buscar" aria-current={activo('/buscar/') ? 'page' : undefined}>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m16.500 16.500 4.500 4.500" /></svg>
+              </a>
+            </li>
           </ul>
         </nav>
       </div>
@@ -100,6 +108,7 @@ const activo = (href: string) => actual === href || (actual.startsWith(href) && 
         <ul>
           <li><a href="/sobre-la-revista/">Sobre la revista</a></li>
           <li><a href="/equipo-editorial/">Equipo editorial</a></li>
+          <li><a href="/politicas-editoriales/">Políticas editoriales</a></li>
           <li><a href="/como-publicar/">Cómo publicar</a></li>
           <li><a href="/convocatoria/">Convocatoria</a></li>
           {conPalabrasClave && <li><a href="/palabras-clave/">Palabras clave</a></li>}
@@ -109,6 +118,7 @@ const activo = (href: string) => actual === href || (actual.startsWith(href) && 
           <li><a href={`mailto:${REVISTA.email}`}>{REVISTA.email}</a></li>
           <li><a href={REVISTA.instagram} rel="noopener">Instagram</a></li>
           <li><a href="/rss.xml">Novedades (RSS)</a></li>
+          <li><a href="/cookies/">Uso de cookies</a></li>
         </ul>
       </div>
     </footer>

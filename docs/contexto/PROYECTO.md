@@ -45,7 +45,8 @@ Fuente: respuestas del responsable técnico (2026-12-04) y el PDF de la edición
 ## Dominio, hosting, licencia e indexación
 
 - Hosting y dominio: **se resuelven después**. Pedido textual: «Lo que necesito es que me armes la página, del hosting nos encargamos después». El sitio se construye como salida estática, con `_headers` compatible con Cloudflare y Netlify.
-- Licencia: **ya está resuelta de antemano** y **no se muestra** en el sitio (2026-12-05). Sí se muestra «Cómo citar» en **APA 7.ª edición** (D-019).
+- Licencia: **CC BY 4.0**, visible en el sitio; los autores conservan los derechos (2027-01-01, D-041).
+- Lema: «¡Leé, debatí, difundí!». Financiamiento: acceso abierto diamante, autofinanciada, sin cargos. Sí se muestra «Cómo citar» en **APA 7.ª edición** (D-019).
 - Indexación: **por el momento no están indexados**. Igual se incluyen desde el inicio los metadatos `citation_*` para Google Scholar y el campo `doi` opcional, porque no cuestan nada.
 
 ## Canales públicos de la revista

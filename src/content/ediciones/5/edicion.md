@@ -4,7 +4,8 @@ anio: 2025
 periodo: "Diciembre 2025 - Enero 2026"
 fecha_publicacion: 2025-12-15
 portada: ./portada.jpg
-portada_alt: "Portada de la edición 5 de la Revista Estudiantil Humanitas."
+portada_alt: "Portada de la edición 5: faro rojo y blanco sobre un islote de roca, con el mar y montañas nevadas detrás."
+portada_credito: "Fotografía: Julieta Pereira"
 pdf: humanitas-05.pdf
 equipo:
   - rol: "Coordinador General"

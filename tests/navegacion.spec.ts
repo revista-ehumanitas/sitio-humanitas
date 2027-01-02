@@ -42,8 +42,9 @@ test('cita APA 7 y metadatos para Google Scholar', async ({ page }) => {
   await expect(page.locator('meta[name="citation_pdf_url"]')).toHaveAttribute('content', /\.pdf$/);
   const ld = JSON.parse((await page.locator('script[type="application/ld+json"]').textContent())!);
   expect(ld['@type']).toBe('ScholarlyArticle');
-  // No se muestra licencia (pedido del equipo, 2026-12-05).
-  await expect(page.getByText(/\blicencias?\b/i)).toHaveCount(0);
+  // La licencia se muestra desde 2027-01-01 (D-041; antes, D-019 pedía no mostrarla).
+  await expect(page.locator('.derechos')).toContainText('CC BY 4.0');
+  expect(ld.license).toContain('creativecommons.org/licenses/by/4.0');
 });
 
 test('botón para copiar la cita', async ({ page, context, browserName }) => {
@@ -61,6 +62,8 @@ test('página 404 útil', async ({ page }) => {
   expect(r?.status()).toBe(404);
   await expect(page.getByRole('heading', { name: 'Esta página no existe' })).toBeVisible();
   await expect(page.getByRole('link', { name: 'Buscar en la revista' })).toBeVisible();
+  await expect(page.locator('#ruta')).toHaveText('«/no-existe/»');
+  await expect(page.locator('.estante li')).toHaveCount(7);
 });
 
 test('navegación con teclado: el primer Tab lleva a «Ir al contenido»', async ({ page }) => {
@@ -97,7 +100,7 @@ test('apellidos compuestos y autores institucionales salen bien en la cita', asy
 
 test('una obra de La Galería de varias páginas muestra todas sus imágenes', async ({ page }) => {
   await page.goto('/ediciones/4/tangible/');
-  await expect(page.locator('figure.obra')).toHaveCount(5);
+  await expect(page.locator('figure.obra')).toHaveCount(8);
   await page.goto('/ediciones/3/sombras/');
   await expect(page.locator('figure.obra')).toHaveCount(1);
 });
@@ -120,10 +123,23 @@ test('artículo con resumen y palabras clave cargados', async ({ page }) => {
 for (const ancho of [320, 360]) {
   test(`sin desborde horizontal a ${ancho} px`, async ({ page }) => {
     await page.setViewportSize({ width: ancho, height: 800 });
-    for (const ruta of ['/', '/contacto/', '/como-publicar/', '/convocatoria/', '/buscar/', '/ediciones/11/', '/ediciones/11/dos-dias-una-noche/']) {
+    for (const ruta of ['/', '/equipo-editorial/', '/contacto/', '/como-publicar/', '/convocatoria/', '/buscar/', '/ediciones/11/', '/ediciones/11/dos-dias-una-noche/']) {
       await page.goto(ruta);
       const sobra = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
       expect(sobra, `desborde en ${ruta}`).toBeLessThanOrEqual(0);
     }
   });
 }
+
+test('en una hoja compartida cada obra queda en su propia ficha', async ({ page }) => {
+  await page.goto('/ediciones/7/boceto-del-24/');
+  await expect(page.locator('figure.obra')).toHaveCount(1);
+  await expect(page.locator('.autores')).toHaveText(/Morena Escobar/);
+  await page.goto('/ediciones/6/17-17/');
+  await expect(page.locator('figure.obra')).toHaveCount(1);
+  await expect(page.locator('.obra figcaption')).toContainText('Plaza San Martín');
+  // No figura en el impreso de las ediciones 8 y 9
+  expect((await page.request.get('/ediciones/8/ritualitos/')).status()).toBe(404);
+  await page.goto('/ediciones/7/ritualitos/');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Ritualitos');
+});
