@@ -144,6 +144,7 @@ nav a:hover, nav a[aria-current='page'] { color: var(--bordo); box-shadow: inset
 
 /* Prosa (artículos y páginas institucionales) */
 .prosa { max-width: var(--medida); font-size: 1.15rem; line-height: 1.7; hyphens: auto; }
+.prosa a { overflow-wrap: anywhere; }
 .prosa h2 { font-size: var(--t-2); margin: 2.2em 0 0.6em; color: var(--bordo); }
 .prosa h3 { font-size: var(--t-1); margin: 1.8em 0 0.5em; }
 .prosa blockquote { margin: 1.5em 0; padding-left: 1.25rem; border-left: 3px solid var(--bordo); font-size: 1.05rem; }
