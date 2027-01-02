@@ -99,4 +99,4 @@
 - Claude puede subir cambios al repositorio desde 2027-01-01 (aplicación de GitHub instalada en la organización).
 - **Próximo paso:** dominio `.com.ar`. Después: README, guía de publicación, prueba del panel con una persona del equipo y cierre de `docs/INDEXACION.md`.
 
-- **En revisión (2027-01-02, pull request #26, espera el OK de Lucas):** ajustes de normas, equipo con fotos, artículos recientes con portada (D-042), cabecera con foto, retratos de autores, texto justificado y limpieza de archivos (D-043). 120 pruebas en verde.
+- **En revisión (2027-01-02, pull request #26, espera el OK de Lucas):** ajustes de normas, equipo con fotos, artículos recientes con portada (D-042), cabecera con foto, retratos de autores, texto justificado y limpieza de archivos (D-043), y La Galería en cuadrícula con visor (D-044). 122 pruebas en verde.

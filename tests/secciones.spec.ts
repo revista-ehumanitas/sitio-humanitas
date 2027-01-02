@@ -150,3 +150,28 @@ test('La foto de portada va detrás del título y el perfil muestra el retrato',
   await page.goto('/politicas-editoriales/');
   await expect(page.locator('.prosa p').first()).toHaveCSS('text-align', 'justify');
 });
+
+test('La Galería: cuadrícula con fotos enteras que se amplían al hacer clic', async ({ page }) => {
+  await page.goto('/ediciones/4/tangible/');
+  const fotos = page.locator('[data-ampliar]');
+  await expect(fotos).toHaveCount(8);
+  await expect(fotos.first().locator('img')).toHaveCSS('object-fit', 'contain');
+  const [a, b] = [await fotos.nth(0).boundingBox(), await fotos.nth(1).boundingBox()];
+  expect(Math.abs(a!.y - b!.y)).toBeLessThan(8);
+  await fotos.nth(1).click();
+  const visor = page.getByRole('dialog', { name: 'Imagen ampliada' });
+  await expect(visor).toBeVisible();
+  await expect(visor).toContainText('2 de 8');
+  // La imagen entra completa en la pantalla
+  const img = await visor.locator('img').boundingBox();
+  const alto = page.viewportSize()!.height;
+  expect(img!.y).toBeGreaterThanOrEqual(0);
+  expect(img!.y + img!.height).toBeLessThanOrEqual(alto);
+  await page.keyboard.press('ArrowRight');
+  await expect(visor).toContainText('3 de 8');
+  const axe = await new AxeBuilder({ page }).include('dialog').analyze();
+  expect(axe.violations.filter((v) => ['serious', 'critical'].includes(v.impact ?? ''))).toEqual([]);
+  await page.keyboard.press('Escape');
+  await expect(visor).toBeHidden();
+  await expect(fotos.nth(2)).toBeFocused();
+});

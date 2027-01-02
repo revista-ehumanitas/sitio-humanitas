@@ -2,6 +2,7 @@
 import type { GetStaticPaths } from 'astro';
 import { render } from 'astro:content';
 import { Image, getImage } from 'astro:assets';
+import Obras from '../../../../components/Obras.astro';
 import Base from '../../../../layouts/Base.astro';
 import Pestana from '../../../../components/Pestana.astro';
 import ComoCitar from '../../../../components/ComoCitar.astro';
@@ -174,20 +175,13 @@ const tapaAlt = a.portada ? a.portada_alt : a.imagen_alt;
 
     {
       a.imagen && (
-        <figure class="obra">
-          <Image src={a.imagen} alt={a.imagen_alt!} width={1000} widths={[500, 1000, 1600]} sizes="(min-width: 72rem) 68rem, 100vw" />
-          <figcaption class="meta">{[`${a.titulo}, ${listaNombres(autores.map((x) => x.data.nombre))}`, a.tecnica, a.imagen_leyenda].filter(Boolean).map((t) => `${t}.`).join(' ')}</figcaption>
-        </figure>
+        <Obras
+          obras={[
+            { imagen: a.imagen, alt: a.imagen_alt!, leyenda: [`${a.titulo}, ${listaNombres(autores.map((x) => x.data.nombre))}`, a.tecnica, a.imagen_leyenda].filter(Boolean).map((t) => `${t}.`).join(' ') },
+            ...a.imagenes_extra.map((e) => ({ imagen: e.imagen, alt: e.alt, leyenda: e.leyenda && `${e.leyenda}.` })),
+          ]}
+        />
       )
-    }
-
-    {
-      a.imagenes_extra.map((e) => (
-        <figure class="obra">
-          <Image src={e.imagen} alt={e.alt} width={1000} widths={[500, 1000, 1600]} sizes="(min-width: 72rem) 68rem, 100vw" loading="lazy" />
-          {e.leyenda && <figcaption class="meta">{e.leyenda}.</figcaption>}
-        </figure>
-      ))
     }
 
     {
@@ -291,7 +285,7 @@ const tapaAlt = a.portada ? a.portada_alt : a.imagen_alt;
   .cabeza-seccion { display: flex; align-items: flex-end; gap: 1rem; margin-bottom: 1.5rem; }
   .cabeza-seccion .migas { margin: 0; }
   .cuerpo > * { max-width: var(--medida); }
-  .cuerpo > .obra, .cuerpo > .afines { max-width: none; }
+  .cuerpo > :global(.obras), .cuerpo > :global(dialog), .cuerpo > .afines { max-width: none; }
   /* Foto de portada detrás del título: entra por la derecha y se funde con el fondo. */
   .articulo-cabeza { position: relative; isolation: isolate; }
   .cabeza-texto > :not(.cabeza-seccion) { max-width: 40rem; }
@@ -318,8 +312,6 @@ const tapaAlt = a.portada ? a.portada_alt : a.imagen_alt;
   .autor-afil, .autor-orcid { font-family: var(--f-ui); font-size: 0.95rem; color: var(--texto-suave); }
   .autor-orcid { color: var(--bordo); }
   .acciones { display: flex; flex-wrap: wrap; gap: 0.75rem; }
-  .obra { margin: 2rem 0; }
-  .obra figcaption { margin-top: 0.75rem; }
   .resumenes { display: grid; gap: 1.5rem; margin: 2.5rem 0; padding: 1.5rem 0; border-block: 1px solid var(--linea); font-size: 1.05rem; }
   .claves { font-size: 1rem; }
   .claves strong { color: var(--bordo); font-weight: 600; }

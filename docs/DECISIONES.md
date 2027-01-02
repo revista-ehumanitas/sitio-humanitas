@@ -247,3 +247,8 @@ src/content/ediciones/005/
 - **Texto justificado** en artículos, resúmenes y páginas institucionales, con separación silábica. Quedan a la izquierda títulos, listados, tablas y citas.
 - **La Reseña:** autoría individual. Rige para los próximos números; no modifica lo ya publicado.
 - **Archivos eliminados** (recuperables del historial de Git): «Ritualitos» de las ediciones 8 y 9, scripts de un solo uso de `migracion/` y capturas de diciembre. El panel publica 5 idiomas en lugar de 35 y las imágenes para redes se publican en versión liviana, sin el original.
+
+## D-044 · 2027-01-02 · Página de obra en La Galería: cuadrícula y visor · firme (pedido de Lucas)
+
+- Las obras se ven enteras en una cuadrícula y se amplían al hacer clic, sin pasar el tamaño de la pantalla. En las series se avanza con botones o flechas. Una obra sola se muestra entera, hasta el 78 % del alto de la pantalla. Componente propio (`src/components/Obras.astro`), sin bibliotecas; sin JavaScript, el clic abre la imagen grande.
+- Cada retrato ilustrado lleva el epígrafe «Ilustración del rostro: Micaela De Iacovo.».
