@@ -30,7 +30,7 @@ El mismo procedimiento rige para todas las secciones y todas las ediciones. Se a
 
 ## Autoría
 
-Los artículos de El Atril y de El Ágora pueden firmarse en coautoría, con un máximo de seis autoras o autores. Las obras de La Galería también admiten autoría compartida.
+Los artículos de El Atril y de El Ágora pueden firmarse en coautoría, con un máximo de seis autoras o autores. Las reseñas son de autoría individual. Las obras de La Galería también admiten autoría compartida.
 
 ## Derechos de autor
 

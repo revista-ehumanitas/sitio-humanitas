@@ -6,5 +6,7 @@ seccion: el-atril
 orden: 4
 paginas: { inicio: 26, fin: 33 }
 pdf: la-apropiacion-de-la-otredad-la-identidad-travesti.pdf
+portada: ./la-apropiacion-de-la-otredad-la-identidad-travesti-portada.jpg
+portada_alt: "Collage con una mariposa, un ojo y textos manuscritos."
 estado: publicado
 ---

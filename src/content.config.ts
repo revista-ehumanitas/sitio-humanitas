@@ -65,9 +65,12 @@ const ediciones = defineCollection({
 // El email no forma parte del esquema: nunca se publica (D-012).
 const autores = defineCollection({
   loader: glob({ pattern: '*.md', base: './src/content/autores' }),
-  schema: z.strictObject(
+  schema: ({ image }) => z.strictObject(
     {
       nombre: texto('nombre'),
+      // Retrato ilustrado, como los del impreso.
+      ilustracion: image().optional(),
+      ilustracion_alt: texto('ilustracion_alt').optional(),
       // Forma APA «Apellido, N. N.». Si falta, se toma la última palabra como apellido.
       // Completarlo siempre que el apellido sea compuesto (p. ej. «Poncini-Mantegazza, S. U.» o «De Iacovo, M.»).
       nombre_cita: texto('nombre_cita').optional(),

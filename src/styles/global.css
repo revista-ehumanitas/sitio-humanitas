@@ -170,6 +170,8 @@ nav ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap
 
 /* Prosa (artículos y páginas institucionales) */
 .prosa { max-width: var(--medida); font-size: 1.15rem; line-height: 1.7; hyphens: auto; }
+.prosa :is(p, li), .resumenes p { text-align: justify; hyphens: auto; }
+.prosa :is(th, td) :is(p, li), .prosa blockquote p { text-align: left; }
 .prosa a { overflow-wrap: anywhere; }
 .prosa a[href*='?subject='] { display: inline-block; margin-top: 0.5rem; padding: 0.65rem 1.4rem; border-radius: 999px; background: var(--rojo); color: #fff; font-family: var(--f-ui); font-size: 1rem; font-weight: 600; text-decoration: none; }
 .prosa a[href*='?subject=']:hover { background: #c9182a; }

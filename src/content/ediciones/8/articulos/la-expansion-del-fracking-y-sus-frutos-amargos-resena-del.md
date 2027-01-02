@@ -6,5 +6,7 @@ seccion: el-agora
 orden: 12
 paginas: { inicio: 66, fin: 69 }
 pdf: la-expansion-del-fracking-y-sus-frutos-amargos-resena-del.pdf
+portada: ./la-expansion-del-fracking-y-sus-frutos-amargos-resena-del-portada.jpg
+portada_alt: "Una manzana en una rama, con una torre de petróleo detrás."
 estado: publicado
 ---

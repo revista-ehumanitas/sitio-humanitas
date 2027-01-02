@@ -7,5 +7,7 @@ seccion: el-atril
 orden: 3
 paginas: { inicio: 18, fin: 21 }
 pdf: colonialismo-colonialidad.pdf
+portada: ./colonialismo-colonialidad-portada.jpg
+portada_alt: "Grabado antiguo de figuras encadenadas."
 estado: publicado
 ---

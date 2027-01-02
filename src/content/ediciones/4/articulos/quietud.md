@@ -6,6 +6,8 @@ seccion: el-aleph
 orden: 12
 paginas: { inicio: 40, fin: 40 }
 pdf: quietud.pdf
+portada: ./quietud-portada.jpg
+portada_alt: "Cielo nublado al atardecer sobre una avenida."
 estado: publicado
 ---
 

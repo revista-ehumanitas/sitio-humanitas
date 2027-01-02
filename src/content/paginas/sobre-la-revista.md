@@ -33,7 +33,7 @@ El detalle figura en las [Políticas editoriales](/politicas-editoriales/).
 - **Laboratorio de Ficción:** sección eventual que nace de convocatorias ocasionales, publicadas en [@laboratoriodeficcion26](https://www.instagram.com/laboratoriodeficcion26/). Es una propuesta de Micaela De Iacovo y Maite Sebastiani, ofrecida en el Centro Universitario San Martín (CUSAM) y en talleres de escritura.
 - **La Galería:** fotografías, dibujos, ilustraciones y diseños.
 
-Los artículos de El Atril y de El Ágora, así como las obras de La Galería, pueden presentarse en coautoría; en los artículos, con un máximo de seis autoras o autores. La temática es libre y a consideración de quien escribe, siempre que el trabajo cumpla las normas propias de una investigación académica y científica seria.
+Los artículos de El Atril y de El Ágora, así como las obras de La Galería, pueden presentarse en coautoría; en los artículos, con un máximo de seis autoras o autores. Las reseñas son de autoría individual. La temática es libre y a consideración de quien escribe, siempre que el trabajo cumpla las normas propias de una investigación académica y científica seria.
 
 ## Evaluación
 

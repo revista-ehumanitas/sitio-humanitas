@@ -7,5 +7,7 @@ seccion: entrevistas
 orden: 3
 paginas: { inicio: 18, fin: 20 }
 pdf: los-incendios-forestales-y-su-relacion-con-el-extractivismo.pdf
+portada: ./los-incendios-forestales-y-su-relacion-con-el-extractivismo-portada.jpg
+portada_alt: "Dos bomberos de espaldas frente a un incendio forestal."
 estado: publicado
 ---

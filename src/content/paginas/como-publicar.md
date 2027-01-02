@@ -89,6 +89,7 @@ El artículo se presenta en este orden:
 
 Esta sección recibe reseñas de obras literarias, cinematográficas o de otro tipo, como muestras, discos, obras de teatro o eventos.
 
+- **Autoría:** individual. No se admite coautoría.
 - **Extensión:** hasta **3200 palabras**, sin contar las referencias.
 - **Resumen:** de 50 a 250 palabras, con **cinco palabras clave**.
 - **Redacción:** según las normas del discurso académico, igual que en El Atril.
@@ -194,7 +195,7 @@ La convocatoria está abierta a todas las universidades y casas de estudio, de d
 
 ### ¿Se puede escribir en coautoría?
 
-Sí. Los artículos de El Atril y de El Ágora admiten hasta seis autoras o autores. Las obras de La Galería también pueden ser compartidas.
+Sí. Los artículos de El Atril y de El Ágora admiten hasta seis autoras o autores. Las reseñas son de autoría individual. Las obras de La Galería también pueden ser compartidas.
 
 ### ¿Hay temas obligatorios?
 

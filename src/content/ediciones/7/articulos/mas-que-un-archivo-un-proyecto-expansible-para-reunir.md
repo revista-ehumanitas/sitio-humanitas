@@ -7,5 +7,7 @@ seccion: entrevistas
 orden: 1
 paginas: { inicio: 4, fin: 15 }
 pdf: mas-que-un-archivo-un-proyecto-expansible-para-reunir.pdf
+portada: ./mas-que-un-archivo-un-proyecto-expansible-para-reunir-portada.jpg
+portada_alt: "Una mano sostiene un cuaderno manuscrito."
 estado: publicado
 ---

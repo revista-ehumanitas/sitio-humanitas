@@ -1,7 +1,7 @@
 ---
 import type { GetStaticPaths } from 'astro';
 import { render } from 'astro:content';
-import { Image } from 'astro:assets';
+import { Image, getImage } from 'astro:assets';
 import Base from '../../../../layouts/Base.astro';
 import Pestana from '../../../../components/Pestana.astro';
 import ComoCitar from '../../../../components/ComoCitar.astro';
@@ -71,13 +71,18 @@ const jsonld = {
     isPartOf: { '@type': 'Periodical', name: REVISTA.nombre, issn: [REVISTA.issnEnLinea, REVISTA.issnImpreso] },
   },
 };
+// Foto de portada: la propia del artículo o, en La Galería, la obra.
+const tapa = a.portada ?? a.imagen;
+// Versión liviana para compartir en redes: evita publicar además el archivo original.
+const redes = await getImage({ src: tapa ?? edicion.data.portada, width: Math.min(1200, (tapa ?? edicion.data.portada).width), format: 'jpg' });
+const tapaAlt = a.portada ? a.portada_alt : a.imagen_alt;
 ---
 
 <Base
   titulo={a.titulo}
   descripcion={a.resumen?.slice(0, 160) ?? `${a.titulo}, de ${listaNombres(autores.map((x) => x.data.nombre))}. Edición ${e.numero} de ${REVISTA.nombre}.`}
   tipo="article"
-  imagen={a.imagen?.src ?? edicion.data.portada.src}
+  imagen={redes.src}
   jsonld={jsonld}
 >
   <Fragment slot="head">
@@ -106,7 +111,7 @@ const jsonld = {
     {a.doi && <meta name="citation_doi" content={a.doi} />}
   </Fragment>
 
-  <article class="articulo envoltura" data-seccion={a.seccion} lang={a.idioma} data-pagefind-body>
+  <article class="articulo" data-seccion={a.seccion} lang={a.idioma} data-pagefind-body>
     <div hidden data-pagefind-ignore>
       <span data-pagefind-filter="Edición">{e.numero}</span>
       <span data-pagefind-filter="Año">{fecha.getUTCFullYear()}</span>
@@ -115,7 +120,13 @@ const jsonld = {
       <span data-pagefind-meta="autores">{listaNombres(autores.map((x) => x.data.nombre))}</span>
       <span data-pagefind-meta="datos">{`${nombreSeccion(a.seccion)}. Edición ${e.numero}, ${rangoPaginas(a.paginas)}.`}</span>
     </div>
-    <header class="articulo-cabeza">
+    <header class:list={['articulo-cabeza', { 'con-foto': tapa }]}>
+      {tapa && (
+        <div class="foto-cabeza" data-pagefind-ignore>
+          <Image src={tapa} alt={tapaAlt!} width={1200} widths={[640, 1200, 1400]} sizes="(min-width: 60rem) 70vw, 100vw" loading="eager" fetchpriority="high" />
+        </div>
+      )}
+      <div class="envoltura cabeza-texto">
       <div class="cabeza-seccion" data-pagefind-ignore>
       <Pestana seccion={a.seccion} />
       <p class="meta migas">
@@ -156,7 +167,10 @@ const jsonld = {
           </p>
         )
       }
+      </div>
     </header>
+
+    <div class="envoltura cuerpo">
 
     {
       a.imagen && (
@@ -268,6 +282,7 @@ const jsonld = {
         </section>
       )
     }
+    </div>
   </article>
 </Base>
 
@@ -275,8 +290,23 @@ const jsonld = {
   .articulo { padding-top: 0; }
   .cabeza-seccion { display: flex; align-items: flex-end; gap: 1rem; margin-bottom: 1.5rem; }
   .cabeza-seccion .migas { margin: 0; }
-  .articulo > * { max-width: var(--medida); }
-  .articulo > .obra, .articulo > .afines { max-width: none; }
+  .cuerpo > * { max-width: var(--medida); }
+  .cuerpo > .obra, .cuerpo > .afines { max-width: none; }
+  /* Foto de portada detrás del título: entra por la derecha y se funde con el fondo. */
+  .articulo-cabeza { position: relative; isolation: isolate; }
+  .cabeza-texto > :not(.cabeza-seccion) { max-width: 40rem; }
+  @media (min-width: 60rem) { .con-foto .cabeza-texto > :not(.cabeza-seccion) { max-width: min(40rem, 55vw); } }
+  .con-foto .cabeza-texto { padding-bottom: 2.5rem; }
+  .con-foto :is(h1, .subtitulo, .autores, .meta) { text-shadow: 0 1px 14px rgb(0 0 0 / 0.85); }
+  .foto-cabeza { position: absolute; inset: 0; z-index: -1; overflow: hidden; -webkit-mask-image: linear-gradient(to bottom, #000 62%, transparent); mask-image: linear-gradient(to bottom, #000 62%, transparent); }
+  .foto-cabeza :global(img) { width: 100%; height: 100%; object-fit: cover; object-position: 50% 28%; }
+  .foto-cabeza::after { content: ''; position: absolute; inset: 0; background: rgb(10 10 11 / 0.82); }
+  @media (min-width: 60rem) {
+    .con-foto { min-height: 32rem; }
+    .foto-cabeza :global(img) { position: absolute; right: 0; width: 72%; -webkit-mask-image: linear-gradient(to right, transparent, #000 55%); mask-image: linear-gradient(to right, transparent, #000 55%); }
+    .foto-cabeza::after { background: linear-gradient(to right, rgb(10 10 11 / 0.85) 0%, rgb(10 10 11 / 0.78) 52%, rgb(10 10 11 / 0.3) 80%, rgb(10 10 11 / 0.2) 100%); }
+  }
+  @media print { .foto-cabeza { display: none; } .con-foto { min-height: 0; } .con-foto :is(h1, .subtitulo, .autores, .meta) { text-shadow: none; } }
   .migas { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: baseline; }
   .migas .seccion-nombre { text-decoration: none; }
   h1 { color: var(--texto); font-weight: 500; letter-spacing: -0.015em; font-size: clamp(2.2rem, 6vw, 3.5rem); margin: 0 0 0.5rem; }
