@@ -27,6 +27,24 @@ test('filtros por sección, edición y autor', async ({ page }) => {
 });
 
 test('sin resultados', async ({ page }) => {
-  await page.goto('/buscar/?q=zzzzqqq');
+  await page.goto('/buscar/?q=xkcdwqnv');
   await expect(page.getByText('No hay resultados.', { exact: false })).toBeVisible();
+});
+
+test('escribir y apretar Enter enseguida no repite resultados', async ({ page }) => {
+  // Se retrasa el índice para que la búsqueda automática siga en curso cuando se aprieta Enter.
+  await page.route(/pagefind\/(index|fragment)\//, async (route) => {
+    await new Promise((r) => setTimeout(r, 400));
+    await route.continue();
+  });
+  await page.goto('/buscar/');
+  const caja = page.getByRole('searchbox', { name: 'Texto a buscar' });
+  for (let i = 0; i < 3; i++) {
+    await caja.fill('');
+    await caja.pressSequentially('biocosmismo');
+    await caja.press('Enter');
+    await expect(page.locator('#estado')).toHaveText('1 resultado.');
+    await page.waitForTimeout(1500);
+    await expect(page.locator('#resultados li')).toHaveCount(1);
+  }
 });

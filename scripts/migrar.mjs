@@ -9,7 +9,8 @@
 // Entradas (carpeta migracion/):
 //   ediciones.csv       numero,periodo,anio,fecha_publicacion,equipo,verificar
 //   piezas.csv          edicion,seccion,titulo,subtitulo,autores,afiliaciones,pag_inicio,pag_fin,verificar
-//   desfases.csv        numero,desfase   (página del PDF = página impresa + desfase; por defecto 0)
+//   desfases.csv        numero,desfase[,desde_pagina]   (página del PDF = página impresa + desfase; por defecto 0).
+//                       Con desde_pagina el desfase vale solo desde esa página impresa (p. ej. portada sin numerar).
 //   alias-autores.csv   variante,canonico (unifica variantes de un mismo nombre)
 // PDF: en la carpeta --pdfs, un archivo por edición cuyo nombre contenga el número
 //      (por ejemplo «Revista Estudiantil Humanitas 9.pdf» o «humanitas-09.pdf»).
@@ -62,7 +63,19 @@ function fechaDesdePeriodo(periodo, anio) {
 }
 
 const alias = new Map(csv(`${MIG}/alias-autores.csv`).map((r) => [r.variante.toLowerCase(), r.canonico]));
-const desfases = new Map(csv(`${MIG}/desfases.csv`).map((r) => [r.numero, Number(r.desfase)]));
+const desfases = csv(`${MIG}/desfases.csv`).map((r) => ({ numero: r.numero, desfase: Number(r.desfase), desde: Number(r.desde_pagina || 0) }));
+/** Desfase que corresponde a una página impresa de la edición: el del tramo más avanzado que ya empezó. */
+/** Líneas de «imagenes_extra» para las páginas 2.ª en adelante de una obra de La Galería. */
+const extras = (p, slug, nombres) => {
+  const n = Number(p.pag_fin) - Number(p.pag_inicio);
+  if (n < 1) return '';
+  let t = 'imagenes_extra:\n';
+  for (let k = 1; k <= n; k++)
+    t += `  - imagen: ./${slug}-${k + 1}.jpg\n    alt: ${q(`Página ${k + 1} de la obra «${p.titulo}», de ${nombres.join(' y ')}, en La Galería.`)}\n`;
+  return t;
+};
+const desfaseDe = (numero, pagina) =>
+  desfases.filter((d) => d.numero === numero && d.desde <= pagina).sort((a, b) => b.desde - a.desde)[0]?.desfase ?? 0;
 const canon = (n) => alias.get(n.trim().toLowerCase()) ?? n.trim();
 
 const ediciones = csv(`${MIG}/ediciones.csv`);
@@ -88,11 +101,10 @@ for (const ed of ediciones) {
   let paginasPdf;
   try { paginasPdf = Number(/Pages:\s+(\d+)/.exec(sh('pdfinfo', [rutaPdf]))[1]); }
   catch (e) { problemas.push(`Edición ${n}: no se pudo leer el PDF (${e.message.split('\n')[0]}).`); continue; }
-  const desf = desfases.get(ed.numero) ?? 0;
   const mias = piezas.filter((p) => p.edicion === ed.numero);
-  const errRango = mias.filter((p) => Number(p.pag_inicio) + desf < 1 || Number(p.pag_fin) + desf > paginasPdf || Number(p.pag_fin) < Number(p.pag_inicio));
+  const errRango = mias.filter((p) => Number(p.pag_inicio) + desfaseDe(ed.numero, Number(p.pag_inicio)) < 1 || Number(p.pag_fin) + desfaseDe(ed.numero, Number(p.pag_inicio)) > paginasPdf || Number(p.pag_fin) < Number(p.pag_inicio));
   if (errRango.length) {
-    problemas.push(`Edición ${n}: se omite. Páginas fuera del PDF (${paginasPdf} páginas, desfase ${desf}): ${errRango.map((p) => `«${p.titulo}» ${p.pag_inicio}-${p.pag_fin}`).join('; ')}. Ajustar migracion/desfases.csv o piezas.csv.`);
+    problemas.push(`Edición ${n}: se omite. Páginas fuera del PDF (${paginasPdf} páginas): ${errRango.map((p) => `«${p.titulo}» ${p.pag_inicio}-${p.pag_fin}`).join('; ')}. Ajustar migracion/desfases.csv o piezas.csv.`);
     continue;
   }
   const mb = statSync(rutaPdf).size / 1048576;
@@ -138,11 +150,18 @@ estado: publicado
       return s;
     });
     const pdfArt = `${slug}.pdf`;
+    const desf = desfaseDe(ed.numero, Number(p.pag_inicio));
     if (!simular) {
       sh('qpdf', ['--empty', '--pages', rutaPdf, `${Number(p.pag_inicio) + desf}-${Number(p.pag_fin) + desf}`, '--', join(carpeta, 'articulos', pdfArt)]);
       // La Galería exige imagen: se toma la primera página de la pieza (reemplazable luego por la obra sola).
       const esGaleria = p.seccion === 'la-galeria';
-      if (esGaleria) sh('pdftoppm', ['-jpeg', '-jpegopt', 'quality=85', '-r', '110', '-f', String(Number(p.pag_inicio) + desf), '-l', String(Number(p.pag_inicio) + desf), '-singlefile', rutaPdf, join(carpeta, 'articulos', slug)]);
+      if (esGaleria) {
+        // Una imagen por página de la obra: la primera es «imagen»; las demás, «imagenes_extra».
+        for (let k = 0; k <= Number(p.pag_fin) - Number(p.pag_inicio); k++) {
+          const pag = String(Number(p.pag_inicio) + desf + k);
+          sh('pdftoppm', ['-jpeg', '-jpegopt', 'quality=85', '-r', '110', '-f', pag, '-l', pag, '-singlefile', rutaPdf, join(carpeta, 'articulos', k ? `${slug}-${k + 1}` : slug)]);
+        }
+      }
       writeFileSync(join(carpeta, 'articulos', `${slug}.md`), `---
 titulo: ${q(p.titulo)}
 ${p.subtitulo ? `subtitulo: ${q(p.subtitulo)}\n` : ''}slug: ${slug}
@@ -151,7 +170,7 @@ seccion: ${p.seccion}
 orden: ${++orden}
 paginas: { inicio: ${p.pag_inicio}, fin: ${p.pag_fin} }
 pdf: ${pdfArt}
-${esGaleria ? `imagen: ./${slug}.jpg\nimagen_alt: ${q(`Página de La Galería con la obra «${p.titulo}», de ${nombres.join(' y ')}.`)}\n` : ''}estado: publicado
+${esGaleria ? `imagen: ./${slug}.jpg\nimagen_alt: ${q(`Página de La Galería con la obra «${p.titulo}», de ${nombres.join(' y ')}.`)}\n${extras(p, slug, nombres)}` : ''}estado: publicado
 ---
 `);
     }

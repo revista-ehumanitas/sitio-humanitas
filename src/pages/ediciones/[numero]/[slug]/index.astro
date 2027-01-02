@@ -165,6 +165,14 @@ const jsonld = {
     }
 
     {
+      a.imagenes_extra.map((e) => (
+        <figure class="obra">
+          <Image src={e.imagen} alt={e.alt} width={1000} widths={[500, 1000, 1600]} sizes="(min-width: 72rem) 68rem, 100vw" loading="lazy" />
+        </figure>
+      ))
+    }
+
+    {
       (a.resumen || a.abstract) && (
         <section class="resumenes" aria-label="Resumen y palabras clave">
           {a.resumen && (

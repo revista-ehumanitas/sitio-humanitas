@@ -99,19 +99,23 @@ const filtros = [
     return frag;
   }
 
+  // Cada búsqueda lleva un número de turno: si llega una respuesta vieja, se descarta.
+  let turno = 0;
   async function buscar() {
+    const mio = ++turno;
     const q = entrada.value.trim();
     const filters: Record<string, string> = {};
     for (const s of selects) if (s.value) filters[s.dataset.filtro!] = s.value;
     const url = new URL(location.href);
     url.search = new URLSearchParams([['q', q], ...selects.map((s) => [s.name, s.value])].filter(([, v]) => v)).toString();
     history.replaceState(null, '', url);
-    lista.replaceChildren();
     if (!q && !Object.keys(filters).length) {
+      lista.replaceChildren();
       estado.textContent = '';
       return;
     }
     estado.textContent = 'Buscando…';
+    lista.replaceChildren();
     let pf: Pagefind;
     try {
       pf = await cargar();
@@ -120,9 +124,16 @@ const filtros = [
       return;
     }
     const r = await pf.search(q || null, { filters });
-    if (!r) return;
+    if (!r || mio !== turno) return;
     const datos = await Promise.all(r.results.slice(0, 50).map((x) => x.data()));
-    estado.textContent = datos.length === 0 ? 'No hay resultados. Probar con otras palabras o quitar filtros.' : datos.length === 1 ? '1 resultado.' : `${r.results.length} resultados.`;
+    if (mio !== turno) return;
+    const total = r.results.length;
+    estado.textContent =
+      total === 0 ? 'No hay resultados. Probar con otras palabras o quitar filtros.'
+      : total === 1 ? '1 resultado.'
+      : total > datos.length ? `${total} resultados. Se muestran los primeros ${datos.length}; usar los filtros para acotar.`
+      : `${total} resultados.`;
+    lista.replaceChildren();
     for (const d of datos) {
       const li = document.createElement('li');
       const a = document.createElement('a');
@@ -156,6 +167,7 @@ const filtros = [
   for (const s of selects) s.addEventListener('change', buscar);
   form.addEventListener('submit', (e) => {
     e.preventDefault();
+    clearTimeout(espera);
     buscar();
   });
   buscar();

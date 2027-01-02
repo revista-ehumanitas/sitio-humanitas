@@ -1,10 +1,10 @@
 # Estado del proyecto Humanitas
 
-Última actualización: 2026-12-16 (fase 4 en curso)
+Última actualización: 2026-12-20
 
 ## Fase actual
 
-**Fase 4 · Seguridad y calidad**: en curso. Equipo editorial vigente confirmado (edición 11). Primer informe en `validacion/2026-12-16.md`.
+**Fase 5 · Publicación y traspaso**: arrancando, con el OK del responsable técnico (2026-12-20). Los puntos abiertos de la fase 4 se desestiman por ahora y se revisan al final (ver `validacion/2026-12-19.md`). Hosting y dominio decididos en D-032.
 
 ## Hecho
 
@@ -32,7 +32,7 @@
   - Decisiones: autores con seudónimo o nombre de pila se publican como firman; entrevistas con la persona entrevistada como autora; períodos según tapas.
 
 - 2026-12-16, fase 4 (hasta ahora): `public/_headers` con test; CI y Dependabot en `.github/`; `SECURITY.md`; tipografías más livianas (D-030). `gitleaks` limpio, `npm audit` sin altas, lychee sin enlaces rotos, 66 de 66 pruebas.
-- **Falta de la fase 4:** rendimiento Lighthouse en celular (77 a 100 según la corrida, meta 90), ZAP baseline (sin Docker en la sesión), y el endurecimiento de cuentas en GitHub, que necesita el repositorio real.
+- 2026-12-16 a 2026-12-19, cierre de la fase 4: repositorio en GitHub, regla de `main`, Dependabot, escaneo de secretos y reporte privado activos; CI con `calidad`, `secretos` y `zap` en verde; SRI del script del panel; criterio de ZAP con justificaciones acotadas; D-030 y D-031; pull requests de Dependabot resueltas.
 
 ## Evidencia (2026-12-16)
 
@@ -63,8 +63,10 @@
 
 ## Próximo paso
 
-1. Prueba de carga de punta a punta con una cuenta real (o con «Work with Local Repository» en Chrome) y las capturas de la guía.
-2. Fase 4: seguridad y calidad (headers en `_headers`, CI, `gitleaks`, ZAP, Lighthouse, `lychee`, informe de validación).
+1. Crear la cuenta de Cloudflare (plan gratuito) con un email compartido de la revista y 2FA.
+2. Elegir el nombre del dominio y comprarlo; poner el DNS en Cloudflare.
+3. Conectar el deploy desde GitHub Actions y publicar a un preview; medir Lighthouse y correr headers y ZAP sobre él.
+4. Producción, `README.md` y runbook «Cómo publicar una edición».
 
 ## Bloqueos
 
@@ -72,7 +74,14 @@
 
 ## Preguntas abiertas
 
-- **Repositorio:** falta crear la organización de GitHub y el repositorio; hay que reemplazar `ORGANIZACION/REPOSITORIO` en `public/admin/config.yml`.
-- **Revisión de la migración** (`migracion/informe-migracion.txt`): créditos de ilustración de la edición 9, título de Colosía (ed. 10), títulos provisorios de La Galería de la edición 10, Laboratorio de ficción de la edición 7 (¿se publica la consigna?), `nombre_cita` de autores con apellido compuesto.
-- **Edición 6 y 7:** ya sin conflicto de períodos (según tapas).
-- **Fase 4:** hosting elegido (Cloudflare o Netlify) y quién administra las cuentas.
+- **Dominio:** nombre elegido y si se compra en Cloudflare (.com) o en NIC Argentina (.com.ar, requiere CUIT o CUIL y clave fiscal).
+- **Email compartido** de la revista para la cuenta de Cloudflare y el contacto del dominio.
+- **Pendientes de la fase 4** (desestimados por ahora): Lighthouse sobre el preview, headers y ZAP sobre el preview, confirmar 2FA y permisos de la organización, probar el panel de punta a punta, capturas de `GUIA-EDITORES.md`.
+- **Revisión de la migración** (`migracion/informe-migracion.txt`): créditos de ilustración de la edición 9, título de Colosía (ed. 10), títulos provisorios de La Galería (ed. 10), consigna de Laboratorio de Ficción (ed. 7), `nombre_cita` de apellidos compuestos.
+- **Requisito del build:** `qpdf` instalado (en el CI se instala solo). Pasar al `README.md`.
+
+## Mejoras después del informe de QA (2027-01-01)
+
+- Hecho: buscador sin resultados repetidos y con aviso de más de 50 resultados; PDF de la edición 3 recortados con el desfase correcto (`migracion/desfases.csv` admite `desde_pagina`); La Galería muestra todas las páginas de cada obra (`imagenes_extra`); `nombre_cita` cargado para todos los apellidos compuestos confirmados por Lucas.
+- Pendiente del informe: indexar el texto de los PDF en Pagefind (QA 3), resúmenes y palabras clave (QA 6), detalles de celular, poemas como imagen, PDF sin título y HTTPS (QA 7). El punto 1 (dominio) se resuelve con el dominio definitivo.
+- **Anotado para más adelante (no hacer todavía):** recortar La Galería obra por obra, porque hoy cada obra muestra la página completa y varias comparten página (p. ej. Angie y Pichincha, ed. 3). Lucas va a pasar PDF de mejor calidad: la parte gráfica se ve borrosa. Conviene hacerlo junto: volver a migrar con los PDF nuevos y recortar cada obra.

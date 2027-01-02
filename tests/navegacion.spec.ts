@@ -88,3 +88,16 @@ test('RSS, sitemap y robots.txt', async ({ request }) => {
   expect((await request.get('/sitemap-index.xml')).status()).toBe(200);
   expect(await (await request.get('/robots.txt')).text()).toContain('Sitemap:');
 });
+
+test('apellidos compuestos y autores institucionales salen bien en la cita', async ({ page }) => {
+  await page.goto('/ediciones/3/hay-que-poner-a-dormir-al-perro/');
+  await expect(page.locator('#cita-apa')).toContainText('De Iacovo, M.');
+  await expect(page.locator('#cita-apa')).not.toContainText('Iacovo, M. D.');
+});
+
+test('una obra de La Galería de varias páginas muestra todas sus imágenes', async ({ page }) => {
+  await page.goto('/ediciones/4/tangible/');
+  await expect(page.locator('figure.obra')).toHaveCount(5);
+  await page.goto('/ediciones/3/sombras/');
+  await expect(page.locator('figure.obra')).toHaveCount(1);
+});

@@ -91,6 +91,13 @@ collections:
       - { name: idioma, label: Idioma, widget: select, options: [{ label: Español, value: es }, { label: Inglés, value: en }, { label: Portugués, value: pt }], default: es }
       - { name: imagen, label: Imagen (obligatoria en La Galería), widget: image, choose_url: false, required: false }
       - { name: imagen_alt, label: Texto alternativo de la imagen (obligatorio en La Galería), widget: string, required: false }
+      - name: imagenes_extra
+        label: Otras imágenes de la obra (si ocupa más de una página)
+        widget: list
+        required: false
+        fields:
+          - { name: imagen, label: Imagen, widget: image, choose_url: false }
+          - { name: alt, label: Texto alternativo, widget: string }
       - { name: tecnica, label: Técnica (La Galería), widget: string, required: false }
       - { name: doi, label: DOI (opcional), widget: string, required: false, pattern: ['^10\.\d{4,9}/\S+$', 'Tiene que empezar con 10. (por ejemplo: 10.1234/abcd).'] }
       - { name: estado, label: Estado, widget: select, options: [{ label: Borrador (no se publica), value: borrador }, { label: Publicado, value: publicado }], default: borrador }
