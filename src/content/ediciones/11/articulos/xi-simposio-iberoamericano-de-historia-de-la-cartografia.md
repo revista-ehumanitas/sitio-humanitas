@@ -6,5 +6,7 @@ seccion: el-agora
 orden: 14
 paginas: { inicio: 60, fin: 63 }
 pdf: xi-simposio-iberoamericano-de-historia-de-la-cartografia.pdf
+portada: ./xi-simposio-iberoamericano-de-historia-de-la-cartografia-portada.jpg
+portada_alt: "Grupo numeroso de personas que posa en un salón."
 estado: publicado
 ---

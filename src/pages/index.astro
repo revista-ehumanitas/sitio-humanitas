@@ -2,15 +2,17 @@
 import Base from '../layouts/Base.astro';
 import Portada from '../components/Portada.astro';
 import Sumario from '../components/Sumario.astro';
-import ListaArticulos from '../components/ListaArticulos.astro';
+import TarjetasArticulos from '../components/TarjetasArticulos.astro';
 import { ediciones, articulos, articulosDe, url, hayPalabrasClave } from '../lib/contenido';
 import { REVISTA } from '../config/revista';
 
 const todas = await ediciones();
 const [ultima, ...anteriores] = todas;
 const arts = await articulos();
-// Artículos recientes: los de las ediciones anteriores a la última (la última ya se ve en el sumario).
-const recientes = arts.filter((a) => !ultima || !a.id.startsWith(`${String(ultima.data.numero).padStart(3, '0')}/`)).slice(0, 4);
+// Artículos recientes: uno por sección de la última edición, con su foto de portada.
+const recientes = ultima
+  ? [...new Map(articulosDe(arts, ultima.data.numero).toSorted((a, b) => (b.data.orden ?? 0) - (a.data.orden ?? 0)).map((a) => [a.data.seccion, a])).values()].toSorted((a, b) => (a.data.orden ?? 0) - (b.data.orden ?? 0)).slice(0, 6)
+  : [];
 
 const jsonld = {
   '@context': 'https://schema.org',
@@ -74,7 +76,7 @@ const jsonld = {
     recientes.length > 0 && (
       <section class="recientes envoltura" aria-labelledby="rec-titulo">
         <h2 id="rec-titulo">Artículos recientes</h2>
-        <ListaArticulos articulos={recientes} />
+        <TarjetasArticulos articulos={recientes} />
       </section>
     )
   }
@@ -84,8 +86,8 @@ const jsonld = {
       <h2 id="conv-titulo">Convocatoria abierta</h2>
       <div>
         <p>
-          La revista recibe artículos, ensayos, reseñas, narrativa, poesía y obra visual de estudiantes de la UNSAM y
-          de otras universidades, provincias y países.
+          La revista recibe artículos, ensayos, reseñas, narrativa, poesía y obra visual de todas las universidades y casas de
+          estudio de distintas provincias y países.
         </p>
         <p><a href="/convocatoria/">Ver la convocatoria</a> y las <a href="/como-publicar/">normas para autores</a>.</p>
       </div>

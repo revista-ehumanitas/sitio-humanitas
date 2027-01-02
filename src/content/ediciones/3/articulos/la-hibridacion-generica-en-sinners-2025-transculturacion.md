@@ -6,5 +6,7 @@ seccion: el-agora
 orden: 10
 paginas: { inicio: 40, fin: 44 }
 pdf: la-hibridacion-generica-en-sinners-2025-transculturacion.pdf
+portada: ./la-hibridacion-generica-en-sinners-2025-transculturacion-portada.jpg
+portada_alt: "Resplandor rojo intenso sobre siluetas oscuras."
 estado: publicado
 ---

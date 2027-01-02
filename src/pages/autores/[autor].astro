@@ -1,6 +1,7 @@
 ---
 import type { GetStaticPaths } from 'astro';
 import { getCollection, render } from 'astro:content';
+import { Image } from 'astro:assets';
 import Base from '../../layouts/Base.astro';
 import ListaArticulos from '../../components/ListaArticulos.astro';
 import { articulos } from '../../lib/contenido';
@@ -27,8 +28,18 @@ const jsonld = {
 <Base titulo={d.nombre} descripcion={`Textos de ${d.nombre} publicados en la Revista Estudiantil Humanitas.`} jsonld={jsonld}>
   <div class="envoltura pagina">
     <p class="meta"><a href="/autores/">Autores</a></p>
-    <h1 class="titulo-pagina">{d.nombre}</h1>
-    {d.afiliacion && <p class="bajada">{d.afiliacion}</p>}
+    <div class="perfil">
+      {d.ilustracion && (
+        <figure>
+          <Image src={d.ilustracion} alt={d.ilustracion_alt ?? `Retrato ilustrado de ${d.nombre}.`} width={220} height={220} loading="eager" />
+          <figcaption class="meta">Ilustración del rostro: Micaela De Iacovo.</figcaption>
+        </figure>
+      )}
+      <div>
+        <h1 class="titulo-pagina">{d.nombre}</h1>
+        {d.afiliacion && <p class="bajada">{d.afiliacion}</p>}
+      </div>
+    </div>
     {d.orcid && <p class="meta"><a href={`https://orcid.org/${d.orcid}`} rel="noopener">ORCID {d.orcid}</a></p>}
     <div class="prosa"><Content /></div>
     <h2 class="subtitulo">Publicaciones ({suyos.length})</h2>
@@ -37,5 +48,9 @@ const jsonld = {
 </Base>
 
 <style>
+  .perfil { display: flex; flex-wrap: wrap; align-items: center; gap: 1.25rem 2.25rem; margin-top: 1rem; }
+  .perfil figure { margin: 0; }
+  .perfil figure :global(img) { width: clamp(9rem, 30vw, 13.75rem); height: auto; }
+  .perfil figcaption { margin-top: 0.5rem; font-size: 0.85rem; }
   .subtitulo { font-size: var(--t-2); font-style: italic; font-weight: 400; margin: 2.5rem 0 1.25rem; }
 </style>

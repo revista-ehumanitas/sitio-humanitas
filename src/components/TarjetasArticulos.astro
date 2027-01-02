@@ -1,0 +1,41 @@
+---
+// Artículos con su foto de portada detrás del título. Sin foto propia, se usa la tapa de la edición.
+import { Image } from 'astro:assets';
+import { autoresDe, ediciones, url, listaNombres, nombreSeccion, numeroDeCarpeta, type Articulo } from '../lib/contenido';
+interface Props { articulos: Articulo[] }
+const eds = await ediciones();
+const items = await Promise.all(Astro.props.articulos.map(async (a) => {
+  const ed = eds.find((e) => e.data.numero === numeroDeCarpeta(a.id))!;
+  const [foto, alt] = a.data.portada ? [a.data.portada, a.data.portada_alt!] : a.data.imagen ? [a.data.imagen, a.data.imagen_alt!] : [ed.data.portada, ed.data.portada_alt];
+  return { a, foto, alt, autores: listaNombres((await autoresDe(a)).map((x) => x.data.nombre)) };
+}));
+---
+
+<ul class="tarjetas">
+  {items.map(({ a, foto, alt, autores }) => (
+    <li data-seccion={a.data.seccion}>
+      <a href={url.articulo(a)}>
+        <Image src={foto} alt={alt} width={640} widths={[360, 640]} sizes="(min-width: 60rem) 22rem, (min-width: 40rem) 45vw, 92vw" loading="lazy" />
+        <span class="t-texto">
+          <span class="t-seccion">{nombreSeccion(a.data.seccion)}</span>
+          <span class="t-titulo">{a.data.titulo}</span>
+          <span class="t-autor">{autores}</span>
+        </span>
+      </a>
+    </li>
+  ))}
+</ul>
+
+<style>
+  .tarjetas { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.25rem; grid-template-columns: repeat(auto-fill, minmax(min(18rem, 100%), 1fr)); }
+  a { position: relative; display: flex; align-items: flex-end; min-height: 19rem; height: 100%; overflow: hidden; background: #0c0c0d; color: #fff; text-decoration: none; }
+  a :global(img) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 25%; transition: transform 0.5s ease; }
+  /* Velo oscuro: asegura el contraste del título sobre cualquier foto. */
+  .t-texto { position: relative; display: grid; gap: 0.35rem; width: 100%; padding: 4rem 1.1rem 1.1rem; background: linear-gradient(to top, rgb(0 0 0 / 0.93) 0%, rgb(0 0 0 / 0.84) 55%, rgb(0 0 0 / 0.55) 78%, transparent 100%); }
+  .t-seccion { justify-self: start; padding: 0.1rem 0.6rem; background: var(--sec-claro); color: #fff; font-family: var(--f-ui); font-size: 0.85rem; font-weight: 600; }
+  .t-titulo { font-family: var(--f-titulos); font-size: 1.4rem; font-weight: 500; line-height: 1.2; }
+  .t-autor { font-style: italic; font-size: 0.98rem; color: #e6e1d8; }
+  a:is(:hover, :focus-visible) :global(img) { transform: scale(1.05); }
+  a:hover .t-titulo { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.15em; }
+  @media (prefers-reduced-motion: reduce) { a:is(:hover, :focus-visible) :global(img) { transform: none; } }
+</style>

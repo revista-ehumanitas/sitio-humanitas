@@ -114,7 +114,7 @@ src/content/ediciones/005/
 
 ## D-017 · 2026-12-05 · Dirección visual B, «Sala de lectura» · firme
 
-- Elegida por el responsable técnico entre las dos propuestas de la fase 1 (`capturas/2026-12-04-comparacion-direcciones.png`).
+- Elegida por el responsable técnico entre las dos propuestas de la fase 1 (capturas en el historial de Git).
 - Diseño:
   - fondo papel claro `#FDFCF9` y bordó `#A3122A` como acento (contraste 7,65:1);
   - títulos en Newsreader y número de edición en itálica fina;
@@ -163,7 +163,7 @@ src/content/ediciones/005/
 - **Decisión:** las fuentes variables Literata y Newsreader pierden el eje de tamaño óptico (se fija en su valor por defecto) y el peso se limita a 300–800, los que usa el diseño. Pesan unos 220 KB en lugar de unos 500 KB.
 - **Alternativas:** conservar los archivos y aceptar un rendimiento de 72 a 83 en celular (rechazada: la meta es 90); recortar solo el rango del eje (ahorro de 10 a 25 %, insuficiente); precargar solo el subconjunto latino (Astro no permite filtrar por subconjunto con fuentes locales, y precarga también latin-ext y griego).
 - **Motivo:** con red simulada de 4G lenta, las fuentes compiten por el ancho de banda con la portada y el texto, y retrasan el LCP. Sin las fuentes el puntaje es 99.
-- **Costo:** los títulos grandes ya no ajustan el trazo según el tamaño. Captura de control: `capturas/2026-12-16-tipografias-reducidas-articulo.png`. Los originales siguen en el historial de Git.
+- **Costo:** los títulos grandes ya no ajustan el trazo según el tamaño. Los originales siguen en el historial de Git.
 - **Pendiente:** Lighthouse oscila entre 77 y 100 según la corrida contra el servidor local, sin compresión. Se vuelve a medir contra el preview de Cloudflare.
 
 ## D-031 · 2026-12-18 · Sveltia CMS fijado en 5.0.6; Dependabot lo ignora salvo seguridad · firme
@@ -219,7 +219,7 @@ src/content/ediciones/005/
 - **PDF:** los 11 entregados el 2027-01-01 (130 a 150 ppp; los anteriores, 72). De ahí salen el PDF completo, la portada, el de cada pieza y las obras. Se regenera con `migracion/reemplazar_pdf.py`, que no toca resúmenes ni textos. Ediciones 2 y 8 aligeradas (JPEG 92) para no pasar los 20 MiB.
 - **La Galería:** cada imagen se saca del PDF en su resolución original, sin los textos encimados (pasan a epígrafe). Una ficha por obra con título propio; las series sin título siguen juntas. Si dos obras comparten hoja, el PDF de cada una muestra solo su parte. Tabla completa: `migracion/galeria.py`.
 - **Direcciones:** las fichas agrupadas que se separaron redirigen a su edición (`public/_redirects`).
-- **«Ritualitos» en las ediciones 8 y 9:** en borrador. No está en el impreso ni en el sumario: es texto oculto que quedó de la plantilla de la edición 7.
+- **«Ritualitos» en las ediciones 8 y 9:** eliminadas (D-043). No está en el impreso ni en el sumario: es texto oculto que quedó de la plantilla de la edición 7.
 
 ## D-040 · 2027-01-01 · Políticas editoriales · firme (datos de Lucas)
 
@@ -230,3 +230,25 @@ src/content/ediciones/005/
 
 - **Motivo:** DOAJ exige mostrarla. Aparece en cada ficha, en los metadatos y en las políticas. No alcanza a imágenes de terceros.
 - **Alcance:** todas las ediciones. Lucas confirmó el 2027-01-01 que las autoras y los autores aceptaron CC BY 4.0. Conviene guardar constancia escrita.
+
+## D-042 · 2027-01-02 · Ajustes de normas, equipo y portada · firme (pedido de Lucas)
+
+- **La Reseña** vuelve a ser una sección propia en las normas (reemplaza lo anotado en D-038). Requisitos: los mismos que El Ágora.
+- **El Aleph:** sin resumen. **El Atril y El Ágora:** hasta seis autores, temática libre. Sin equivalencias en carillas ni archivo aparte para notas y fotos.
+- **Laboratorio de Ficción:** eventual; se informa en el Instagram @laboratoriodeficcion26.
+- **Imágenes con IA:** solo si son el objeto del análisis. La declaración obligatoria se refiere al texto.
+- **Equipo:** sin Josefina Casablanca; con fotos tomadas del sitio anterior de la revista. Se edita desde el panel («Equipo editorial»). Faltan las fotos de Valentina Cerone, Carolina López y Brenda Bogado.
+- **Inicio:** «Artículos recientes» muestra un artículo por sección de la última edición, con su foto (`portada` en la ficha; si falta, la tapa de la edición).
+
+## D-043 · 2027-01-02 · Cabecera con foto, retratos y limpieza · firme (pedido de Lucas)
+
+- **Cabecera de cada artículo u obra:** la foto de portada va detrás del título y el autor, con degradé hacia el fondo. Usa `portada` o, en La Galería, la obra. Las 117 portadas de las ediciones 1 a 10 son la imagen principal de la primera hoja, en su resolución original.
+- **Autores:** 17 retratos ilustrados de las ediciones 8 y 9, con crédito a Micaela De Iacovo (así figura en los sumarios). Campos `ilustracion` e `ilustracion_alt`, editables en el panel. Si otra persona dibuja retratos nuevos, hay que sumar un campo de crédito.
+- **Texto justificado** en artículos, resúmenes y páginas institucionales, con separación silábica. Quedan a la izquierda títulos, listados, tablas y citas.
+- **La Reseña:** autoría individual. Rige para los próximos números; no modifica lo ya publicado.
+- **Archivos eliminados** (recuperables del historial de Git): «Ritualitos» de las ediciones 8 y 9, scripts de un solo uso de `migracion/` y capturas de diciembre. El panel publica 5 idiomas en lugar de 35 y las imágenes para redes se publican en versión liviana, sin el original.
+
+## D-044 · 2027-01-02 · Página de obra en La Galería: cuadrícula y visor · firme (pedido de Lucas)
+
+- Las obras se ven enteras en una cuadrícula y se amplían al hacer clic, sin pasar el tamaño de la pantalla. En las series se avanza con botones o flechas. Una obra sola se muestra entera, hasta el 78 % del alto de la pantalla. Componente propio (`src/components/Obras.astro`), sin bibliotecas; sin JavaScript, el clic abre la imagen grande.
+- Cada retrato ilustrado lleva el epígrafe «Ilustración del rostro: Micaela De Iacovo.».

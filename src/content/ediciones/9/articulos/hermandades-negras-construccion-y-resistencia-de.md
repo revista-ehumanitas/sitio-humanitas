@@ -6,5 +6,7 @@ seccion: el-atril
 orden: 3
 paginas: { inicio: 18, fin: 35 }
 pdf: hermandades-negras-construccion-y-resistencia-de.pdf
+portada: ./hermandades-negras-construccion-y-resistencia-de-portada.jpg
+portada_alt: "Grabado de personas esclavizadas en la cubierta de un barco."
 estado: publicado
 ---

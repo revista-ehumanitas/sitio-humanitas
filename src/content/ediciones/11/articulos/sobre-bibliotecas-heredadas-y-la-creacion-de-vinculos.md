@@ -7,5 +7,7 @@ seccion: el-agora
 orden: 12
 paginas: { inicio: 51, fin: 56 }
 pdf: sobre-bibliotecas-heredadas-y-la-creacion-de-vinculos.pdf
+portada: ./sobre-bibliotecas-heredadas-y-la-creacion-de-vinculos-portada.jpg
+portada_alt: "Hilera de libros de lomos violetas, turquesas y rojizos en un estante."
 estado: publicado
 ---

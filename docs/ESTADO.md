@@ -1,6 +1,6 @@
 # Estado del proyecto Humanitas
 
-Última actualización: 2026-12-20
+Última actualización: 2027-01-02
 
 ## Fase actual
 
@@ -59,7 +59,7 @@
   - **axe WCAG 2.2 AA sin violaciones serias ni críticas en 11 páginas**.
   - Todas las pruebas fallan si hay errores de consola o violaciones de CSP. Así se detectó y corrigió un bloqueo de CSP en la búsqueda.
 - `npm audit`: 0 vulnerabilidades.
-- Capturas: `capturas/2026-12-05-fase2-*` (inicio, artículo, búsqueda, autores, cómo publicar y obra de La Galería, en celular y escritorio).
+- Capturas de la fase: en el historial de Git (D-043).
 
 ## Próximo paso
 
@@ -87,7 +87,16 @@
 - **Anotado para más adelante (no hacer todavía):** recortar La Galería obra por obra, porque hoy cada obra muestra la página completa y varias comparten página (p. ej. Angie y Pichincha, ed. 3). Lucas va a pasar PDF de mejor calidad: la parte gráfica se ve borrosa. Conviene hacerlo junto: volver a migrar con los PDF nuevos y recortar cada obra.
 - Hecho después (2027-01-01): texto de los PDF en el buscador; resúmenes de la edición 11; desbordes en celular; transcripción de los tres poemas de la edición 4; título e idioma en los PDF; color por sección (D-034); página 404 propia; página de cookies (D-035).
 - Sigue pendiente del informe de QA: redirección a HTTPS y `noindex` (con el dominio definitivo) y etiquetas de estructura en los PDF (al exportarlos).
-- Hecho (2027-01-01): sitio siempre oscuro y nuevo estilo de cabecera y portadas (D-037); «Cómo publicar», «Sobre la revista» y convocatoria reescritas (D-038). **Sin publicar: espera el OK de Lucas.**
+- Hecho (2027-01-01): sitio siempre oscuro y nuevo estilo de cabecera y portadas (D-037); «Cómo publicar», «Sobre la revista» y convocatoria reescritas (D-038).
 - Hecho (2027-01-01): PDF de mejor calidad en todo el sitio y La Galería separada por obra (D-039).
 - Hecho (2027-01-01): lema, descripciones de portadas, políticas editoriales y licencia (D-040, D-041). Pendientes para postular: `docs/INDEXACION.md`.
 - Para el equipo: corregir en el PDF de la convocatoria la norma de IA en imágenes y la extensión del resumen en el esquema de El Atril.
+
+## Publicado el 2027-01-01 (pull request #25)
+
+- Todo lo anterior está en https://humanitas.revista-humanitas-unsam.workers.dev/. Headers y ZAP en verde sobre el sitio publicado.
+- Lighthouse en celular: accesibilidad y buenas prácticas 100; rendimiento 97 a 100, salvo `/ediciones/` (87, objetivo 90: aligerar las portadas). SEO 69 por el `noindex` provisorio.
+- Claude puede subir cambios al repositorio desde 2027-01-01 (aplicación de GitHub instalada en la organización).
+- **Próximo paso:** dominio `.com.ar`. Después: README, guía de publicación, prueba del panel con una persona del equipo y cierre de `docs/INDEXACION.md`.
+
+- **En revisión (2027-01-02, pull request #26, espera el OK de Lucas):** ajustes de normas, equipo con fotos, artículos recientes con portada (D-042), cabecera con foto, retratos de autores, texto justificado y limpieza de archivos (D-043), y La Galería en cuadrícula con visor (D-044). 122 pruebas en verde.

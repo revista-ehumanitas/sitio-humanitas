@@ -7,5 +7,7 @@ seccion: entrevistas
 orden: 1
 paginas: { inicio: 4, fin: 15 }
 pdf: habitando-mensa-un-lugar-de-encuentro-de-diversidades.pdf
+portada: ./habitando-mensa-un-lugar-de-encuentro-de-diversidades-portada.jpg
+portada_alt: "Dos cocineras preparan comida en una cocina."
 estado: publicado
 ---

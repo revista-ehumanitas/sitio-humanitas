@@ -6,6 +6,8 @@ seccion: el-aleph
 orden: 9
 paginas: { inicio: 36, fin: 36 }
 pdf: todavia.pdf
+portada: ./todavia-portada.jpg
+portada_alt: "Huellas en la arena de una playa."
 estado: publicado
 ---
 

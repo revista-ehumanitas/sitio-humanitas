@@ -6,5 +6,7 @@ seccion: el-atril
 orden: 1
 paginas: { inicio: 7, fin: 15 }
 pdf: entre-fabulas-y-verdades-la-participacion-de-las-mujeres-en.pdf
+portada: ./entre-fabulas-y-verdades-la-participacion-de-las-mujeres-en-portada.jpg
+portada_alt: "Grabado antiguo de dos mujeres piratas armadas, con barcos detrás."
 estado: publicado
 ---

@@ -1,7 +1,7 @@
 ---
 titulo: Uso de cookies
 descripcion: Qué guarda y qué no guarda en el navegador el sitio de la Revista Estudiantil Humanitas.
-actualizado: 2027-01-01
+actualizado: 2027-01-02
 ---
 
 **Este sitio no usa cookies propias ni de terceros para seguir, medir o identificar a quienes lo visitan.** Por eso no aparece ningún aviso para aceptarlas o rechazarlas.
@@ -9,7 +9,6 @@ actualizado: 2027-01-01
 ## Qué no hay en este sitio
 
 - No hay publicidad ni herramientas de analítica.
-- No hay botones de redes sociales ni contenido incrustado de otros sitios.
 - Las tipografías, las imágenes y el buscador se sirven desde el propio sitio. Lo que se escribe en el buscador se procesa en el navegador y no se envía a otro servicio.
 - No hay formularios ni cuentas para quienes leen la revista.
 
@@ -23,7 +22,7 @@ El equipo editorial usa un panel de carga que guarda en el navegador los datos d
 
 ## Enlaces a otros sitios
 
-Al seguir un enlace externo, como el de Instagram, se aplican las políticas de ese sitio.
+El sitio enlaza a las redes de la revista (Instagram, LinkedIn y Linktree) y a otras páginas. Son enlaces comunes, que no cargan nada de esos servicios: recién al abrirlos se aplican las políticas de cada sitio.
 
 ## Cambios y consultas
 

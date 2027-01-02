@@ -6,5 +6,7 @@ seccion: el-atril
 orden: 4
 paginas: { inicio: 31, fin: 37 }
 pdf: mujeres-en-el-mundo-andino-voz-cuerpo-y-representacion-en.pdf
+portada: ./mujeres-en-el-mundo-andino-voz-cuerpo-y-representacion-en-portada.jpg
+portada_alt: "Dibujo colonial de Guamán Poma de Ayala con personas que bailan."
 estado: publicado
 ---

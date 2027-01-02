@@ -9,6 +9,8 @@ export const REVISTA = {
   periodicidad: 'bimestral',
   email: 'revista.humanitas.unsam@gmail.com',
   instagram: 'https://www.instagram.com/r_humanitas/',
+  linkedin: 'https://www.linkedin.com/company/rhumanitasunsam',
+  linktree: 'https://linktr.ee/R_humanitas',
   // Licencia por defecto de los trabajos (D-041).
   licenciaPorDefecto: 'CC BY 4.0',
   licenciaUrl: 'https://creativecommons.org/licenses/by/4.0/deed.es',

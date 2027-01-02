@@ -6,6 +6,8 @@ seccion: el-aleph
 orden: 7
 paginas: { inicio: 34, fin: 34 }
 pdf: cuando-las-mandarinas-caigan.pdf
+portada: ./cuando-las-mandarinas-caigan-portada.jpg
+portada_alt: "Collage con una planta de mandarinas."
 estado: publicado
 ---
 

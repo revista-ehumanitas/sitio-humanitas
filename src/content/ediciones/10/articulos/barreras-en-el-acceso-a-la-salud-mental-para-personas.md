@@ -6,5 +6,7 @@ seccion: el-atril
 orden: 3
 paginas: { inicio: 20, fin: 34 }
 pdf: barreras-en-el-acceso-a-la-salud-mental-para-personas.pdf
+portada: ./barreras-en-el-acceso-a-la-salud-mental-para-personas-portada.jpg
+portada_alt: "Frente de un centro de salud comunitario con un mural de un ojo."
 estado: publicado
 ---

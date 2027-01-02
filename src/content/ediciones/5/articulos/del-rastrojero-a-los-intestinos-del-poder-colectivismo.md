@@ -6,5 +6,7 @@ seccion: el-agora
 orden: 11
 paginas: { inicio: 53, fin: 54 }
 pdf: del-rastrojero-a-los-intestinos-del-poder-colectivismo.pdf
+portada: ./del-rastrojero-a-los-intestinos-del-poder-colectivismo-portada.jpg
+portada_alt: "Tapa del libro «Los tres piqueteros»."
 estado: publicado
 ---

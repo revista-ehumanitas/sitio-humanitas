@@ -36,7 +36,11 @@ for (const [url, paquete, nombre] of FUENTES) {
 }
 // Traducciones → locales propios.
 cambiar('https://unpkg.com/@sveltia/cms@5.0.6/locales', '/admin/cms/locales');
-cpSync(join(cms, 'locales'), join(destino, 'locales'), { recursive: true });
+// Solo español, inglés y portugués; con cualquier otro idioma del navegador, el panel abre en inglés.
+const IDIOMAS = ['es-CO', 'es-ES', 'en-GB', 'en-US', 'pt-BR'];
+cambiar('`ar,bg,ca,cs,da,de,el,en-CA,en-GB,en-US,en-ZA,es-CO,es-ES,fa,fi,fr,he,hr,hu,it,ja,ko,nb-NO,nl,pl,pt-BR,pt-PT,ru,sk,sv,tr,uk,vi,zh-CN,zh-TW`', '`' + IDIOMAS.join(',') + '`');
+mkdirSync(join(destino, 'locales'));
+for (const i of IDIOMAS) cpSync(join(cms, `locales/${i}.json`), join(destino, 'locales', `${i}.json`));
 // Consulta de versión nueva en unpkg → desactivada (las actualizaciones se hacen con Dependabot).
 cambiar('let n=await fetch(`https://unpkg.com/${t}${e?`@${e}`:``}/package.json`);if(!n.ok)return;', 'return;');
 

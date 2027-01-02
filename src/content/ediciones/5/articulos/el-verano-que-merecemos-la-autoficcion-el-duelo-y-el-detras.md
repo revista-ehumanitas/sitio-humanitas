@@ -7,5 +7,7 @@ seccion: entrevistas
 orden: 1
 paginas: { inicio: 4, fin: 9 }
 pdf: el-verano-que-merecemos-la-autoficcion-el-duelo-y-el-detras.pdf
+portada: ./el-verano-que-merecemos-la-autoficcion-el-duelo-y-el-detras-portada.jpg
+portada_alt: "Una actriz sentada en escena, rodeada de libros."
 estado: publicado
 ---

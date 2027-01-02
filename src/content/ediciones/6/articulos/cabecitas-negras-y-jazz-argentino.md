@@ -7,5 +7,7 @@ seccion: entrevistas
 orden: 2
 paginas: { inicio: 11, fin: 16 }
 pdf: cabecitas-negras-y-jazz-argentino.pdf
+portada: ./cabecitas-negras-y-jazz-argentino-portada.jpg
+portada_alt: "Músicos en vivo sobre un escenario con luces violetas."
 estado: publicado
 ---

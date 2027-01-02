@@ -18,7 +18,7 @@ export const SECCIONES = {
   },
   'la-resena': {
     nombre: 'La Reseña',
-    descripcion: 'Reseñas de libros, películas y eventos.',
+    descripcion: 'Reseñas de obras literarias, cinematográficas y de otro tipo.',
     requiereResumen: false,
   },
   'el-aleph': {
@@ -28,7 +28,7 @@ export const SECCIONES = {
   },
   'laboratorio-de-ficcion': {
     nombre: 'Laboratorio de Ficción',
-    descripcion: 'Ficción producida en talleres.',
+    descripcion: 'Sección eventual: ficción nacida de convocatorias ocasionales y talleres de escritura.',
     requiereResumen: false,
   },
   'la-galeria': {
