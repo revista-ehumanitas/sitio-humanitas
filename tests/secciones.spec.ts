@@ -139,3 +139,14 @@ test('normas y equipo según las indicaciones del 2027-01-02', async ({ page }) 
   await expect(main).not.toContainText(/Casablanca|Composición según/);
   for (const n of ['LinkedIn', 'Linktree', 'Instagram']) await expect(page.getByRole('contentinfo').getByRole('link', { name: n })).toBeVisible();
 });
+
+test('La foto de portada va detrás del título y el perfil muestra el retrato', async ({ page }) => {
+  await page.goto('/ediciones/10/');
+  await page.getByRole('link', { name: /Entre la furia y la vulnerabilidad/ }).first().click();
+  await expect(page.locator('.foto-cabeza img')).toHaveAttribute('alt', /recital/);
+  await page.goto('/autores/maite-sebastiani/');
+  await expect(page.getByRole('img', { name: 'Retrato ilustrado de Maite Sebastiani.' })).toBeVisible();
+  await expect(page.locator('figcaption')).toContainText('Micaela De Iacovo');
+  await page.goto('/politicas-editoriales/');
+  await expect(page.locator('.prosa p').first()).toHaveCSS('text-align', 'justify');
+});
