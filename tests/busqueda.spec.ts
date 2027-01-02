@@ -27,7 +27,7 @@ test('filtros por sección, edición y autor', async ({ page }) => {
 });
 
 test('sin resultados', async ({ page }) => {
-  await page.goto('/buscar/?q=xkcdwqnv');
+  await page.goto('/buscar/?q=qwxzvj');
   await expect(page.getByText('No hay resultados.', { exact: false })).toBeVisible();
 });
 
@@ -47,4 +47,14 @@ test('escribir y apretar Enter enseguida no repite resultados', async ({ page })
     await page.waitForTimeout(1500);
     await expect(page.locator('#resultados li')).toHaveCount(1);
   }
+});
+
+test('la búsqueda llega al texto de los PDF y no a las iniciales de la cita', async ({ page }) => {
+  await page.goto('/buscar/?q=Svyatogor');
+  await expect(page.locator('#resultados li').first()).toContainText('Más Allá del Humanismo');
+  await expect(page.locator('#resultados li')).toHaveCount(1);
+  // «Pavlovsky» ya no da decenas de coincidencias falsas por la «p.» de «página»
+  await page.goto('/buscar/?q=Pavlovsky');
+  await expect(page.locator('#estado')).toHaveText(/^\d+ resultados?\.$/);
+  expect(await page.locator('#resultados li').count()).toBeLessThan(10);
 });

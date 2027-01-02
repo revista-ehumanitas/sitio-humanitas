@@ -137,10 +137,10 @@ const jsonld = {
           ))
         }
       </ul>
-      <p class="meta">{rangoPaginas(a.paginas)} de la edición impresa. Publicado el {fecha.toLocaleDateString('es-AR', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })}.</p>
+      <p class="meta" data-pagefind-ignore>{rangoPaginas(a.paginas)} de la edición impresa. Publicado el {fecha.toLocaleDateString('es-AR', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })}.</p>
       {
         pdf && (
-          <p class="acciones">
+          <p class="acciones" data-pagefind-ignore>
             <a class="boton" href={pdf} download>
               Descargar PDF
             </a>

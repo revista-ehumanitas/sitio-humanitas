@@ -7,7 +7,7 @@ interface Props {
 const { texto, partes } = citaApa(Astro.props.datos);
 ---
 
-<section class="citar" aria-labelledby="citar-titulo">
+<section class="citar" aria-labelledby="citar-titulo" data-pagefind-ignore>
   <h2 id="citar-titulo" class="seccion-nombre">Cómo citar (APA 7.ª edición)</h2>
   <p class="cita" id="cita-apa">{partes.inicio}<em>{partes.revista}</em>{partes.fin}</p>
   <button type="button" class="boton boton-secundario copiar" data-texto={texto} hidden>
